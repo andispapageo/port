@@ -1,7 +1,7 @@
 # Andreas Papageorgiou: personal site
 
-Static single-page site built on the Glint template, published with GitHub Pages at
-<https://andispapageo.github.io/port/>. No build step; no third-party requests.
+Static single-page site, published with GitHub Pages at <https://andispapageo.github.io/port/>.
+Hand-written HTML, one stylesheet and one small script: no framework, no build step, no third-party requests.
 
 ## Structure
 
@@ -9,33 +9,40 @@ Static single-page site built on the Glint template, published with GitHub Pages
 | --- | --- |
 | `index.html` | The whole site |
 | `404.html` | Not-found page (uses absolute `/port/` paths) |
-| `css/base.css`, `css/vendor.css`, `css/main.css` | Glint template styles (kept as shipped, two broken image paths fixed) |
-| `css/fonts.css` | Only the Montserrat and Lora faces the site uses, WOFF2 only |
-| `css/custom.css` | All site-specific changes: project image frame, SVG icons, Open Source section |
-| `js/jquery-3.7.1.min.js`, `js/plugins.js`, `js/main.js` | Template scripts; jQuery upgraded from 3.2.1 |
-| `images/work/` | Generated project images, do not edit by hand |
-| `assets-src/work/` | Source screenshots for the project images (not deployed) |
-| `tools/build-images.mjs` | Builds the project images from the sources |
+| `css/site.css` | All styles: monochrome palette, hairline grid, responsive layout |
+| `js/boot.js` | One line in `<head>`: marks the page as scripted so content can fade in on scroll |
+| `js/site.js` | Header, mobile menu, active-section nav, scroll reveal, Work filter and case view (vanilla JS) |
+| `fonts/` | Self-hosted Inter (variable) and IBM Plex Mono, Latin subset, WOFF2, with their OFL licences |
+| `images/work/` | Generated project covers, do not edit by hand |
+| `images/og-image.jpg`, `images/icons/`, `favicon.*` | Share image and icons |
+| `tools/build-covers.mjs` | Draws the project covers from the data in the script |
 
-## Project images: one schema for all
+## Design
 
-Every project in **Works** uses the same image format, so the grid always lines up:
+- Monochrome: black, white and greys, with one light section (Capabilities) for rhythm.
+- Inter for text, IBM Plex Mono for labels and numbers; large, tight headings; 1px hairlines instead of shadows or rounded cards.
+- Sections are numbered (`01 — Profile` … `09 — Contact`). The hero carries a generated network graph, drawn in inline SVG.
+- Motion is limited to fades on scroll and the hero graph, and is turned off for visitors who prefer reduced motion.
 
-- cropped from the top to **1200:630** (1.905:1)
-- **WebP**, at `640w` and `1280w` for the grid, plus an uncropped `-full` version (max 1920px wide) for the lightbox
-- shown inside the same browser-style frame on the template's black backdrop
+## Project covers: one schema for all
 
-To add or replace a project:
+Every project in **Work** is shown as an architecture schematic in the same format, rather than a screenshot, so the
+grid always lines up and no client data, logins or third-party pages are published:
 
-1. Put the screenshot in `assets-src/work/<name>.png`. Remove emails, account numbers or client data first: this repo is public.
-2. Run `npm install` once, then `npm run images`. It prints the full-size dimensions.
-3. Copy an existing `masonry__brick` block in `index.html`, change `<name>`, the text, the links, and set `data-size` to the printed full-size dimensions.
+- 1200:630 (1.905:1), the Open Graph ratio; WebP at `640w` and `1280w` for cards, plus `1920 x 1008` for the case view
+- columns flow left to right (sources, the delivered system, consumers); the delivered part is white and bracketed
+
+To add or change a project:
+
+1. Add or edit its entry in `PROJECTS` in `tools/build-covers.mjs` (`slug`, number, category, stack line, columns; mark the part you delivered with `hi: true`).
+2. Run `npm install` once, then `npm run images`.
+3. Copy an existing `work-card` block in `index.html`, change the slug, text, tags, link and `data-cat` (`platforms`, `crm`, `mobile`, `cloud`), and update the counts on the filter buttons.
 
 ## Security
 
 GitHub Pages cannot set HTTP headers, so the page carries its own policy:
 
-- Content Security Policy (`<meta http-equiv>`): same-origin scripts, styles, images and fonts only; no inline script, no `eval`, no plugins, no form posts, no `<base>` tag. The two style hashes allow Modernizr's feature tests and nothing else.
+- Content Security Policy (`<meta http-equiv>`): same-origin scripts, styles, images and fonts only; no inline script or style, no `eval`, no plugins, no form posts, no `<base>` tag.
 - Referrer policy `strict-origin-when-cross-origin`; every external link uses `rel="noopener noreferrer"`.
-- No third-party JavaScript, CDNs, fonts or trackers. jQuery 3.7.1 fixes the known 3.2.1 vulnerabilities.
+- No third-party JavaScript, CDNs, fonts or trackers, and no JavaScript dependencies at all.
 - The deploy workflow pins actions to commit SHAs, runs with least-privilege permissions, and publishes only the public files.
