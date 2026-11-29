@@ -24,8 +24,8 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/site.css">
-    <script src="js/boot.js"></script>
+    <link rel="stylesheet" href="css/site.css?v=__BUILD__">
+    <script src="js/boot.js?v=__BUILD__"></script>
 
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -72,14 +72,12 @@
     <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m9 5 7 7-7 7"/></symbol>
     <symbol id="i-candles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3v4M7 13v8M17 3v8M17 17v4"/><rect x="5" y="7" width="4" height="6"/><rect x="15" y="11" width="4" height="6"/></g></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19h11.5Z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 20 6v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
 </svg>
 
 <header class="site-header">
     <div class="container site-header__inner">
         <a class="brand" href="#top" aria-label="Andreas Papageorgiou, back to top">
-            <img src="favicon.svg" width="28" height="28" alt="">
             <span class="brand__name">Andreas Papageorgiou</span>
         </a>
 
@@ -105,49 +103,18 @@
 
     <!-- hero -->
     <section class="hero" id="top" data-nav="">
-        <div class="hero__grid" aria-hidden="true"></div>
-        <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
-        <div class="hero__chart" aria-hidden="true">
-            <svg viewBox="0 0 1440 400" preserveAspectRatio="none" focusable="false">
-                <defs>
-                    <linearGradient id="hero-stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4de450"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-                    <linearGradient id="hero-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".2"/><stop offset="1" stop-color="#4de450" stop-opacity="0"/></linearGradient>
-                </defs>
-                <path class="hero__area" d="M0 307L23.2 319.6L46.4 337.1L69.6 325.9L92.9 324.2L116.1 314.4L139.3 343.6L162.5 338.6L185.7 335L208.9 318.5L232.1 299.5L255.4 318.3L278.6 330.8L301.8 314.7L325 292.5L348.2 276L371.4 260.1L394.6 253.4L417.9 235.9L441.1 254.6L464.3 250.1L487.5 258.8L510.7 256.3L533.9 222L557.1 220.4L580.4 198.8L603.6 217.7L626.8 209.4L650 203.7L673.2 198.3L696.4 184.5L719.6 165.5L742.9 154.2L766.1 191.7L789.3 210.3L812.5 215.1L835.7 207.7L858.9 211.8L882.1 206.8L905.4 190L928.6 180L951.8 167.5L975 162.1L998.2 170L1021.4 159.5L1044.6 136.2L1067.9 141L1091.1 123.5L1114.3 123.2L1137.5 113.6L1160.7 97.8L1183.9 78.5L1207.1 105.5L1230.4 97.6L1253.6 68.1L1276.8 88.4L1300 78L1300 400L0 400Z"/>
-                <path class="hero__line" d="M0 307L23.2 319.6L46.4 337.1L69.6 325.9L92.9 324.2L116.1 314.4L139.3 343.6L162.5 338.6L185.7 335L208.9 318.5L232.1 299.5L255.4 318.3L278.6 330.8L301.8 314.7L325 292.5L348.2 276L371.4 260.1L394.6 253.4L417.9 235.9L441.1 254.6L464.3 250.1L487.5 258.8L510.7 256.3L533.9 222L557.1 220.4L580.4 198.8L603.6 217.7L626.8 209.4L650 203.7L673.2 198.3L696.4 184.5L719.6 165.5L742.9 154.2L766.1 191.7L789.3 210.3L812.5 215.1L835.7 207.7L858.9 211.8L882.1 206.8L905.4 190L928.6 180L951.8 167.5L975 162.1L998.2 170L1021.4 159.5L1044.6 136.2L1067.9 141L1091.1 123.5L1114.3 123.2L1137.5 113.6L1160.7 97.8L1183.9 78.5L1207.1 105.5L1230.4 97.6L1253.6 68.1L1276.8 88.4L1300 78"/>
-            </svg>
-            <span class="hero__dot"></span>
-        </div>
+        <div class="hero__horizon" aria-hidden="true"><span class="hero__beam"></span></div>
 
         <div class="container">
             <div class="hero__content">
                 <p class="eyebrow">Chief Technology Officer · Trading &amp; Fintech</p>
-                <h1 class="hero__title">Andreas Papageorgiou</h1>
-                <p class="hero__lead">Andreas builds and runs the technology behind global trading: the platforms clients trade on, the cloud they run in, the controls that keep them safe, and the engineering organisations that deliver them.</p>
+                <h1 class="hero__title"><span class="hero__line"><span>Andreas</span></span> <span class="hero__line"><span>Papageorgiou</span></span></h1>
+                <p class="hero__lead">Andreas builds and runs the technology behind global trading: platforms, cloud, security and the engineering teams that deliver them.</p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="#work">View selected work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                     <a class="btn btn--ghost" href="#contact">Get in touch</a>
                 </div>
             </div>
-
-            <dl class="metrics">
-                <div class="metric">
-                    <dt class="metric__label">Engineers led</dt>
-                    <dd class="metric__value">100+</dd>
-                </div>
-                <div class="metric">
-                    <dt class="metric__label">Microservices delivered</dt>
-                    <dd class="metric__value">60+</dd>
-                </div>
-                <div class="metric">
-                    <dt class="metric__label">Trading platforms integrated</dt>
-                    <dd class="metric__value">5</dd>
-                </div>
-                <div class="metric">
-                    <dt class="metric__label">In trading technology since</dt>
-                    <dd class="metric__value">2012</dd>
-                </div>
-            </dl>
         </div>
     </section>
 
@@ -193,46 +160,11 @@
         </div>
     </section>
 
-    <!-- mandate -->
-    <section class="section" id="mandate" data-nav="about">
-        <div class="container">
-            <header class="section-head" data-reveal>
-                <p class="eyebrow">02 — Mandate</p>
-                <div class="section-head__main">
-                    <h2 class="section-title">End-to-end technology accountability for <em>global brokerage</em>.</h2>
-                </div>
-            </header>
-
-            <div class="cells cells--4">
-                <article class="cell pillar" data-reveal>
-                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-candles"/></svg></span>
-                    <h3>Trading platforms</h3>
-                    <p>MT4, MT5, cTrader, TradingView and DxTrade: integrations, bridges, Manager and Admin APIs, SSO and in-app OAuth.</p>
-                </article>
-                <article class="cell pillar" data-reveal>
-                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-cloud"/></svg></span>
-                    <h3>Cloud platform</h3>
-                    <p>Multi-account, multi-region AWS with event-driven, streaming microservices built for high-volume, real-time trading.</p>
-                </article>
-                <article class="cell pillar" data-reveal>
-                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
-                    <h3>Security &amp; risk</h3>
-                    <p>Platform security, identity and key management, comprehensive monitoring, and enterprise risk and anti-fraud systems.</p>
-                </article>
-                <article class="cell pillar" data-reveal>
-                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
-                    <h3>Engineering organisation</h3>
-                    <p>Leading 100+ engineers across multiple regions, and reporting to the board on technology strategy, delivery and risk.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
     <!-- achievements -->
     <section class="section" id="achievements" data-nav="achievements">
         <div class="container">
             <header class="section-head" data-reveal>
-                <p class="eyebrow">03 — Achievements</p>
+                <p class="eyebrow">02 — Achievements</p>
                 <div class="section-head__main">
                     <h2 class="section-title">Selected <em>achievements</em>.</h2>
                     <p class="section-intro">What he has built and led over more than a decade in trading technology.</p>
@@ -278,7 +210,7 @@
     <section class="section" id="experience" data-nav="experience">
         <div class="container">
             <header class="section-head" data-reveal>
-                <p class="eyebrow">04 — Experience</p>
+                <p class="eyebrow">03 — Experience</p>
                 <div class="section-head__main">
                     <h2 class="section-title">More than a decade in <em>trading technology</em>.</h2>
                 </div>
@@ -331,7 +263,7 @@
     <section class="section" id="work" data-nav="work">
         <div class="container">
             <header class="section-head" data-reveal>
-                <p class="eyebrow">05 — Selected work</p>
+                <p class="eyebrow">04 — Selected work</p>
                 <div class="section-head__main">
                     <h2 class="section-title">Platforms and integrations <em>delivered</em>.</h2>
                     <p class="section-intro">Each view shows the system's architecture, with the part he delivered marked. Open a case for details.</p>
@@ -500,7 +432,7 @@
     <section class="section section--light" id="capabilities" data-nav="capabilities">
         <div class="container">
             <header class="section-head" data-reveal>
-                <p class="eyebrow">06 — Capabilities</p>
+                <p class="eyebrow">05 — Capabilities</p>
                 <div class="section-head__main">
                     <h2 class="section-title">Technology across the <em>trading lifecycle</em>.</h2>
                 </div>
@@ -535,56 +467,11 @@
         </div>
     </section>
 
-    <!-- principles -->
-    <section class="section" id="principles" data-nav="capabilities">
-        <div class="container">
-            <header class="section-head" data-reveal>
-                <p class="eyebrow">07 — Principles</p>
-                <div class="section-head__main">
-                    <h2 class="section-title">How he builds and runs <em>platforms</em>.</h2>
-                </div>
-            </header>
-
-            <div class="cells cells--3">
-                <article class="cell principle" data-reveal>
-                    <p class="principle__num">01</p>
-                    <h3>Security by design</h3>
-                    <p>Identity, key management, monitoring and anti-fraud are built in from the start, not bolted on.</p>
-                </article>
-                <article class="cell principle" data-reveal>
-                    <p class="principle__num">02</p>
-                    <h3>Real-time and event-driven</h3>
-                    <p>Streaming microservices (gRPC, Kafka, SQS) keep quotes, orders and accounts in sync at trading speed.</p>
-                </article>
-                <article class="cell principle" data-reveal>
-                    <p class="principle__num">03</p>
-                    <h3>Cloud-native, multi-region</h3>
-                    <p>Multi-account, multi-region AWS for resilience, isolation and scale.</p>
-                </article>
-                <article class="cell principle" data-reveal>
-                    <p class="principle__num">04</p>
-                    <h3>Clean architecture</h3>
-                    <p>Clear boundaries and shared libraries keep large platforms maintainable as teams grow.</p>
-                </article>
-                <article class="cell principle" data-reveal>
-                    <p class="principle__num">05</p>
-                    <h3>Observability first</h3>
-                    <p>Monitoring and alerting across every service, so issues are found before clients notice them.</p>
-                </article>
-                <article class="cell principle" data-reveal>
-                    <p class="principle__num">06</p>
-                    <h3>Automation</h3>
-                    <p>Containerised services and automated testing make delivery repeatable and safe.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
     <!-- open source -->
     <section class="section" id="open-source" data-nav="open-source">
         <div class="container">
             <header class="section-head" data-reveal>
-                <p class="eyebrow">08 — Open source</p>
+                <p class="eyebrow">06 — Open source</p>
                 <div class="section-head__main">
                     <h2 class="section-title">Recent public <em>repositories</em>.</h2>
                     <p class="section-intro">Current work on real-time market data and event streaming.</p>
@@ -622,7 +509,7 @@
     <section class="contact" id="contact" data-nav="">
         <div class="hero__grid contact__grid-bg" aria-hidden="true"></div>
         <div class="container">
-            <p class="eyebrow" data-reveal>09 — Contact</p>
+            <p class="eyebrow" data-reveal>07 — Contact</p>
             <h2 class="contact__title" data-reveal>Building or scaling a trading platform? <em>Get in touch.</em></h2>
             <p class="contact__lead" data-reveal>Contact Andreas about trading technology, platform architecture or engineering leadership.</p>
             <div class="contact__actions" data-reveal>
@@ -668,6 +555,6 @@
     </div>
 </dialog>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=__BUILD__"></script>
 </body>
 </html>
