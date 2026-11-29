@@ -1,11 +1,12 @@
-// Builds the project cover images for the Work section: one architecture schematic per project,
-// drawn from the data below, so every card shares the same format, palette and layout.
+// Builds the project cover images for the Work section: one plain architecture diagram per
+// project, drawn the way engineers sketch them (boxes, arrows, boundaries, a legend), with
+// each project's real shape: sequence, components, layers, sync, web stack, queue and so on.
 //
 //   Output:  images/work/<slug>-640.webp    640 x 336   (card, 1x)
 //            images/work/<slug>-1280.webp  1280 x 672  (card, 2x)
 //            images/work/<slug>-full.webp  1920 x 1008 (case view)
 //
-// Each project is a left-to-right flow of columns. Mark the part you delivered with `hi: true`.
+// Components Andreas delivered are drawn "in scope" (bright outline); everything else is external.
 // Run with:  npm install && npm run images
 
 import { mkdir } from 'node:fs/promises';
@@ -18,188 +19,288 @@ const H = 630;
 const FULL_W = 1920;
 const CARD_WIDTHS = [640, 1280];
 
-const GREEN = '#1f9d55';
 const SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
-const MONO = "Consolas, 'IBM Plex Mono', 'Courier New', monospace";
+const C = {
+  bg: '#0c0c0c',
+  node: '#111111', nodeScope: '#181818',
+  border: '#3c3c3c', borderScope: '#d4d4d4',
+  group: '#383838', groupLabel: '#7d7d7d',
+  text: '#e8e8e8', sub: '#8c8c8c',
+  edge: '#787878', head: '#9a9a9a', label: '#9c9c9c',
+};
 
 export const PROJECTS = [
-  {
-    slug: 'tradingview', no: '01', cat: 'Trading platforms',
-    stack: 'OAuth · Broker adapter · Market data · Orders',
-    cols: [
-      { h: 'BROKER', nodes: [{ t: 'Trading servers', s: 'accounts · orders' }, { t: 'Market data', s: 'quotes · symbols' }] },
-      { h: 'INTEGRATION', nodes: [{ t: 'Broker adapter', s: 'OAuth', hi: true }] },
-      { h: 'TRADINGVIEW', nodes: [{ t: 'Quotes', s: 'real time' }, { t: 'Symbols', s: 'instruments' }, { t: 'Orders', s: 'trade from charts' }] },
-    ],
-  },
-  {
-    slug: 'ctrader', no: '02', cat: 'Trading platforms',
-    stack: 'cTrader Open API · OAuth2 · SSO · Reporting',
-    cols: [
-      { h: 'SPOTWARE', nodes: [{ t: 'cTrader Open API' }, { t: 'Manager API' }] },
-      { h: 'INTEGRATION', nodes: [{ t: 'cTrader bridge', s: 'integration services', hi: true }] },
-      { h: 'BROKER', nodes: [{ t: 'SSO · OAuth2', s: 'in-app sign-in' }, { t: 'In-app actions' }, { t: 'Reporting servers' }] },
-    ],
-  },
-  {
-    slug: 'metatrader', no: '03', cat: 'Trading platforms',
-    stack: 'MT4 / MT5 Manager API · TCP · Analytics',
-    cols: [
-      { h: 'METAQUOTES', nodes: [{ t: 'MT4 servers', s: 'Manager API' }, { t: 'MT5 servers', s: 'Manager API' }] },
-      { h: 'INTEGRATION', nodes: [{ t: 'Integration services', s: 'TCP · Manager API', hi: true }] },
-      { h: 'PLATFORM', nodes: [{ t: 'Analytics' }, { t: 'Accounts' }, { t: 'Reporting' }] },
-    ],
-  },
-  {
-    slug: 'salesforce', no: '04', cat: 'CRM & portals',
-    stack: 'Salesforce · .NET microservices · API bridge',
-    cols: [
-      { h: 'BROKER SYSTEMS', nodes: [{ t: 'Client area' }, { t: 'Trading accounts' }, { t: 'Back office' }] },
-      { h: 'API BRIDGE', nodes: [{ t: '.NET microservices', s: 'API bridge', hi: true }] },
-      { h: 'CRM', nodes: [{ t: 'Salesforce CRM' }] },
-    ],
-  },
-  {
-    slug: 'partners-portal', no: '05', cat: 'CRM & portals',
-    stack: 'Partner / IB platform · Reporting · Dashboards',
-    cols: [
-      { h: 'DATA', nodes: [{ t: 'Trading platforms' }, { t: 'CRM' }, { t: 'Payments' }] },
-      { h: 'BACKEND', nodes: [{ t: 'Partners portal', s: 'affiliate backend', hi: true }] },
-      { h: 'PARTNERS', nodes: [{ t: 'Client statistics' }, { t: 'Commission reports' }, { t: 'Campaign tools' }] },
-    ],
-  },
-  {
-    slug: 'client-area', no: '06', cat: 'CRM & portals',
-    stack: 'Client portal · Trading accounts · PSPs · Dashboards',
-    cols: [
-      { h: 'CLIENTS', nodes: [{ t: 'Client area', s: 'web' }] },
-      { h: 'SERVICES', nodes: [{ t: 'Client services', s: '.NET microservices', hi: true }] },
-      { h: 'INTEGRATIONS', nodes: [{ t: 'Trading accounts', s: 'MT4 · MT5 · cTrader' }, { t: 'Payment providers', s: 'PSPs' }, { t: 'Dashboards', s: 'analytics' }] },
-    ],
-  },
-  {
-    slug: 'ic-social', no: '07', cat: 'Mobile',
-    stack: 'iOS · Android · Azure · Social trading',
-    cols: [
-      { h: 'APPS', nodes: [{ t: 'iOS app' }, { t: 'Android app' }] },
-      { h: 'PLATFORM', nodes: [{ t: 'Social trading', s: 'Azure', hi: true }] },
-      { h: 'FEATURES', nodes: [{ t: 'Trade execution' }, { t: 'Copy trading', s: 'follow experts' }, { t: 'Messaging', s: 'trader community' }] },
-    ],
-  },
-  {
-    slug: 'crypto-stream', no: '08', cat: 'Cloud & data',
-    stack: '.NET · gRPC · Bidirectional streaming · CoinGecko API',
-    cols: [
-      { h: 'MARKET DATA', nodes: [{ t: 'CoinGecko API', s: 'crypto prices' }] },
-      { h: 'SERVICE', nodes: [{ t: 'gRPC quote service', s: '.NET', hi: true }] },
-      { h: 'STREAMS', nodes: [{ t: 'Server streaming', s: 'live prices' }, { t: 'Bidirectional', s: 'subscriptions' }, { t: 'Clients', s: 'per-symbol feeds' }] },
-    ],
-  },
-  {
-    slug: 'vps-bridge', no: '09', cat: 'Cloud & data',
-    stack: 'Amazon SQS · Hangfire · .NET · Analytics',
-    cols: [
-      { h: 'BROKER', nodes: [{ t: 'Broker platform' }] },
-      { h: 'QUEUE', nodes: [{ t: 'Amazon SQS' }] },
-      { h: 'BRIDGE', nodes: [{ t: 'VPS bridge', s: 'Hangfire jobs', hi: true }] },
-      { h: 'OUTPUT', nodes: [{ t: 'Forex VPS', s: 'integration' }, { t: 'Analytics' }] },
-    ],
-  },
+  { slug: 'tradingview', no: '01' },
+  { slug: 'ctrader', no: '02' },
+  { slug: 'metatrader', no: '03' },
+  { slug: 'salesforce', no: '04' },
+  { slug: 'partners-portal', no: '05' },
+  { slug: 'client-area', no: '06' },
+  { slug: 'ic-social', no: '07' },
+  { slug: 'crypto-stream', no: '08' },
+  { slug: 'vps-bridge', no: '09' },
 ];
+
+/* ---------------------------------------------------------------- primitives */
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const r1 = (n) => Math.round(n * 10) / 10;
 
-function render(p) {
-  const X0 = 60, X1 = 1140;
-  const n = p.cols.length;
-  const gap = n >= 4 ? 70 : 110;
-  const colW = (X1 - X0 - gap * (n - 1)) / n;
-  const HEAD_Y = 160, MID = 384, NODE_H = 76, HI_H = 112, VGAP = 18;
-  const body = [];
-  const anchors = [];
-
-  p.cols.forEach((col, i) => {
-    const x = r1(X0 + i * (colW + gap));
-    body.push(`<text x="${x}" y="${HEAD_Y}" font-family="${MONO}" font-size="15" fill="#7a7a7a" letter-spacing="2.4">${esc(col.h)}</text>`);
-    body.push(`<line x1="${x}" y1="${HEAD_Y + 16}" x2="${r1(x + colW)}" y2="${HEAD_Y + 16}" stroke="#fff" stroke-opacity=".14"/>`);
-
-    const heights = col.nodes.map((nd) => (nd.hi && col.nodes.length === 1 ? HI_H : NODE_H));
-    const total = heights.reduce((a, b) => a + b, 0) + VGAP * (col.nodes.length - 1);
-    let y = MID - total / 2;
-    anchors[i] = [];
-
-    col.nodes.forEach((nd, k) => {
-      const h = heights[k];
-      const w = r1(colW);
-      anchors[i].push({ l: x, r: r1(x + colW), y: r1(y + h / 2) });
-
-      if (nd.hi) {
-        body.push(`<text x="${x}" y="${r1(y - 16)}" font-family="${MONO}" font-size="13" fill="#9a9a9a" letter-spacing="2.4">DELIVERED</text>`);
-      }
-      body.push(nd.hi
-        ? `<rect x="${x}" y="${r1(y)}" width="${w}" height="${h}" fill="#161616" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><rect x="${x}" y="${r1(y)}" width="4" height="${h}" fill="${GREEN}"/>`
-        : `<rect x="${x}" y="${r1(y)}" width="${w}" height="${h}" fill="#0e0e0e" stroke="#fff" stroke-opacity=".34" stroke-width="1.5"/>`);
-
-      const fs = Math.min(24, Math.floor((colW - 44) / (nd.t.length * 0.56)));
-      const ty = nd.s ? y + h / 2 - 3 : y + h / 2 + fs * 0.36;
-      body.push(`<text x="${x + 22}" y="${r1(ty)}" font-family="${SANS}" font-size="${fs}" font-weight="600" fill="#ececec">${esc(nd.t)}</text>`);
-      if (nd.s) {
-        body.push(`<text x="${x + 22}" y="${r1(y + h / 2 + 24)}" font-family="${MONO}" font-size="14" fill="${nd.hi ? '#a0a0a0' : '#858585'}" letter-spacing="1.2">${esc(nd.s.toUpperCase())}</text>`);
-      }
-      y += h + VGAP;
-    });
-  });
-
-  // orthogonal connectors through a vertical bus between each pair of columns
-  for (let i = 0; i < n - 1; i++) {
-    const A = anchors[i], B = anchors[i + 1];
-    const bus = r1(X0 + i * (colW + gap) + colW + gap / 2);
-    const ys = [...A, ...B].map((a) => a.y);
-    const y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const line = 'stroke="#fff" stroke-opacity=".42" stroke-width="1.5"';
-    if (y1 > y0) body.push(`<line x1="${bus}" y1="${y0}" x2="${bus}" y2="${y1}" ${line}/>`);
-    A.forEach((a) => {
-      body.push(`<line x1="${a.r}" y1="${a.y}" x2="${bus}" y2="${a.y}" ${line}/>`);
-      body.push(`<rect x="${a.r - 4}" y="${a.y - 4}" width="8" height="8" fill="#0a0a0a" stroke="#fff" stroke-opacity=".7"/>`);
-      body.push(`<circle cx="${bus}" cy="${a.y}" r="3.5" fill="#fff"/>`);
-    });
-    B.forEach((b) => {
-      body.push(`<line x1="${bus}" y1="${b.y}" x2="${b.l - 10}" y2="${b.y}" ${line}/>`);
-      body.push(`<path d="M${b.l - 11} ${b.y - 6}L${b.l - 1} ${b.y}L${b.l - 11} ${b.y + 6}Z" fill="#cfcfcf"/>`);
-      body.push(`<circle cx="${bus}" cy="${b.y}" r="3.5" fill="#fff"/>`);
-    });
-  }
-
-  const marks = [];
-  for (let x = 120; x < W; x += 120) {
-    for (let y = 270; y < H - 60; y += 120) marks.push(`M${x - 5} ${y}H${x + 5}M${x} ${y - 5}V${y + 5}`);
-  }
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<defs>
-<pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
-<radialGradient id="v" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
-</defs>
-<rect width="${W}" height="${H}" fill="#0a0a0a"/>
-<rect width="${W}" height="${H}" fill="url(#g)"/>
-<path d="${marks.join('')}" stroke="#fff" stroke-opacity=".16" fill="none"/>
-<rect width="${W}" height="${H}" fill="url(#v)"/>
-<text x="60" y="74" font-family="${MONO}" font-size="16" fill="#fff" letter-spacing="3">CASE ${esc(p.no)}</text>
-<text x="172" y="74" font-family="${MONO}" font-size="16" fill="#8a8a8a" letter-spacing="3">/ ${esc(p.cat.toUpperCase())}</text>
-<text x="1140" y="74" text-anchor="end" font-family="${MONO}" font-size="16" fill="#5c5c5c" letter-spacing="3">SYSTEM ARCHITECTURE</text>
-<line x1="60" y1="98" x2="1140" y2="98" stroke="#fff" stroke-opacity=".12"/>
-${body.join('\n')}
-<line x1="60" y1="576" x2="1140" y2="576" stroke="#fff" stroke-opacity=".12"/>
-<text x="60" y="608" font-family="${MONO}" font-size="15" fill="#7a7a7a" letter-spacing="1.6">${esc(p.stack.toUpperCase())}</text>
-<rect x="1130" y="598" width="10" height="10" fill="${GREEN}"/>
-</svg>`;
+function text(x, y, s, o = {}) {
+  const a = [`x="${r1(x)}"`, `y="${r1(y)}"`, `font-family="${SANS}"`, `font-size="${o.size || 19}"`, `fill="${o.fill || C.text}"`];
+  if (o.weight) a.push(`font-weight="${o.weight}"`);
+  if (o.anchor) a.push(`text-anchor="${o.anchor}"`);
+  return `<text ${a.join(' ')}>${esc(s)}</text>`;
 }
+
+function labelBlock(cx, cy, title, sub, size = 19) {
+  return sub
+    ? text(cx, cy - 2, title, { size, weight: 600, anchor: 'middle' }) + text(cx, cy + 20, sub, { size: 14, fill: C.sub, anchor: 'middle' })
+    : text(cx, cy + size * 0.35, title, { size, weight: 600, anchor: 'middle' });
+}
+
+const shapeStyle = (scope) => `fill="${scope ? C.nodeScope : C.node}" stroke="${scope ? C.borderScope : C.border}" stroke-width="${scope ? 1.6 : 1.4}"`;
+
+function node(x, y, w, h, title, sub, o = {}) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${shapeStyle(o.scope)}/>` + labelBlock(x + w / 2, y + h / 2, title, sub, o.size);
+}
+
+function database(x, y, w, h, title, sub, o = {}) {
+  const ry = 10;
+  return `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 1 ${x + w} ${y + ry}V${y + h - ry}A${w / 2} ${ry} 0 0 1 ${x} ${y + h - ry}Z" ${shapeStyle(o.scope)}/>` +
+    `<path d="M${x} ${y + ry}A${w / 2} ${ry} 0 0 0 ${x + w} ${y + ry}" fill="none" stroke="${o.scope ? C.borderScope : C.border}" stroke-width="${o.scope ? 1.6 : 1.4}"/>` +
+    labelBlock(x + w / 2, y + h / 2 + 6, title, sub, o.size);
+}
+
+function queue(x, y, w, h, title, o = {}) {
+  const slots = [];
+  for (let i = 0; i < 6; i++) slots.push(`<rect x="${x + w / 2 - 47 + i * 16}" y="${y + h - 24}" width="10" height="10" rx="2" fill="none" stroke="#5a5a5a"/>`);
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${shapeStyle(o.scope)}/>` +
+    text(x + w / 2, y + h / 2 - 6, title, { size: 19, weight: 600, anchor: 'middle' }) + slots.join('');
+}
+
+function group(x, y, w, h, label) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="none" stroke="${C.group}" stroke-width="1.2" stroke-dasharray="6 5"/>` +
+    text(x + 16, y + 26, label, { size: 13, fill: C.groupLabel });
+}
+
+function head(x1, y1, x2, y2) {
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 9, Wd = 4.5;
+  const bx = x2 - Math.cos(a) * L, by = y2 - Math.sin(a) * L;
+  const px = -Math.sin(a) * Wd, py = Math.cos(a) * Wd;
+  return { base: [bx, by], svg: `<path d="M${r1(x2)} ${r1(y2)}L${r1(bx + px)} ${r1(by + py)}L${r1(bx - px)} ${r1(by - py)}Z" fill="${C.head}"/>` };
+}
+
+// pts: [[x, y], ...]; arrowhead at the end (and the start when o.both)
+function edge(pts, o = {}) {
+  const p = pts.map((q) => [...q]);
+  const n = p.length;
+  const end = head(p[n - 2][0], p[n - 2][1], p[n - 1][0], p[n - 1][1]);
+  p[n - 1] = end.base;
+  let start = '';
+  if (o.both) {
+    const s = head(p[1][0], p[1][1], p[0][0], p[0][1]);
+    p[0] = s.base;
+    start = s.svg;
+  }
+  const dash = o.dashed ? ' stroke-dasharray="6 5"' : '';
+  let out = `<polyline points="${p.map((q) => q.map(r1).join(',')).join(' ')}" fill="none" stroke="${C.edge}" stroke-width="1.4"${dash}/>` + end.svg + start;
+  if (o.label) out += text(o.at[0], o.at[1], o.label, { size: 13, fill: C.label, anchor: o.anchor || 'middle' });
+  return out;
+}
+
+function legend() {
+  return `<rect x="70" y="580" width="26" height="16" rx="4" ${shapeStyle(true)}/>` + text(106, 593, 'In scope', { size: 14, fill: C.sub }) +
+    `<rect x="200" y="580" width="26" height="16" rx="4" ${shapeStyle(false)}/>` + text(236, 593, 'External', { size: 14, fill: C.sub });
+}
+
+const page = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="${C.bg}"/>
+${body}
+${legend()}
+</svg>`;
+
+/* ---------------------------------------------------------------- one diagram per project */
+
+const DIAGRAMS = {
+  // UML-style sequence: connecting TradingView to the broker and trading from the chart
+  tradingview() {
+    const cols = [['Trader', 175], ['TradingView', 465], ['Broker adapter', 755, true], ['Trading server', 1030]];
+    const out = [];
+    cols.forEach(([name, x]) => out.push(`<line x1="${x}" y1="106" x2="${x}" y2="552" stroke="#2f2f2f" stroke-width="1.2" stroke-dasharray="5 6"/>`));
+    cols.forEach(([name, x, scope]) => out.push(node(x - 105, 52, 210, 54, name, null, { scope })));
+    out.push(`<rect x="747" y="150" width="16" height="392" rx="2" fill="${C.nodeScope}" stroke="${C.borderScope}" stroke-width="1.2"/>`);
+    const msgs = [
+      [0, 1, 'Connect broker account'], [1, 2, 'OAuth 2.0 authorize'], [2, 1, 'Access token', true], [2, 1, 'Quotes & symbols'],
+      [1, 2, 'Place order'], [2, 3, 'Execute order'], [3, 2, 'Execution report', true], [2, 1, 'Order update', true],
+    ];
+    msgs.forEach(([a, b, label, dashed], i) => {
+      const y = 170 + i * 52;
+      const dir = Math.sign(cols[b][1] - cols[a][1]);
+      const fx = cols[a][1] + (a === 2 ? dir * 8 : 0);
+      const tx = cols[b][1] - (b === 2 ? dir * 8 : 0);
+      out.push(edge([[fx, y], [tx, y]], { dashed, label, at: [(fx + tx) / 2, y - 8] }));
+    });
+    return out.join('\n');
+  },
+
+  // Components: the broker's cTrader services between Spotware and the trader
+  ctrader() {
+    return [
+      group(60, 110, 300, 330, 'Spotware'),
+      node(85, 150, 250, 250, 'cTrader server', 'Open API · Manager API'),
+      group(430, 110, 340, 440, 'Broker infrastructure'),
+      node(455, 164, 290, 72, 'cTrader bridge', 'Integration services', { scope: true }),
+      node(455, 294, 290, 72, 'Reporting server', null, { scope: true }),
+      node(455, 430, 290, 72, 'SSO / OAuth 2.0', null, { scope: true }),
+      node(840, 164, 300, 72, 'cTrader apps', 'Web · desktop · mobile'),
+      node(840, 430, 300, 72, 'Client area'),
+      edge([[455, 200], [335, 200]], { label: 'Open API', at: [395, 192] }),
+      edge([[455, 330], [335, 330]], { label: 'Manager API', at: [395, 322] }),
+      edge([[840, 182], [745, 182]], { label: 'In-app actions', at: [792, 174] }),
+      edge([[745, 450], [810, 450], [810, 224], [840, 224]], { label: 'SSO', at: [818, 340], anchor: 'start' }),
+      edge([[840, 484], [745, 484]], { label: 'Sign in', at: [792, 476] }),
+    ].join('\n');
+  },
+
+  // Top-down: MetaTrader servers, the integration layer, and what consumes it
+  metatrader() {
+    return [
+      group(230, 30, 740, 140, 'MetaQuotes'),
+      node(270, 78, 300, 64, 'MT4 server'),
+      node(630, 78, 300, 64, 'MT5 server'),
+      group(230, 214, 740, 160, 'Broker infrastructure'),
+      node(270, 262, 300, 72, 'Integration services', 'Manager API · TCP', { scope: true }),
+      node(630, 262, 300, 72, 'Analytics', 'Trading data', { scope: true }),
+      edge([[420, 142], [420, 262]], { label: 'Manager API', at: [410, 206], anchor: 'end' }),
+      edge([[780, 142], [780, 196], [520, 196], [520, 262]]),
+      edge([[570, 298], [630, 298]]),
+      node(130, 444, 260, 64, 'Client area'),
+      node(470, 444, 260, 64, 'Back office'),
+      node(810, 444, 260, 64, 'Reporting'),
+      edge([[380, 334], [380, 404], [260, 404], [260, 444]]),
+      edge([[460, 334], [460, 404], [600, 404], [600, 444]]),
+      edge([[860, 334], [860, 404], [940, 404], [940, 444]]),
+    ].join('\n');
+  },
+
+  // Two-way sync between broker systems and Salesforce through one bridge
+  salesforce() {
+    return [
+      group(60, 80, 700, 440, 'Broker infrastructure'),
+      node(90, 140, 250, 64, 'Client area'),
+      node(90, 262, 250, 64, 'Trading platforms'),
+      node(90, 384, 250, 64, 'Back office'),
+      node(470, 242, 260, 104, 'API bridge', '.NET microservices', { scope: true }),
+      edge([[340, 172], [400, 172], [400, 270], [470, 270]]),
+      edge([[340, 294], [470, 294]], { label: 'Events', at: [436, 286] }),
+      edge([[340, 416], [400, 416], [400, 318], [470, 318]]),
+      group(860, 170, 280, 250, 'Salesforce'),
+      node(885, 262, 230, 64, 'Salesforce CRM'),
+      edge([[730, 280], [885, 280]], { label: 'REST API', at: [808, 272] }),
+      edge([[885, 310], [730, 310]], { dashed: true, label: 'Updates', at: [808, 332] }),
+    ].join('\n');
+  },
+
+  // Web stack: partners use the portal; data comes in from the broker's systems
+  'partners-portal'() {
+    return [
+      node(60, 268, 170, 64, 'Partners', 'IBs & affiliates'),
+      group(290, 90, 530, 430, 'Broker infrastructure'),
+      node(330, 150, 240, 72, 'Partners portal', 'Web app', { scope: true }),
+      node(330, 290, 240, 72, 'Portal API', '.NET', { scope: true }),
+      database(620, 290, 170, 86, 'Reporting DB', null, { scope: true }),
+      edge([[230, 300], [285, 300], [285, 186], [330, 186]], { label: 'HTTPS', at: [258, 292] }),
+      edge([[450, 222], [450, 290]], { label: 'REST', at: [460, 262], anchor: 'start' }),
+      edge([[570, 333], [620, 333]]),
+      node(900, 150, 240, 64, 'Trading platforms'),
+      node(900, 280, 240, 64, 'CRM'),
+      node(900, 410, 240, 64, 'Payments'),
+      edge([[900, 182], [850, 182], [850, 305], [790, 305]], { label: 'Data feeds', at: [858, 250], anchor: 'start' }),
+      edge([[900, 312], [870, 312], [870, 333], [790, 333]]),
+      edge([[900, 442], [850, 442], [850, 361], [790, 361]]),
+    ].join('\n');
+  },
+
+  // Microservices: one client area fanning out to the services behind it
+  'client-area'() {
+    return [
+      node(480, 36, 240, 60, 'Clients', 'Web & mobile'),
+      group(150, 118, 900, 304, 'Broker infrastructure'),
+      node(480, 150, 240, 64, 'Client area', 'Web app', { scope: true }),
+      node(200, 320, 240, 64, 'Accounts service', null, { scope: true }),
+      node(480, 320, 240, 64, 'Payments service', null, { scope: true }),
+      node(760, 320, 240, 64, 'Analytics', null, { scope: true }),
+      edge([[600, 96], [600, 150]], { label: 'HTTPS', at: [610, 128], anchor: 'start' }),
+      edge([[600, 214], [600, 270], [320, 270], [320, 320]]),
+      edge([[600, 214], [600, 320]]),
+      edge([[600, 214], [600, 270], [880, 270], [880, 320]]),
+      node(200, 470, 240, 64, 'MT4 / MT5 / cTrader'),
+      node(480, 470, 240, 64, 'Payment providers', 'PSPs'),
+      edge([[320, 384], [320, 470]], { label: 'Platform APIs', at: [330, 432], anchor: 'start' }),
+      edge([[600, 384], [600, 470]], { label: 'REST', at: [610, 432], anchor: 'start' }),
+    ].join('\n');
+  },
+
+  // Mobile: two apps, the social trading platform on Azure, and the broker's accounts
+  'ic-social'() {
+    return [
+      node(60, 170, 200, 64, 'iOS app'),
+      node(60, 330, 200, 64, 'Android app'),
+      group(330, 90, 520, 420, 'Azure'),
+      node(360, 210, 240, 72, 'Social trading API', '.NET', { scope: true }),
+      node(360, 360, 240, 72, 'Copy trading engine', null, { scope: true }),
+      node(650, 210, 170, 72, 'Notifications', 'Push', { scope: true }),
+      database(660, 352, 160, 90, 'Social DB', null, { scope: true }),
+      edge([[260, 202], [300, 202], [300, 236], [360, 236]], { label: 'HTTPS', at: [300, 190] }),
+      edge([[260, 362], [300, 362], [300, 262], [360, 262]]),
+      edge([[480, 282], [480, 360]], { label: 'Copy requests', at: [490, 326], anchor: 'start' }),
+      edge([[600, 246], [650, 246]]),
+      edge([[600, 396], [660, 396]]),
+      node(920, 280, 220, 72, 'Trading accounts', 'Broker'),
+      edge([[480, 432], [480, 476], [880, 476], [880, 316], [920, 316]], { label: 'Orders', at: [700, 468] }),
+    ].join('\n');
+  },
+
+  // Streaming: prices polled from CoinGecko and pushed to clients over gRPC
+  'crypto-stream'() {
+    return [
+      node(60, 262, 220, 72, 'CoinGecko API', 'REST'),
+      group(340, 150, 470, 300, '.NET service'),
+      node(370, 262, 180, 72, 'Price poller', null, { scope: true }),
+      node(600, 262, 180, 72, 'gRPC server', null, { scope: true }),
+      edge([[280, 298], [370, 298]], { label: 'Prices', at: [325, 290] }),
+      edge([[550, 298], [600, 298]]),
+      node(900, 170, 240, 64, 'Dashboard client'),
+      node(900, 390, 240, 64, 'Trading client'),
+      edge([[780, 282], [840, 282], [840, 202], [900, 202]], { label: 'Server stream', at: [848, 250], anchor: 'start' }),
+      edge([[780, 314], [840, 314], [840, 422], [900, 422]], { both: true, label: 'Bidirectional stream', at: [848, 372], anchor: 'start' }),
+    ].join('\n');
+  },
+
+  // Queue-driven: broker events through SQS to the VPS bridge workers
+  'vps-bridge'() {
+    return [
+      node(60, 266, 220, 64, 'Broker platform'),
+      group(330, 150, 470, 300, 'AWS'),
+      queue(360, 262, 170, 72, 'Amazon SQS'),
+      node(590, 262, 190, 72, 'Hangfire workers', 'VPS bridge', { scope: true }),
+      edge([[280, 298], [360, 298]], { label: 'Events', at: [320, 290] }),
+      edge([[530, 298], [590, 298]]),
+      node(900, 180, 240, 64, 'Forex VPS API'),
+      database(920, 370, 200, 90, 'Analytics DB', null, { scope: true }),
+      edge([[780, 286], [840, 286], [840, 212], [900, 212]], { label: 'REST', at: [848, 250], anchor: 'start' }),
+      edge([[780, 310], [840, 310], [840, 415], [920, 415]]),
+    ].join('\n');
+  },
+};
+
+/* ---------------------------------------------------------------- build */
 
 await mkdir(OUT, { recursive: true });
 
 for (const p of PROJECTS) {
-  const svg = Buffer.from(render(p));
+  const svg = Buffer.from(page(DIAGRAMS[p.slug]()));
   const full = await sharp(svg, { density: (72 * FULL_W) / W }).resize(FULL_W).png().toBuffer();
 
   await sharp(full).webp({ quality: 86, effort: 6 }).toFile(join(OUT, `${p.slug}-full.webp`));
