@@ -1,0 +1,12 @@
+{
+  "name": "andreas-papageorgiou-site",
+  "private": true,
+  "description": "Static personal site. Only needed to rebuild the project cover images; the site itself has no build step.",
+  "type": "module",
+  "scripts": {
+    "images": "node tools/build-covers.mjs"
+  },
+  "devDependencies": {
+    "sharp": "0.33.5"
+  }
+}

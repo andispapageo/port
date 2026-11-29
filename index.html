@@ -1,898 +1,673 @@
 <!DOCTYPE html>
-<!--[if lt IE 9 ]><html class="no-js oldie" lang="en"> <![endif]-->
-<!--[if IE 9 ]><html class="no-js oldie ie9" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><!-->
-<html class="no-js" lang="en">
-<!--<![endif]-->
-
+<html lang="en">
 <head>
-
-    <!--- basic page needs
-    ================================================== -->
     <meta charset="utf-8">
-    <title>Papageorgiou Andreas</title>
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <!-- mobile specific metas
-    ================================================== -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Andreas Papageorgiou | CTO, Trading Technology &amp; Fintech</title>
+    <meta name="description" content="Andreas Papageorgiou is a Chief Technology Officer in trading technology since 2012: real-time trading platforms (MT4, MT5, cTrader, TradingView, DxTrade), multi-region AWS, security and engineering leadership.">
+    <meta name="author" content="Andreas Papageorgiou">
+    <link rel="canonical" href="https://andispapageo.github.io/port/">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
 
-    <!-- CSS
-    ================================================== -->
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/vendor.css">
-    <link rel="stylesheet" href="css/main.css">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Andreas Papageorgiou">
+    <meta property="og:title" content="Andreas Papageorgiou | CTO, Trading Technology &amp; Fintech">
+    <meta property="og:description" content="Chief Technology Officer. Real-time trading platforms, multi-region cloud, security and engineering leadership.">
+    <meta property="og:url" content="https://andispapageo.github.io/port/">
+    <meta property="og:image" content="https://andispapageo.github.io/port/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Andreas Papageorgiou, Chief Technology Officer, Trading and Fintech">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- script
-    ================================================== -->
-    <script src="js/modernizr.js"></script>
-    <script src="js/pace.min.js"></script>
-    <!-- CDN Rawgit link to widget css -->
-    <!-- favicons
-    ================================================== -->
-   
+    <link rel="preload" href="fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/boot.js"></script>
 
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://andispapageo.github.io/port/",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Andreas Papageorgiou",
+            "jobTitle": "Chief Technology Officer",
+            "description": "Technology leader in brokerage, fintech and crypto since 2012, specialising in cloud-native, event-driven trading platforms.",
+            "url": "https://andispapageo.github.io/port/",
+            "image": "https://andispapageo.github.io/port/images/og-image.jpg",
+            "address": { "@type": "PostalAddress", "addressLocality": "Limassol", "addressCountry": "CY" },
+            "knowsAbout": ["Trading platforms", "MetaTrader 4", "MetaTrader 5", "cTrader", "TradingView", "DxTrade", "AWS", ".NET", "Microservices", "Event-driven architecture", "Fintech", "Blockchain", "Risk and anti-fraud"],
+            "sameAs": [
+                "https://www.linkedin.com/in/a-papageorgiou",
+                "https://github.com/andispapageo",
+                "https://twitter.com/Apap82239"
+            ]
+        }
+    }
+    </script>
 </head>
 
-<body id="top">
+<body>
 
-    <!-- header
-    ================================================== -->
-    <header class="s-header">
-        <div class="header-logo">
-            <svg width="30" height="30" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="#1B1F23"/>
-                </svg>
-                
-        </div>
+<a class="skip-link" href="#main">Skip to content</a>
 
-        <nav class="header-nav">
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-candles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3v4M7 13v8M17 3v8M17 17v4"/><rect x="5" y="7" width="4" height="6"/><rect x="15" y="11" width="4" height="6"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19h11.5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 20 6v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+</svg>
 
-            <a href="#0" class="header-nav__close" title="close"><span>Close</span></a>
-
-            <div class="header-nav__content">
-                <h3>Nav</h3>
-                
-                <ul class="header-nav__list">
-                    <li class="current"><a class="smoothscroll"  href="#home" title="home">Home</a></li>
-                    <li><a class="smoothscroll"  href="#about" title="about">About</a></li>
-                    <li><a class="smoothscroll"  href="#services" title="services">Services</a></li>
-                    <li><a class="smoothscroll"  href="#works" title="works">Works</a></li>
-                    <li><a class="smoothscroll"  href="#contact" title="contact">Contact</a></li>
-                </ul>
-    
-                <p>Andreas Papageorgiou - Trading Software Engineering Manager Codespace</p>
-    
-                <ul class="header-nav__social">
-                    <li>
-                        <a href="https://twitter.com/Apap82239"><i class="fa fa-twitter" aria-hidden="true"></i></a>
-                    </li>
-                    <li>
-                        <a href="https://www.linkedin.com/in/a-papageorgiou"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-                    </li>
-                </ul>
-
-            </div> <!-- end header-nav__content -->
-
-        </nav>  <!-- end header-nav -->
-
-        <a class="header-menu-toggle" href="#0">
-            <span class="header-menu-icon"></span>
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="Andreas Papageorgiou, back to top">
+            <img src="favicon.svg" width="28" height="28" alt="">
+            <span class="brand__name">Andreas Papageorgiou</span>
         </a>
 
-    </header> <!-- end s-header -->
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span><span></span>
+        </button>
 
+        <nav class="nav" id="site-nav" aria-label="Primary">
+            <ul class="nav__list">
+                <li><a href="#about">Profile</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#open-source">Open source</a></li>
+            </ul>
+            <a class="btn btn--ghost btn--sm nav__cta" href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
 
-    <!-- home
-    ================================================== -->
-    <section id="home" class="s-home target-section" data-parallax="scroll" data-image-src="images/contact-bg.jpg" data-natural-width=3000 data-natural-height=2000 data-position-y=center>
+<main id="main">
 
-        <div class="overlay"></div>
-        <div class="shadow-overlay"></div>
-
-        <div class="home-content">
-
-            <div class="row home-content__main">
-
-                <h3 style="text-transform:initial">andispapageo.github.io </h3>
-                <h3 style="text-transform:initial"><strong class="cst-name">Papageorgiou Andreas</strong> Personal Codespace </h3>
-                <h2 style="margin-top: 40px; color:#c5c5c5">
-                    Trading Platforms Engineering Manager .NET <br>
-                    Forex, Blockchain, Machine Learning
-                </h2>
-
-                <div class="home-content__buttons">
-                    <a href="#contact" class="smoothscroll btn btn--stroke">
-                        Start a Project
-                    </a>
-                    <a href="#about" class="smoothscroll btn btn--stroke">
-                        More
-                    </a>
-                </div>
-
-            </div>
-
-            <div class="home-content__scroll">
-                <a href="#about" class="scroll-link smoothscroll">
-                    <span></span>
-                </a>
-            </div>
-
-            <div class="home-content__line"></div>
-
-        </div> <!-- end home-content -->
-
-
-        <ul class="home-social">
-            <li>
-                <a href="https://github.com/andispapageo"><i class="fa fa-github" aria-hidden="true"></i><span>Github</span></a>
-            </li>
-            <li>
-                <a href="https://www.linkedin.com/in/a-papageorgiou"><i class="fa fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
-            </li>
-            <li>
-                <a href="https://twitter.com/Apap82239"><i class="fa fa-twitter" aria-hidden="true"></i><span>Twiiter</span></a>
-            </li>
-            
-        </ul> 
-        <!-- end home-social -->
-
-    </section> <!-- end s-home -->
-
-
-    <!-- about
-    ================================================== -->
-    <section id='about' class="s-about">
-
-        <div class="row section-header has-bottom-sep" data-aos="fade-up">
-            <div class="col-full">
-                <h1 class=" display-1--light">Software Development</h1>
-            </div>
-        </div> <!-- end section-header -->
-
-        <div class="row about-desc" data-aos="fade-up">
-            <div class="col-full" style="color: #f3f3f3; font-size: 16px; margin: 30px 0px;">
-                <p>
-                 Experienced .NET Engineering Manager
-                 Since 2014, cultivated extensive experience within the Foreign Exchange, Blockchain, and Fintech sectors. 
-                 Recognizing the critical importance of precision and reliability in today’s fast-paced financial markets. Our service is meticulously designed to provide comprehensive control, advanced analytical tools, and robust security measures, maintaining a competitive edge.
-                 Technical proficiency encompasses low-level programming (micro C) and advanced languages such as .NET, C++, and Java.
-                 A proven track record in developing custom microservices on platforms functioning as IaaS, PaaS, or SaaS. <br>  <p style="margin-top: 2rem; margin-bottom: 2rem !important;">
-                    "Committed to continuous learning and innovation, we strive to advance technology solutions and uphold industry best practices"
-                   </p>
-                <br><br> Key areas of expertise include:
-                 <ul class="styled-list">
-                    <li>
-                        Clean Architecture and Scalability: Designing robust, scalable trading systems.
-                    </li>
-                    <li>
-                        Dockerization: Enhancing cloud system maintainability through containerization of trading services.
-                    </li>
-                    <li>
-                        Advanced Technologies: Expert in .NET Core and AWS Serverless applications.
-                    </li>
-                    <li>
-                        Comprehensive Monitoring and Security: Implementing advanced monitoring solutions and thorough security measures.
-                    </li>
-                   </ul>
-                  
-                   
-                </p>
-                <div class="row section-header has-bottom-sep" data-aos="fade-up">
-                    <div class="col-full">
-                        <h1 class=" display-1--light">Specialisation</h1>
-                    </div>
-                </div> <!-- end section-header -->
-                <ul class="styled-list">
-                    <li class="simple-list__item">
-                        CRM, Portals, Bridge Integration, ERP, ELP.
-                    </li>
-                    <li class="simple-list__item">
-                        Trading Platforms: Metaquotes (MT5, MT4 Admin, Manager, API), Spotware (cTrader), TradingView
-                    </li>
-                    <li class="simple-list__item">
-                     Salesforce, TradingView, IC VPS, Copy Trading and Portfolio investment strategies, Social Trading (Pelican), Trading Central 
-                    </li>
-                </ul>
-            </div>
-        </div> <!-- end about-desc -->
-
-        <div class="row about-stats stats block-1-4 block-m-1-2 block-mob-full" data-aos="fade-up">
-                
-            <div class="col-block stats__col ">
-                <div class="stats__count">10</div>
-                <h5>Certifications/Courses</h5>
-            </div>
-            <div class="col-block stats__col">
-                <div class="stats__count">8</div>
-                <h5>Experience(Years)</h5>
-            </div>
-            <div class="col-block stats__col">
-                <div class="stats__count">20</div>
-                <h5>Microservices</h5>
-            </div>
-            <div class="col-block stats__col">
-                <div class="stats__count">35</div>
-                <h5>Web Projects Completed</h5>
-            </div>
-
-        </div> <!-- end about-stats -->
-
-        <div class="about__line"></div>
-
-    </section> <!-- end s-about -->
-
-
-    <!-- services
-    ================================================== -->
-    <section id='services' class="s-services">
-
-        <div class="row section-header has-bottom-sep" data-aos="fade-up">
-            <div class="col-full">
-                <h3 class="subhead">Specialities</h3>
-                <h1 class="display-2">Custom made solutions that scales</h1>
-            </div>
-        </div> <!-- end section-header -->
-
-        <div class="row services-list block-1-2 block-tab-full">
-
-            <div class="col-block service-item" data-aos="fade-up">
-                <div class="service-icon">
-                    <svg fill="grey" width="30px" height="30px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M21.527 0v32l8.181-6.516v-21.036zM17.724 25.011l-6.584 2.875v-25.104l6.584 1.948zM2.297 24.271l5.036-1.328v-16.025l-5.016-0.808z"></path> </g></svg>
-                </div>  
-                
-                <div class="service-text">
-                    <h3 class="h2">Trading CRM Systems</h3>
-                    <p>More than 6 years of experience in dynamic specialised trading CRMs for Forex and Blockchain. Salesforce CRM, Custom mase Admin and affiliation portals, admin hubs, ackoffices. 
-                        <br><br>
-                        Custom or ready made solutions for any company size. Secured and distributed softwares that elevates in cloud.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-block service-item" data-aos="fade-up">
-                <div class="service-icon">
-                    <svg width="30px" height="30px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="grey" class="bi bi-option"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M1 2.5a.5.5 0 0 1 .5-.5h3.797a.5.5 0 0 1 .439.26L11 13h3.5a.5.5 0 0 1 0 1h-3.797a.5.5 0 0 1-.439-.26L5 3H1.5a.5.5 0 0 1-.5-.5zm10 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5z"></path> </g></svg>
-                </div>  
-                
-                <div class="service-text">
-                    <h3 class="h2">MT4, MT5, cTrader API Integrations</h3>
-                    <p>Unique full covered and distributed integration of the main trading platforms of the market.
-                        <a href="https://www.metaquotes.net/">Metaquotes</a> and <a href="https://www.spotware.com/">Spotware</a>. <br><br>
-                        Experience in trading automations, ready made softwares (portals) for affiliation programs, copy or social trading (..).
-                        web trading, exhange markets integrations (..)
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-block service-item" data-aos="fade-up">
-                <div class="service-icon">
-                    <svg width="40px" height="40px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path opacity="0.4" d="M16.7998 2H6.20977C3.88977 2 2.00977 3.88 2.00977 6.19V12.37V12.56C2.00977 14.88 3.88977 16.75 6.19977 16.75H9.79977C10.3498 16.75 10.7998 17.2 10.7998 17.75V18.57C10.7998 19.12 10.3498 19.57 9.79977 19.57H7.54977C7.15977 19.57 6.83977 19.89 6.83977 20.28C6.83977 20.67 7.15977 20.99 7.54977 20.99H15.4798C15.8698 20.99 16.1898 20.67 16.1898 20.28C16.1898 19.89 15.8698 19.57 15.4798 19.57H13.2298C12.6798 19.57 12.2298 19.12 12.2298 18.57V17.75C12.2298 17.2 12.6798 16.75 13.2298 16.75H16.7998C19.1198 16.75 20.9898 14.87 20.9898 12.56V12.37V6.19C20.9898 3.88 19.1098 2 16.7998 2Z" fill="grey"></path> <path d="M19.6402 9.5H14.3502C12.6202 9.5 11.9902 10.13 11.9902 11.88V19.61C11.9902 21.37 12.6102 21.99 14.3502 21.99H19.6402C21.3702 21.99 22.0002 21.36 22.0002 19.61V11.88C22.0002 10.12 21.3802 9.5 19.6402 9.5ZM17.0002 20.32C16.3902 20.32 15.9002 19.83 15.9002 19.22C15.9002 18.61 16.3902 18.12 17.0002 18.12C17.6102 18.12 18.1002 18.61 18.1002 19.22C18.1002 19.83 17.6102 20.32 17.0002 20.32Z" fill="grey"></path> <path opacity="0.4" d="M18.1004 19.2201C18.1004 19.8301 17.6104 20.3201 17.0004 20.3201C16.3904 20.3201 15.9004 19.8301 15.9004 19.2201C15.9004 18.6101 16.3904 18.1201 17.0004 18.1201C17.6104 18.1201 18.1004 18.6201 18.1004 19.2201Z" fill="grey"></path> </g></svg>
-                </div>  
-                <div class="service-text">
-                    <h3 class="h2">.NET Webservices</h3>
-                    <p>Participation on more than 40 microservices, gives the speciality on any concerns that covers a service and its purpose in an overall infastructure (cloud).
-                        Builtin services that communicates seamsly in order to gain a flexible, fastest, modest end points.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-block service-item" data-aos="fade-up">
-                <div class="service-icon">
-                    <svg fill="grey" width="40px" height="40px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M7,13.022H11V22C8.894,21.093,7.227,17.419,7,13.022Zm6,0V22c2.1-.907,3.768-4.581,3.994-8.978ZM11,2C8.894,2.907,7.227,6.581,7,10.978H11Zm5.848,1.05a16.925,16.925,0,0,1,2.164,7.928H22A10.222,10.222,0,0,0,16.843,3.05Zm0,17.9A10.222,10.222,0,0,0,22,13.022H19.007A16.925,16.925,0,0,1,16.843,20.95ZM13.005,2v8.978H17C16.773,6.581,15.106,2.907,13.005,2ZM7.157,20.95a16.925,16.925,0,0,1-2.164-7.928H2A10.222,10.222,0,0,0,7.157,20.95Zm0-17.9A10.222,10.222,0,0,0,2,10.978H4.993A16.925,16.925,0,0,1,7.157,3.05Z"></path></g></svg>
-                </div>  
-                <div class="service-text">
-                    <h3 class="h2">Web Design</h3>
-                     Responsince web design that implements best practice for seamless results
-                    <p>
-                    </p>
-                </div>
-            </div>
-
-        </div> <!-- end services-list -->
-    </section> <!-- end s-services -->
-   
-    
-    <!-- works
-    ================================================== -->
-    <section id='works' class="s-works">
-
-        <div class="intro-wrap">
-                
-            <div class="row section-header has-bottom-sep light-sep" data-aos="fade-up">
-                <div class="col-full">
-                    <h3 class="subhead">Recent Works</h3>
-                </div>
-            </div> <!-- end section-header -->
-
-        </div> <!-- end intro-wrap -->
-
-        <div class="row works-content">
-            <div class="col-full masonry-wrap">
-                <div class="masonry">
-                   
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/tradingview.png" class="thumb-link" title="" data-size="1050x700">
-                                    <img src="images/tradingview.png"
-                                         srcset="images/tradingview.png 1x, images/tradingview.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    ICMarkets TradingView
-                                </h3>
-                                <p class="item-folio__cat">
-                                    OAuth and Adapter Intergration <br>
-                                    <a href="  https://tradingview.com">   https://tradingview.com</a>
-                                </p>
-                            </div>
-    
-                            <a href="https://tradingview.com" class="item-folio__project-link" target="_blank" title="">
-                                <i class="icon-link"></i> 
-                            </a>
-    
-                            <div class="item-folio__caption">
-                                <a href="https://tradingview.com" target="_blank" title="">
-                                    https://tradingview.com
-                                </a>
-                                <p> Main backend implementation to provide seemless data, quotes, symbols and orders of trades.</p>
-                            </div>
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-    
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/salesforce.png" class="thumb-link" title="" data-size="1050x700">
-                                    <img src="images/salesforce.png"
-                                         srcset="images/salesforce.png 1x, images/salesforce.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    ICMarkets Salesforce
-                                </h3>
-                                <p class="item-folio__cat">
-                                    Salesforce CRM system  <br>
-                                    <a href="https://salesforce.com"> https://salesforce.com</a>
-                                </p>
-                            </div>
-    
-                            <a href="https://salesforce.com" class="item-folio__project-link" title="">
-                                <i class="icon-link"></i>
-                            </a>
-    
-                            <div class="item-folio__caption">
-                                <a href="https://salesforce.com" target="_blank" title="">
-                                    https://salesforce.com
-                                </a>
-                                <p>Microservices implementation for API bridge for ICMarkets and Salesforce</p>
-                            </div>
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-
-                
-
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/icsocial.png" class="thumb-link" title="Grow Green" data-size="1050x700">
-                                    <img src="images/icsocial.png" 
-                                         srcset="images/icsocial.png 1x, images/icsocial.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    IC Social 
-                                </h3>
-                                <p class="item-folio__cat">
-                                    Android/iOS Social Trading  <br>
-                                    <a href="https://apps.apple.com/gb/app/ic-social/id1619346047">  https://apps.apple.com/gb/app/ic-social/id1619346047</a>
-                                  
-                                </p>
-                            </div>
-    
-                            <a href=https://apps.apple.com/gb/app/ic-social/id1619346047" class="item-folio__project-link" title="Project link">
-                                <i class="icon-link"></i>
-                            </a>
-                            <div class="item-folio__caption">
-                                <a href="https://apps.apple.com/gb/app/ic-social/id1619346047" target="_blank" title="">
-                                    https://apps.apple.com/gb/app/ic-social/id1619346047
-                                </a>
-                                <p>Social Trading integration for ICMarkets with Azure</p>
-                               
-                            </div>
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-
-                  
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/cTrader.png" class="thumb-link" title="" data-size="1550x700">
-                                    <img src="images/cTrader.png" 
-                                         srcset="images/cTrader.png 1x, images/cTrader.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    cTrader REST Integrations 
-                                </h3>
-                                <p class="item-folio__cat">
-                                    Integration Services, Reporting Servers, InApp(OAuth2), SSO <br>
-                                    <a href="https://ct.icmarkets.com/">https://ct.icmarkets.com/</a>
-                                </p>
-                            </div>
-    
-                            <a href="https://www.behance.net/" class="item-folio__project-link" title="">
-                                <i class="icon-link"></i>
-                            </a>
-    
-                            <div class="item-folio__caption">
-                                <a href="https://ct.icmarkets.com/">https://ct.icmarkets.com/</a>
-                                <p>Spotware API Bridge with InApp Actions, API Manager, SSO</p>
-                            </div>
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/wmt.png" class="thumb-link" title="Grow Green" data-size="1050x700">
-                                    <img src="images/wmt.png" 
-                                         srcset="images/wmt.png 1x, images/wmt.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    MT4/MT5 Integrations 
-                                </h3>0
-                                <p class="item-folio__cat">
-                                    Integration Services, Analytics for MT4, MT5 <br>
-                                    <a href=" https://webtrader.icmarkets.com/"> https://webtrader.icmarkets.com/</a>
-                                </p>
-                            </div>
-    
-                            <div class="item-folio__caption">
-                                <a href="https://webtrader.icmarkets.com/" target="_blank" title="">
-                                    https://webtrader.icmarkets.com/
-                                </a>
-                                <p>Metatrader (4,5) API Manager, TCP Integrations</p>
-                            </div>
-                          
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-                    
-
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/VpsBridge.png" class="thumb-link" title="" data-size="1550x700">
-                                    <img src="images/VpsBridge.png" 
-                                         srcset="images/VpsBridge.png 1x, images/VpsBridge.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    VPS (Virtual Private Services) Bridge 
-                                </h3>
-                                <p class="item-folio__cat">
-                                    Integration Services bridges. Analytics Forex VPS
-                                    <br>
-                                    <a href="https://www.forexvps.net/">https://www.forexvps.net/</a>
-                                </p>
-                            </div>
-    
-                            <div class="item-folio__caption">
-                                <a href="https://www.forexvps.net/" target="_blank" title="">
-                                    https://www.forexvps.net/
-                                </a>
-                                <p>Forex VPS bridge with Hangfire and SQS</p>
-                            </div>
-                          
-                        </div>
-                    </div> <!-- end masonry__brick -->
-
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/partnersportal.png" class="thumb-link" title="" data-size="1050x700">
-                                    <img src="images/partnersportal.png" 
-                                         srcset="images/partnersportal.png 1x, images/partnersportal.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    IC Markets Partners Portal 
-                                </h3>
-                                <p class="item-folio__cat">
-                                    IC Markets backend implementation and website design of Affiliation programs for Client Area and reporting systems.
-                                    <br>
-                                    <a href="https://www.icmarketspartners.com/" target="_blank" title="">
-                                        https://www.icmarketspartners.com/
-                                    </a>
-                                </p>
-
-                            </div>
-    
-                            <a href=https://apps.apple.com/gb/app/ic-social/id1619346047" class="item-folio__project-link" title="Project link">
-                                <i class="icon-link"></i>
-                            </a>
-    
-                            <div class="item-folio__caption">
-                                <a href="https://www.icmarketspartners.com/" target="_blank" title="">
-                                    https://www.icmarketspartners.com/
-                                </a>
-                                <p>ICMarkets Partners Portal, Client Area, Analytics, Dashboards</p>
-                               
-                            </div>
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-
-                    <div class="masonry__brick" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/icmarkets-gca.png" class="thumb-link" title="" data-size="1550x700">
-                                    <img src="images/icmarkets-gca.png" 
-                                         srcset="images/icmarkets-gca.png 1x, images/icmarkets-gca.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    ICMarkets 
-                                </h3>
-                                <p class="item-folio__cat">
-                                    Client Area. Dashboards, Analytics, Trading Accounts, PSPs
-                                    <br>
-                                    <a href="https://secure.icmarkets.com/" target="_blank" title="">
-                                        https://secure.icmarkets.com/
-                                    </a>
-                                </p>
-                            </div>
-    
-                            <a href="https://www.behance.net/" class="item-folio__project-link" title="">
-                                <i class="icon-link"></i>
-                            </a>
-    
-                            <div class="item-folio__caption">
-                                <a href=" https://secure.icmarkets.com" target="_blank" title="">
-                                    https://secure.icmarkets.com
-                                </a>
-                                <p>ICMarkets Dedicated Client Area</p>
-                            </div>
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-
-                    <div class="masonry__brick" style="display: none;" data-aos="fade-up">
-                        <div class="item-folio">
-                                
-                            <div class="item-folio__thumb">
-                                <a href="images/pumapay.png" class="thumb-link" title="" data-size="1550x700">
-                                    <img src="images/pumapay.png" 
-                                         srcset="images/pumapay.png 1x, images/images/pumapay.png 2x" alt="">
-                                </a>
-                            </div>
-    
-                            <div class="item-folio__text">
-                                <h3 class="item-folio__title">
-                                    PumaPay Crypto Wallet 
-                                </h3>
-                                <p class="item-folio__cat">
-                                    Android/iOS Crypto HD Blockchain Wallet
-                                    <br>
-                                    <a href="https://pumapay.io/puma-pay-app" target="_blank" title="">
-                                        https://pumapay.io/puma-pay-app
-                                    </a>
-                                </p>
-                            </div>
-    
-                            <a href="https://www.behance.net/" class="item-folio__project-link" title="">
-                                <i class="icon-link"></i>
-                            </a>
-    
-                            <div class="item-folio__caption">
-                                <a href="https://play.google.com/store/apps/details?id=com.pumapay.pumawallet&shortlink=fbefdfdb&c=click%20to%20GooglePlay%20(live%20website)&pid=website-V3-live&source_caller=ui" target="_blank" title="">
-                                    https://play.google.com/store/apps/details?id=com.pumapay
-                                </a>
-                                <p> Android/iOS Crypto HD Blockchain Wallet</p>
-                            </div>
-    
-                        </div>
-                    </div> <!-- end masonry__brick -->
-                   
-                </div> <!-- end masonry -->
-            </div> <!-- end col-full -->
-        </div> <!-- end works-content -->
-
-    </section> <!-- end s-works -->
-    <section id='' class="s-github" style="min-height: 200px; margin-bottom: 200px; display: none">
-
-        <div class="row section-header has-bottom-sep" data-aos="fade-up">
-            <div class="col-full">
-                <h3 class="subhead" style="margin-top: 80px;">Github</h3>
-            </div>
-        </div> <!-- end section-header -->
-        <div class="services-list block-1-2 block-tab-full" style="">
-            <row style="display: flex;  justify-content: center;">
-                <div class="col-md-2" style="display: grid;">
-                   <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="442" height="109" version="1.2" baseProfile="tiny" data-reactroot=""><defs/>
-                    <g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel"><g fill="#0d1117" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,0,0)"><rect x="0" y="0" width="440" height="109"/></g><rect x="0" y="0" width="441" height="108" stroke="#cfcfcf1c" stroke-width="2"/><g fill="#586069" fill-opacity="1" stroke="none" transform="matrix(1.25,0,0,1.25,17,21)"><path vector-effect="none" fill-rule="evenodd" d="M4,9 L3,9 L3,8 L4,8 L4,9 M4,6 L3,6 L3,7 L4,7 L4,6 M4,4 L3,4 L3,5 L4,5 L4,4 M4,2 L3,2 L3,3 L4,3 L4,2 M12,1 L12,13 C12,13.55 11.55,14 11,14 L6,14 L6,16 L4.5,14.5 L3,16 L3,14 L1,14 C0.45,14 0,13.55 0,13 L0,1 C0,0.45 0.45,0 1,0 L11,0 C11.55,0 12,0.45 12,1 M11,11 L1,11 L1,13 L3,13 L3,12 L6,12 L6,13 L11,13 L11,11 M11,1 L2,1 L2,10 L11,10 L11,1"/></g><g fill="grey" fill-opacity="1" stroke="grey" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"><a target="" href="https://github.com/andispapageo/btc.usd.core"><text fill="#0366d6" fill-opacity="1" stroke="none" xml:space="preserve" x="41" y="33" font-family="sans-serif" font-size="16" font-weight="630" font-style="normal">btc.usd.core</text></a></g><g fill="#586069" fill-opacity="1" stroke="#586069" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"><text fill="grey" fill-opacity="1" stroke="none" xml:space="preserve" x="17" y="65" font-family="sans-serif" font-size="14" font-weight="400" font-style="normal"> </text></g><g fill="grey" fill-opacity="1" stroke="grey" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"><text fill="grey" fill-opacity="1" stroke="none" xml:space="preserve" x="33" y="91" font-family="sans-serif" font-size="12" font-weight="400" font-style="normal">C#</text></g><g fill="grey" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,70,78)"/><g fill="grey" fill-opacity="1" stroke="grey" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"/><g fill="grey" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,133,78)"/><g fill="grey" fill-opacity="1" stroke="grey" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"/><circle cx="23" cy="86" r="7" stroke="none" fill="#178600"/></g></svg>
-                </div>
-                <div class="col-md-2" style="display: grid;">
-                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="442" height="109" version="1.2" baseProfile="tiny" data-reactroot=""><defs/><g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel"><g fill="#0d1117" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,0,0)"><rect x="0" y="0" width="440" height="109"/></g><rect x="0" y="0" width="441" height="108" stroke="#262626" stroke-width="2"/><g fill="grey" fill-opacity="1" stroke="none" transform="matrix(1.25,0,0,1.25,17,21)"><path vector-effect="none" fill-rule="evenodd" d="M4,9 L3,9 L3,8 L4,8 L4,9 M4,6 L3,6 L3,7 L4,7 L4,6 M4,4 L3,4 L3,5 L4,5 L4,4 M4,2 L3,2 L3,3 L4,3 L4,2 M12,1 L12,13 C12,13.55 11.55,14 11,14 L6,14 L6,16 L4.5,14.5 L3,16 L3,14 L1,14 C0.45,14 0,13.55 0,13 L0,1 C0,0.45 0.45,0 1,0 L11,0 C11.55,0 12,0.45 12,1 M11,11 L1,11 L1,13 L3,13 L3,12 L6,12 L6,13 L11,13 L11,11 M11,1 L2,1 L2,10 L11,10 L11,1"/></g><g fill="grey" fill-opacity="1" stroke="#0366d6" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"><a target="" href="https://github.com/andispapageo/bitcwallet"><text fill="#0366d6" fill-opacity="1" stroke="none" xml:space="preserve" x="41" y="33" font-family="sans-serif" font-size="16" font-weight="630" font-style="normal">bitcwallet</text></a></g><g fill="#586069" fill-opacity="1" stroke="#586069" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"><text fill="#586069" fill-opacity="1" stroke="none" xml:space="preserve" x="17" y="65" font-family="sans-serif" font-size="14" font-weight="400" font-style="normal"> </text></g><g fill="#24292e" fill-opacity="1" stroke="#24292e" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"><text fill="grey" fill-opacity="1" stroke="none" xml:space="preserve" x="33" y="91" font-family="sans-serif" font-size="12" font-weight="400" font-style="normal">C#</text></g><g fill="grey" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,70,78)"><a target="" href="https://github.com/andispapageo/bitcwallet"><path vector-effect="none" fill-rule="evenodd" d="M10,5 C10,3.89 9.11,3 8,3 C7.0966,2.99761 6.30459,3.60318 6.07006,4.47561 C5.83554,5.34804 6.21717,6.2691 7,6.72 L7,7.02 C6.98,7.54 6.77,8 6.37,8.4 C5.97,8.8 5.51,9.01 4.99,9.03 C4.16,9.05 3.51,9.19 2.99,9.48 L2.99,4.72 C3.77283,4.2691 4.15446,3.34804 3.91994,2.47561 C3.68541,1.60318 2.8934,0.997613 1.99,1 C0.88,1 0,1.89 0,3 C0.00428689,3.71022 0.384911,4.3649 1,4.72 L1,11.28 C0.41,11.63 0,12.27 0,13 C0,14.11 0.89,15 2,15 C3.11,15 4,14.11 4,13 C4,12.47 3.8,12 3.47,11.64 C3.56,11.58 3.95,11.23 4.06,11.17 C4.31,11.06 4.62,11 5,11 C6.05,10.95 6.95,10.55 7.75,9.75 C8.55,8.95 8.95,7.77 9,6.73 L8.98,6.73 C9.59,6.37 10,5.73 10,5 M2,1.8 C2.66,1.8 3.2,2.35 3.2,3 C3.2,3.65 2.65,4.2 2,4.2 C1.35,4.2 0.8,3.65 0.8,3 C0.8,2.35 1.35,1.8 2,1.8 M2,14.21 C1.34,14.21 0.8,13.66 0.8,13.01 C0.8,12.36 1.35,11.81 2,11.81 C2.65,11.81 3.2,12.36 3.2,13.01 C3.2,13.66 2.65,14.21 2,14.21 M8,6.21 C7.34,6.21 6.8,5.66 6.8,5.01 C6.8,4.36 7.35,3.81 8,3.81 C8.65,3.81 9.2,4.36 9.2,5.01 C9.2,5.66 8.65,6.21 8,6.21 "/></a></g><g fill="grey" fill-opacity="1" stroke="grey" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"><a target="" href="https://github.com/andispapageo/bitcwallet/network/members"><text fill="#586069" fill-opacity="1" stroke="none" xml:space="preserve" x="91" y="91" font-family="sans-serif" font-size="12" font-weight="400" font-style="normal">1</text></a></g><g fill="#000000" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,133,78)"/><g fill="#586069" fill-opacity="1" stroke="#586069" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"/><circle cx="23" cy="86" r="7" stroke="none" fill="#178600"/></g></svg>
-                </div>
-            </row>
-            <div class="row section-header has-bottom-sep" data-aos="fade-up" style="margin-top: 70px;">
-                <div class="col-full">
-                    <h3 class="subhead">Private Repositories</h3>
-                </div>
-            </div> <!-- end section-header -->
-            <div class="container">
-                <div class="row" style="display: flex;  justify-content: center;">
-                  <div class="col-sm">
-                    /MT5-Integration 
-                  </div>
-                  <div class="col-sm">
-                    /MT4-Integration 
-                  </div>
-                  <div class="col-sm">
-                    /cTrader-Integration 
-                  </div>
-                  <div class="col-sm">
-                    /cTrader-oAuth 
-                  </div>
-                  <div class="col-sm">
-                    /VPS-Bridge 
-                  </div>
-                </div>
-                <div class="row" style="display: flex;  justify-content: center;">
-                    <div class="col-sm">
-                        /ICSocial-Integration 
-                      </div>
-                    <div class="col-sm">
-                      /Backoffice-Hangfire 
-                    </div>
-                    <div class="col-sm">
-                      /Salesforce Bridge Hub-Hangfire 
-                    </div>
-                    <div class="col-sm">
-                      /Salesforce Connect-OData 
-                    </div>
-                </div>
-                <div class="row" style="display: flex;  justify-content: center;">
-                    <div class="col-sm">
-                      /IFS.Plus - WCF 
-                     </div>
-                    <div class="col-sm">
-                      /BaseLib - Nuget 
-                    </div>
-                    <div class="col-sm">
-                      /Backoffice - Auth KMS - Identity
-                    </div>
-                    <div class="col-sm">
-                      /DWH - Lots checker 
-                    </div>
-                    <div class="col-sm">
-                      /Data Feeder Quotes  
-                    </div>
-                    
-                </div>
-                <div class="row" style="display: flex;  justify-content: center;">
-                    <div class="col-sm">
-                       /Partner Dynamic Pages 
-                    </div>
-                    <div class="col-sm">
-                      /Selenium .NET - ICMarkets Website
-                    </div>
-                    <div class="col-sm">
-                        /Selenium .NET - Client Area
-                    </div>
-                </div>
-              </div>
+    <!-- hero -->
+    <section class="hero" id="top" data-nav="">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
+        <div class="hero__chart" aria-hidden="true">
+            <svg viewBox="0 0 1440 400" preserveAspectRatio="none" focusable="false">
+                <defs>
+                    <linearGradient id="hero-stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4de450"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+                    <linearGradient id="hero-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".2"/><stop offset="1" stop-color="#4de450" stop-opacity="0"/></linearGradient>
+                </defs>
+                <path class="hero__area" d="M0 307L23.2 319.6L46.4 337.1L69.6 325.9L92.9 324.2L116.1 314.4L139.3 343.6L162.5 338.6L185.7 335L208.9 318.5L232.1 299.5L255.4 318.3L278.6 330.8L301.8 314.7L325 292.5L348.2 276L371.4 260.1L394.6 253.4L417.9 235.9L441.1 254.6L464.3 250.1L487.5 258.8L510.7 256.3L533.9 222L557.1 220.4L580.4 198.8L603.6 217.7L626.8 209.4L650 203.7L673.2 198.3L696.4 184.5L719.6 165.5L742.9 154.2L766.1 191.7L789.3 210.3L812.5 215.1L835.7 207.7L858.9 211.8L882.1 206.8L905.4 190L928.6 180L951.8 167.5L975 162.1L998.2 170L1021.4 159.5L1044.6 136.2L1067.9 141L1091.1 123.5L1114.3 123.2L1137.5 113.6L1160.7 97.8L1183.9 78.5L1207.1 105.5L1230.4 97.6L1253.6 68.1L1276.8 88.4L1300 78L1300 400L0 400Z"/>
+                <path class="hero__line" d="M0 307L23.2 319.6L46.4 337.1L69.6 325.9L92.9 324.2L116.1 314.4L139.3 343.6L162.5 338.6L185.7 335L208.9 318.5L232.1 299.5L255.4 318.3L278.6 330.8L301.8 314.7L325 292.5L348.2 276L371.4 260.1L394.6 253.4L417.9 235.9L441.1 254.6L464.3 250.1L487.5 258.8L510.7 256.3L533.9 222L557.1 220.4L580.4 198.8L603.6 217.7L626.8 209.4L650 203.7L673.2 198.3L696.4 184.5L719.6 165.5L742.9 154.2L766.1 191.7L789.3 210.3L812.5 215.1L835.7 207.7L858.9 211.8L882.1 206.8L905.4 190L928.6 180L951.8 167.5L975 162.1L998.2 170L1021.4 159.5L1044.6 136.2L1067.9 141L1091.1 123.5L1114.3 123.2L1137.5 113.6L1160.7 97.8L1183.9 78.5L1207.1 105.5L1230.4 97.6L1253.6 68.1L1276.8 88.4L1300 78"/>
+            </svg>
+            <span class="hero__dot"></span>
         </div>
 
-    </section> <!-- end s-works -->
-
-    <!-- contact
-    ================================================== -->
-    <section id="contact" class="s-contact">
-
-        <div class="overlay"></div>
-        <div class="contact__line"></div>
-
-        <div class="row section-header" data-aos="fade-up">
-            <div class="col-full">
-                <h3 class="subhead">Contact Us</h3>
-                <h1 class="display-2 display-2--light">Reach out for a new project</h1>
+        <div class="container">
+            <div class="hero__content">
+                <p class="eyebrow">Chief Technology Officer · Trading &amp; Fintech</p>
+                <h1 class="hero__title">Andreas Papageorgiou</h1>
+                <p class="hero__lead">Andreas builds and runs the technology behind global trading: the platforms clients trade on, the cloud they run in, the controls that keep them safe, and the engineering organisations that deliver them.</p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="#work">View selected work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <a class="btn btn--ghost" href="#contact">Get in touch</a>
+                </div>
             </div>
+
+            <dl class="metrics">
+                <div class="metric">
+                    <dt class="metric__label">Engineers led</dt>
+                    <dd class="metric__value">100+</dd>
+                </div>
+                <div class="metric">
+                    <dt class="metric__label">Microservices delivered</dt>
+                    <dd class="metric__value">60+</dd>
+                </div>
+                <div class="metric">
+                    <dt class="metric__label">Trading platforms integrated</dt>
+                    <dd class="metric__value">5</dd>
+                </div>
+                <div class="metric">
+                    <dt class="metric__label">In trading technology since</dt>
+                    <dd class="metric__value">2012</dd>
+                </div>
+            </dl>
         </div>
+    </section>
 
-        <div class="row contact-content" data-aos="fade-up">
-            
-            <div class="contact-primary" style="display: none;">
-
-                <h3 class="h6">Send Us A Message</h3>
-
-                <form name="contactForm" id="contactForm" method="post" action="" novalidate="novalidate">
-                    <fieldset>
-    
-                    <div class="form-field">
-                        <input name="contactName" type="text" id="contactName" placeholder="Your Name" value="" minlength="2" required="" aria-required="true" class="full-width">
-                    </div>
-                    <div class="form-field">
-                        <input name="contactEmail" type="email" id="contactEmail" placeholder="Your Email" value="" required="" aria-required="true" class="full-width">
-                    </div>
-                    <div class="form-field">
-                        <input name="contactSubject" type="text" id="contactSubject" placeholder="Subject" value="" class="full-width">
-                    </div>
-                    <div class="form-field">
-                        <textarea name="contactMessage" id="contactMessage" placeholder="Your Message" rows="10" cols="50" required="" aria-required="true" class="full-width"></textarea>
-                    </div>
-                    <div class="form-field">
-                        <button class="full-width btn--primary">Submit</button>
-                        <div class="submit-loader">
-                            <div class="text-loader">Sending...</div>
-                            <div class="s-loader">
-                                <div class="bounce1"></div>
-                                <div class="bounce2"></div>
-                                <div class="bounce3"></div>
-                            </div>
-                        </div>
-                    </div>
-    
-                    </fieldset>
-                </form>
-
-                <!-- contact-warning -->
-                <div class="message-warning">
-                    Something went wrong. Please try again.
-                </div> 
-            
-                <!-- contact-success -->
-                <div class="message-success">
-                    Your message was sent, thank you!<br>
-                </div>
-
-            </div> <!-- end contact-primary -->
-
-            <div class="contact-secondary">
-                <div class="contact-info">
- 
-                    
-                    <h3 class="h6 hide-on-fullwidth">Contact Info</h3>
-
-                    <div class="cinfo">
-                        <h5>Where to Find Us</h5>
-                        <p>
-                           
-                            Limassol 28th October 331<br>
-                            3106 Limassol Cyprus
-                        </p>
-                    </div>
-
-                    <div class="cinfo">
-                        <h5>Email Us At</h5>
-                        <p>
-                           andispapageo4@outlook.com
-                        </p>
-                    </div>
-
-                    <div class="cinfo">
-                        <h5>Call Us At</h5>
-                        <p>
-                            Phone: (+357) 99344092<br>
-                        </p>
-                    </div>
-
-                    <ul class="contact-social">
-                        <li>
-                            <a href="https://twitter.com/Apap82239"><i class="fa fa-twitter" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/a-papageorgiou"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-                        </li>
-                       
-                      
-                    </ul> <!-- end contact-social -->
-
-                </div> <!-- end contact-info -->
-            </div> <!-- end contact-secondary -->
-
-        </div> <!-- end contact-content -->
-
-    </section> <!-- end s-contact -->
-
-
-    <!-- footer
-    ================================================== -->
-
-    <!-- photoswipe background
-    ================================================== -->
-    <div aria-hidden="true" class="pswp" role="dialog" tabindex="-1">
-
-        <div class="pswp__bg"></div>
-        <div class="pswp__scroll-wrap">
-
-            <div class="pswp__container">
-                <div class="pswp__item"></div>
-                <div class="pswp__item"></div>
-                <div class="pswp__item"></div>
-            </div>
-
-            <div class="pswp__ui pswp__ui--hidden">
-                <div class="pswp__top-bar">
-                    <div class="pswp__counter"></div><button class="pswp__button pswp__button--close" title="Close (Esc)"></button> <button class="pswp__button pswp__button--share" title=
-                    "Share"></button> <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button> <button class="pswp__button pswp__button--zoom" title=
-                    "Zoom in/out"></button>
-                    <div class="pswp__preloader">
-                        <div class="pswp__preloader__icn">
-                            <div class="pswp__preloader__cut">
-                                <div class="pswp__preloader__donut"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-                    <div class="pswp__share-tooltip"></div>
-                </div><button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button> <button class="pswp__button pswp__button--arrow--right" title=
-                "Next (arrow right)"></button>
-                <div class="pswp__caption">
-                    <div class="pswp__caption__center"></div>
-                </div>
-            </div>
-
-        </div>
-
-    </div> <!-- end photoSwipe background -->
-
-
-    <!-- preloader
-    ================================================== -->
-    <div id="preloader">
-        <div id="loader">
-            <div class="line-scale-pulse-out">
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
+    <!-- platforms strip -->
+    <div class="platforms" aria-label="Platforms and ecosystems">
+        <div class="container platforms__inner">
+            <p class="platforms__label">Platforms &amp; ecosystems</p>
+            <div class="marquee">
+                <ul class="marquee__track"><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>MetaTrader 4</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>MetaTrader 5</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>cTrader</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>TradingView</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>DxTrade</li><li><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>AWS</li><li><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Azure</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Salesforce</li></ul>
+                <ul class="marquee__track" aria-hidden="true"><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>MetaTrader 4</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>MetaTrader 5</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>cTrader</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>TradingView</li><li><svg class="icon" aria-hidden="true"><use href="#i-candles"/></svg>DxTrade</li><li><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>AWS</li><li><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Azure</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Salesforce</li></ul>
             </div>
         </div>
     </div>
 
+    <!-- profile -->
+    <section class="section" id="about" data-nav="about">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">01 — Profile</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">Board-facing technology leader for <em>brokerage, fintech and crypto</em>.</h2>
+                </div>
+            </header>
 
-    <!-- Java Script
-    ================================================== -->
-    <script src="js/jquery-3.2.1.min.js"></script>
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
+            <div class="profile">
+                <dl class="facts" data-reveal>
+                    <div><dt>Role</dt><dd>Chief Technology Officer</dd></div>
+                    <div><dt>Sectors</dt><dd>Forex, fintech, blockchain</dd></div>
+                    <div><dt>Since</dt><dd>2012</dd></div>
+                    <div><dt>Based in</dt><dd>Limassol, Cyprus</dd></div>
+                    <div><dt>Certifications</dt><dd>12 certifications &amp; courses</dd></div>
+                    <div><dt>Languages</dt><dd>.NET / C#, C++, Java</dd></div>
+                </dl>
 
+                <div class="profile__body" data-reveal>
+                    <p class="profile__lead">Since 2012 he has built and led engineering across the foreign exchange, blockchain and fintech sectors, from hands-on platform engineering to accountability for a global technology estate.</p>
+                    <div class="profile__cols">
+                        <p>Previously he led the global engineering organisation at IC Markets Group. The remit spanned the full brokerage technology ecosystem: trading platforms (MT4, MT5, cTrader, TradingView, DxTrade), the AWS cloud platform, security, and a 100+ engineer, multi-region organisation.</p>
+                        <p>He specialises in real-time, cloud-native and event-driven architecture for high-volume trading: multi-account, multi-region AWS and streaming microservices across the whole stack, from platforms and CRM/back office to partner/IB platforms and enterprise risk and anti-fraud.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- mandate -->
+    <section class="section" id="mandate" data-nav="about">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">02 — Mandate</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">End-to-end technology accountability for <em>global brokerage</em>.</h2>
+                </div>
+            </header>
+
+            <div class="cells cells--4">
+                <article class="cell pillar" data-reveal>
+                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-candles"/></svg></span>
+                    <h3>Trading platforms</h3>
+                    <p>MT4, MT5, cTrader, TradingView and DxTrade: integrations, bridges, Manager and Admin APIs, SSO and in-app OAuth.</p>
+                </article>
+                <article class="cell pillar" data-reveal>
+                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-cloud"/></svg></span>
+                    <h3>Cloud platform</h3>
+                    <p>Multi-account, multi-region AWS with event-driven, streaming microservices built for high-volume, real-time trading.</p>
+                </article>
+                <article class="cell pillar" data-reveal>
+                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+                    <h3>Security &amp; risk</h3>
+                    <p>Platform security, identity and key management, comprehensive monitoring, and enterprise risk and anti-fraud systems.</p>
+                </article>
+                <article class="cell pillar" data-reveal>
+                    <span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                    <h3>Engineering organisation</h3>
+                    <p>Leading 100+ engineers across multiple regions, and reporting to the board on technology strategy, delivery and risk.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- achievements -->
+    <section class="section" id="achievements" data-nav="achievements">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">03 — Achievements</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">Selected <em>achievements</em>.</h2>
+                    <p class="section-intro">What he has built and led over more than a decade in trading technology.</p>
+                </div>
+            </header>
+
+            <div class="cells cells--3">
+                <article class="cell achievement" data-reveal>
+                    <p class="achievement__value">100+</p>
+                    <h3>Global engineering organisation</h3>
+                    <p>Led a multi-region organisation of more than 100 engineers at IC Markets Group, reporting to the board on technology strategy, delivery and risk.</p>
+                </article>
+                <article class="cell achievement" data-reveal>
+                    <p class="achievement__value">5</p>
+                    <h3>Trading platforms, one ecosystem</h3>
+                    <p>Integrated MT4, MT5, cTrader, TradingView and DxTrade into one brokerage ecosystem, with bridges, Manager and Admin APIs, SSO and in-app OAuth.</p>
+                </article>
+                <article class="cell achievement" data-reveal>
+                    <p class="achievement__value">60+</p>
+                    <h3>Microservices on multi-region AWS</h3>
+                    <p>Event-driven, streaming microservices on multi-account, multi-region AWS, built for high-volume, real-time trading.</p>
+                </article>
+                <article class="cell achievement" data-reveal>
+                    <p class="achievement__value">E2E</p>
+                    <h3>The full trading stack</h3>
+                    <p>Ownership from trading platforms and market data to CRM and back office, partner/IB platforms, the client area and PSPs, and enterprise risk and anti-fraud.</p>
+                </article>
+                <article class="cell achievement" data-reveal>
+                    <p class="achievement__value">80+</p>
+                    <h3>Projects delivered</h3>
+                    <p>From trading CRMs, back offices and affiliate portals to Salesforce integration, client portals and the IC Social app, for forex and crypto businesses.</p>
+                </article>
+                <article class="cell achievement" data-reveal>
+                    <p class="achievement__value">12</p>
+                    <h3>Certifications &amp; courses</h3>
+                    <p>Formal certifications and courses alongside more than a decade of hands-on delivery and leadership.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- experience -->
+    <section class="section" id="experience" data-nav="experience">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">04 — Experience</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">More than a decade in <em>trading technology</em>.</h2>
+                </div>
+            </header>
+
+            <ol class="roles">
+                <li class="role" data-reveal>
+                    <p class="role__period">Present</p>
+                    <div class="role__head">
+                        <h3>Chief Technology Officer</h3>
+                    </div>
+                    <div class="role__desc">
+                        <p>Technology strategy and delivery across trading platforms, cloud infrastructure, security and engineering teams.</p>
+                    </div>
+                </li>
+                <li class="role" data-reveal>
+                    <p class="role__period">Previously</p>
+                    <div class="role__head">
+                        <h3>Head of Engineering</h3>
+                        <p class="role__org">IC Markets Group</p>
+                    </div>
+                    <div class="role__desc">
+                        <p>Board-facing leader of the global engineering organisation, with a remit spanning trading platforms (MT4, MT5, cTrader, TradingView, DxTrade), the AWS cloud platform, security and a 100+ engineer, multi-region organisation.</p>
+                        <p>Delivered the TradingView, cTrader and MT4/MT5 integrations, the Salesforce CRM bridge, IC Social, the Partners Portal and the Client Area.</p>
+                    </div>
+                </li>
+                <li class="role" data-reveal>
+                    <p class="role__period">Earlier</p>
+                    <div class="role__head">
+                        <h3>Fintech, forex &amp; blockchain engineering</h3>
+                    </div>
+                    <div class="role__desc">
+                        <p>Six-plus years building specialised trading CRMs, back offices and affiliate portals for forex and crypto, Android crypto wallets, and .NET microservices delivered as IaaS, PaaS and SaaS.</p>
+                    </div>
+                </li>
+                <li class="role" data-reveal>
+                    <p class="role__period">2012</p>
+                    <div class="role__head">
+                        <h3>Started in trading technology</h3>
+                    </div>
+                    <div class="role__desc">
+                        <p>Began building software for the foreign exchange, blockchain and fintech sectors.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- work -->
+    <section class="section" id="work" data-nav="work">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">05 — Selected work</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">Platforms and integrations <em>delivered</em>.</h2>
+                    <p class="section-intro">Each view shows the system's architecture, with the part he delivered marked. Open a case for details.</p>
+                </div>
+            </header>
+
+            <div class="filters" role="group" aria-label="Filter projects" data-reveal>
+                <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span>09</span></button>
+                <button class="filter" type="button" data-filter="platforms" aria-pressed="false">Trading platforms <span>03</span></button>
+                <button class="filter" type="button" data-filter="crm" aria-pressed="false">CRM &amp; portals <span>03</span></button>
+                <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile <span>01</span></button>
+                <button class="filter" type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; data <span>02</span></button>
+            </div>
+
+            <div class="work-grid">
+
+                <article class="work-card work-card--feature" data-cat="platforms" data-reveal>
+                    <a class="work-card__media" href="images/work/tradingview-full.webp" aria-label="Open case: TradingView integration">
+                        <img src="images/work/tradingview-640.webp" srcset="images/work/tradingview-640.webp 640w, images/work/tradingview-1280.webp 1280w" sizes="(min-width: 1100px) 680px, (min-width: 700px) 48vw, 92vw" width="640" height="336" alt="Architecture: broker trading servers and market data flow through the broker adapter to TradingView quotes, symbols and orders">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>01</span> <span class="work-card__cat">Trading platforms</span></p>
+                        <h3 class="work-card__title">TradingView integration</h3>
+                        <p class="work-card__desc">Broker backend connecting IC Markets to TradingView.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>The core backend that delivers market data, quotes, symbols and orders to TradingView, so IC Markets clients can trade directly from TradingView charts. Clients sign in with OAuth through a dedicated broker adapter.</p>
+                        </div>
+                        <ul class="tags"><li>OAuth</li><li>Broker adapter</li><li>Market data</li><li>Orders</li></ul>
+                        <a class="work-card__link" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">tradingview.com <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="platforms" data-reveal>
+                    <a class="work-card__media" href="images/work/ctrader-full.webp" aria-label="Open case: cTrader integrations">
+                        <img src="images/work/ctrader-640.webp" srcset="images/work/ctrader-640.webp 640w, images/work/ctrader-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: Spotware cTrader Open API and Manager API connect through the cTrader bridge to SSO, in-app actions and reporting servers" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>02</span> <span class="work-card__cat">Trading platforms</span></p>
+                        <h3 class="work-card__title">cTrader integrations</h3>
+                        <p class="work-card__desc">Spotware API bridge with SSO and in-app actions.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>Integration services and reporting servers for cTrader, built on the Spotware APIs, with in-app OAuth2 actions, an API manager and single sign-on for IC Markets clients.</p>
+                        </div>
+                        <ul class="tags"><li>cTrader Open API</li><li>OAuth2</li><li>SSO</li><li>Reporting</li></ul>
+                        <a class="work-card__link" href="https://ct.icmarkets.com/" target="_blank" rel="noopener noreferrer">ct.icmarkets.com <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="platforms" data-reveal>
+                    <a class="work-card__media" href="images/work/metatrader-full.webp" aria-label="Open case: MT4 and MT5 integrations">
+                        <img src="images/work/metatrader-640.webp" srcset="images/work/metatrader-640.webp 640w, images/work/metatrader-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: MT4 and MT5 servers connect through integration services to analytics, accounts and reporting" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>03</span> <span class="work-card__cat">Trading platforms</span></p>
+                        <h3 class="work-card__title">MT4 / MT5 integrations</h3>
+                        <p class="work-card__desc">Manager API and TCP integration services for MetaTrader.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>Integration services and analytics for MetaTrader 4 and 5, built on the MT4 and MT5 Manager APIs and TCP integrations, connecting the trading servers to the rest of the brokerage platform.</p>
+                        </div>
+                        <ul class="tags"><li>MT4 / MT5 Manager API</li><li>TCP</li><li>Analytics</li></ul>
+                        <a class="work-card__link" href="https://webtrader.icmarkets.com/" target="_blank" rel="noopener noreferrer">webtrader.icmarkets.com <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="crm" data-reveal>
+                    <a class="work-card__media" href="images/work/salesforce-full.webp" aria-label="Open case: Salesforce CRM bridge">
+                        <img src="images/work/salesforce-640.webp" srcset="images/work/salesforce-640.webp 640w, images/work/salesforce-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: client area, trading accounts and back office connect through .NET microservices to Salesforce CRM" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>04</span> <span class="work-card__cat">CRM &amp; portals</span></p>
+                        <h3 class="work-card__title">Salesforce CRM bridge</h3>
+                        <p class="work-card__desc">Microservices API bridge between IC Markets and Salesforce.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>A .NET microservices API bridge connecting IC Markets' broker systems, including the client area, trading accounts and back office, with Salesforce CRM.</p>
+                        </div>
+                        <ul class="tags"><li>Salesforce</li><li>.NET</li><li>Microservices</li><li>API bridge</li></ul>
+                        <a class="work-card__link" href="https://www.salesforce.com/" target="_blank" rel="noopener noreferrer">salesforce.com <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="crm" data-reveal>
+                    <a class="work-card__media" href="images/work/partners-portal-full.webp" aria-label="Open case: Partners Portal">
+                        <img src="images/work/partners-portal-640.webp" srcset="images/work/partners-portal-640.webp 640w, images/work/partners-portal-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: trading platforms, CRM and payments feed the partners portal backend, which serves client statistics, commission reports and campaign tools" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>05</span> <span class="work-card__cat">CRM &amp; portals</span></p>
+                        <h3 class="work-card__title">Partners Portal</h3>
+                        <p class="work-card__desc">Affiliate programme backend, reporting and dashboards.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>The backend for the IC Markets Partners programme: a partner client area with analytics and dashboards covering introduced clients, visitor statistics, commission and payment reports, and campaign tools.</p>
+                        </div>
+                        <ul class="tags"><li>Partner / IB platform</li><li>Reporting</li><li>Dashboards</li></ul>
+                        <a class="work-card__link" href="https://www.icmarketspartners.com/" target="_blank" rel="noopener noreferrer">icmarketspartners.com <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="crm" data-reveal>
+                    <a class="work-card__media" href="images/work/client-area-full.webp" aria-label="Open case: Client Area">
+                        <img src="images/work/client-area-640.webp" srcset="images/work/client-area-640.webp 640w, images/work/client-area-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: the web client area connects through client services to trading accounts, payment providers and dashboards" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>06</span> <span class="work-card__cat">CRM &amp; portals</span></p>
+                        <h3 class="work-card__title">Client Area</h3>
+                        <p class="work-card__desc">Secure client portal for accounts, payments and analytics.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>IC Markets' dedicated client area, with trading account management, payment service provider (PSP) integrations, dashboards and analytics.</p>
+                        </div>
+                        <ul class="tags"><li>Client portal</li><li>Trading accounts</li><li>PSPs</li><li>Dashboards</li></ul>
+                        <a class="work-card__link" href="https://secure.icmarkets.com/" target="_blank" rel="noopener noreferrer">secure.icmarkets.com <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="mobile" data-reveal>
+                    <a class="work-card__media" href="images/work/ic-social-full.webp" aria-label="Open case: IC Social">
+                        <img src="images/work/ic-social-640.webp" srcset="images/work/ic-social-640.webp 640w, images/work/ic-social-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: iOS and Android apps connect to the social trading platform on Azure for trade execution, copy trading and messaging" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>07</span> <span class="work-card__cat">Mobile</span></p>
+                        <h3 class="work-card__title">IC Social</h3>
+                        <p class="work-card__desc">Social and copy-trading app for iOS and Android.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>The social trading integration for IC Markets on Azure, powering the IC Social app on iOS and Android, where clients trade, copy experienced traders and message other traders in one place.</p>
+                        </div>
+                        <ul class="tags"><li>iOS</li><li>Android</li><li>Azure</li><li>Social trading</li></ul>
+                        <a class="work-card__link" href="https://apps.apple.com/gb/app/ic-social/id1619346047" target="_blank" rel="noopener noreferrer">App Store: IC Social <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="cloud" data-reveal>
+                    <a class="work-card__media" href="images/work/crypto-stream-full.webp" aria-label="Open case: Live crypto stream">
+                        <img src="images/work/crypto-stream-640.webp" srcset="images/work/crypto-stream-640.webp 640w, images/work/crypto-stream-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: CoinGecko market data flows into a gRPC quote service that serves server streams, bidirectional subscriptions and clients" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>08</span> <span class="work-card__cat">Cloud &amp; data</span></p>
+                        <h3 class="work-card__title">Live crypto stream</h3>
+                        <p class="work-card__desc">Real-time crypto price streaming over gRPC.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>An open-source .NET service that streams live cryptocurrency prices over gRPC: server streaming for price feeds, bidirectional streaming for client subscriptions, and CoinGecko as the market data source.</p>
+                        </div>
+                        <ul class="tags"><li>.NET</li><li>gRPC</li><li>Bidirectional streaming</li><li>CoinGecko API</li></ul>
+                        <a class="work-card__link" href="https://github.com/andispapageo/StreamingQuotes-gRPC" target="_blank" rel="noopener noreferrer">Source on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+                <article class="work-card" data-cat="cloud" data-reveal>
+                    <a class="work-card__media" href="images/work/vps-bridge-full.webp" aria-label="Open case: Forex VPS bridge">
+                        <img src="images/work/vps-bridge-640.webp" srcset="images/work/vps-bridge-640.webp 640w, images/work/vps-bridge-1280.webp 1280w" sizes="(min-width: 1100px) 548px, (min-width: 700px) 46vw, 92vw" width="640" height="336" alt="Architecture: the broker platform sends messages through Amazon SQS to the VPS bridge, which feeds Forex VPS and analytics" loading="lazy">
+                    </a>
+                    <div class="work-card__body">
+                        <p class="work-card__meta"><span>09</span> <span class="work-card__cat">Cloud &amp; data</span></p>
+                        <h3 class="work-card__title">Forex VPS bridge</h3>
+                        <p class="work-card__desc">Queue-driven integration bridge for Forex VPS.</p>
+                        <div class="work-card__detail" hidden>
+                            <p>An integration bridge and analytics for Forex VPS, using Amazon SQS for reliable messaging and Hangfire for background processing.</p>
+                        </div>
+                        <ul class="tags"><li>Amazon SQS</li><li>Hangfire</li><li>.NET</li><li>Analytics</li></ul>
+                        <a class="work-card__link" href="https://www.forexvps.net/" target="_blank" rel="noopener noreferrer">forexvps.net <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- capabilities -->
+    <section class="section section--light" id="capabilities" data-nav="capabilities">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">06 — Capabilities</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">Technology across the <em>trading lifecycle</em>.</h2>
+                </div>
+            </header>
+
+            <div class="caps">
+                <div class="cap" data-reveal>
+                    <h3>Trading platforms</h3>
+                    <ul><li>MT4 / MT5 Manager &amp; Admin API</li><li>cTrader Open API &amp; OAuth2</li><li>TradingView</li><li>DxTrade</li><li>Trading Central</li></ul>
+                </div>
+                <div class="cap" data-reveal>
+                    <h3>Cloud &amp; infrastructure</h3>
+                    <ul><li>AWS multi-account, multi-region</li><li>AWS Lambda &amp; serverless</li><li>Azure</li><li>Docker</li><li>Amazon SQS</li></ul>
+                </div>
+                <div class="cap" data-reveal>
+                    <h3>Architecture</h3>
+                    <ul><li>Event-driven microservices</li><li>gRPC streaming</li><li>Kafka</li><li>Clean Architecture</li><li>REST, OData &amp; WCF</li></ul>
+                </div>
+                <div class="cap" data-reveal>
+                    <h3>Engineering</h3>
+                    <ul><li>.NET / C#</li><li>C++</li><li>Java</li><li>Hangfire</li><li>Selenium test automation</li><li>Shared NuGet libraries</li></ul>
+                </div>
+                <div class="cap" data-reveal>
+                    <h3>Business systems</h3>
+                    <ul><li>Salesforce CRM</li><li>Trading CRMs &amp; back office</li><li>ERP</li><li>Partner / IB portals</li><li>Client areas &amp; PSPs</li><li>Copy &amp; social trading, VPS</li></ul>
+                </div>
+                <div class="cap" data-reveal>
+                    <h3>Security &amp; risk</h3>
+                    <ul><li>Identity, SSO &amp; KMS</li><li>Enterprise risk</li><li>Anti-fraud</li><li>Monitoring &amp; alerting</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- principles -->
+    <section class="section" id="principles" data-nav="capabilities">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">07 — Principles</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">How he builds and runs <em>platforms</em>.</h2>
+                </div>
+            </header>
+
+            <div class="cells cells--3">
+                <article class="cell principle" data-reveal>
+                    <p class="principle__num">01</p>
+                    <h3>Security by design</h3>
+                    <p>Identity, key management, monitoring and anti-fraud are built in from the start, not bolted on.</p>
+                </article>
+                <article class="cell principle" data-reveal>
+                    <p class="principle__num">02</p>
+                    <h3>Real-time and event-driven</h3>
+                    <p>Streaming microservices (gRPC, Kafka, SQS) keep quotes, orders and accounts in sync at trading speed.</p>
+                </article>
+                <article class="cell principle" data-reveal>
+                    <p class="principle__num">03</p>
+                    <h3>Cloud-native, multi-region</h3>
+                    <p>Multi-account, multi-region AWS for resilience, isolation and scale.</p>
+                </article>
+                <article class="cell principle" data-reveal>
+                    <p class="principle__num">04</p>
+                    <h3>Clean architecture</h3>
+                    <p>Clear boundaries and shared libraries keep large platforms maintainable as teams grow.</p>
+                </article>
+                <article class="cell principle" data-reveal>
+                    <p class="principle__num">05</p>
+                    <h3>Observability first</h3>
+                    <p>Monitoring and alerting across every service, so issues are found before clients notice them.</p>
+                </article>
+                <article class="cell principle" data-reveal>
+                    <p class="principle__num">06</p>
+                    <h3>Automation</h3>
+                    <p>Containerised services and automated testing make delivery repeatable and safe.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- open source -->
+    <section class="section" id="open-source" data-nav="open-source">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">08 — Open source</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">Recent public <em>repositories</em>.</h2>
+                    <p class="section-intro">Current work on real-time market data and event streaming.</p>
+                </div>
+            </header>
+
+            <div class="cells cells--3">
+                <a class="cell repo" href="https://github.com/andispapageo/StreamingQuotes-gRPC" target="_blank" rel="noopener noreferrer" data-reveal>
+                    <span class="repo__top"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><svg class="icon repo__arrow" aria-hidden="true"><use href="#i-external"/></svg></span>
+                    <h3>StreamingQuotes-gRPC</h3>
+                    <p>Real-time cryptocurrency price streaming with gRPC: server streaming, bidirectional subscriptions and CoinGecko API integration.</p>
+                    <span class="repo__lang">C#</span>
+                </a>
+                <a class="cell repo" href="https://github.com/andispapageo/ExchangerPool" target="_blank" rel="noopener noreferrer" data-reveal>
+                    <span class="repo__top"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><svg class="icon repo__arrow" aria-hidden="true"><use href="#i-external"/></svg></span>
+                    <h3>ExchangerPool</h3>
+                    <p>Crypto liquidity aggregator for real-time prices and order-book data from multiple major exchanges.</p>
+                    <span class="repo__lang">C#</span>
+                </a>
+                <a class="cell repo" href="https://github.com/andispapageo/TradingEventsStream" target="_blank" rel="noopener noreferrer" data-reveal>
+                    <span class="repo__top"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><svg class="icon repo__arrow" aria-hidden="true"><use href="#i-external"/></svg></span>
+                    <h3>TradingEventsStream</h3>
+                    <p>Trading application simulator with Kafka subscriptions for real-time quotes, prices and trading.</p>
+                    <span class="repo__lang">C#</span>
+                </a>
+            </div>
+
+            <p class="section-foot" data-reveal>
+                <a class="btn btn--ghost" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer">All repositories on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </p>
+        </div>
+    </section>
+
+    <!-- contact -->
+    <section class="contact" id="contact" data-nav="">
+        <div class="hero__grid contact__grid-bg" aria-hidden="true"></div>
+        <div class="container">
+            <p class="eyebrow" data-reveal>09 — Contact</p>
+            <h2 class="contact__title" data-reveal>Building or scaling a trading platform? <em>Get in touch.</em></h2>
+            <p class="contact__lead" data-reveal>Contact Andreas about trading technology, platform architecture or engineering leadership.</p>
+            <div class="contact__actions" data-reveal>
+                <a class="btn btn--primary" href="mailto:andreas@andreas-papageorgiou.com">andreas@andreas-papageorgiou.com <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="contact__links" data-reveal>
+                <li><span class="contact__label">LinkedIn</span><a href="https://www.linkedin.com/in/a-papageorgiou" target="_blank" rel="noopener noreferrer">in/a-papageorgiou <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+                <li><span class="contact__label">GitHub</span><a href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer">andispapageo <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+                <li><span class="contact__label">X</span><a href="https://twitter.com/Apap82239" target="_blank" rel="noopener noreferrer">@Apap82239 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+                <li><span class="contact__label">Location</span><span>Limassol, Cyprus</span></li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+        <p>© <span id="year">2026</span> Andreas Papageorgiou</p>
+        <p>Chief Technology Officer · Trading &amp; Fintech</p>
+        <a href="#top" class="site-footer__top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+</footer>
+
+<dialog class="case" id="case" aria-labelledby="case-title">
+    <div class="case__bar">
+        <span class="case__counter" id="case-counter">01 / 09</span>
+        <div class="case__controls">
+            <button class="icon-btn" type="button" data-case="prev" aria-label="Previous case"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="icon-btn" type="button" data-case="next" aria-label="Next case"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            <button class="icon-btn" type="button" data-case="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+    </div>
+    <figure class="case__media">
+        <img id="case-img" src="data:," width="1920" height="1008" alt="">
+    </figure>
+    <div class="case__body">
+        <div class="case__head">
+            <p class="eyebrow" id="case-cat"></p>
+            <h2 class="case__title" id="case-title"></h2>
+        </div>
+        <div class="case__text" id="case-text"></div>
+    </div>
+</dialog>
+
+<script src="js/site.js"></script>
 </body>
-
 </html>
