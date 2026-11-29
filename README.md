@@ -19,25 +19,27 @@ Hand-written HTML, one stylesheet and one small script: no framework, no build s
 
 ## Design
 
-- Black, white and greys. Two dark accents, green `#1f9d55` and purple `#7a4fd6`, are used sparingly: the hero glow, the current role, achievement hover lines, the closing call to action and the project diagrams. Section titles set one phrase in grey.
+- Black, white and greys. Two dark accents, green `#1f9d55` and purple `#7a4fd6`, are used sparingly: the hero glow, the current role, achievement hover lines, the Open source panel and the closing call to action. Section titles set one phrase in grey.
 - Inter for text, IBM Plex Mono for labels and numbers; large, tight headings; 1px hairlines instead of shadows or rounded cards.
 - Sections are numbered (`01 — Profile` … `07 — Contact`). The hero is typographic: the name rises into view above a single horizon line with a slow beam of light; the platforms strip is a thin carousel that pauses on hover.
 - Copy is written in the third person ("Andreas builds…", "he delivered…").
 - Motion is limited to these and fades on scroll, and is turned off for visitors who prefer reduced motion.
 
-## Project covers: one schema for all
+## Project covers: one plain diagram per project
 
-Every project in **Work** is shown as an architecture schematic in the same format, rather than a screenshot, so the
-grid always lines up and no client data, logins or third-party pages are published:
+Every project in **Work** is shown as a simple architecture diagram rather than a screenshot, so no client data, logins
+or third-party pages are published. Each diagram has the project's real shape (a sequence diagram for TradingView, components
+for cTrader, a queue pipeline for the VPS bridge and so on) and is drawn like an engineer's sketch: rounded boxes, labelled
+arrows, dashed boundaries for AWS, Azure, Spotware, MetaQuotes and Salesforce, and an `In scope` / `External` legend.
 
 - 1200:630 (1.905:1), the Open Graph ratio; WebP at `640w` and `1280w` for cards, plus `1920 x 1008` for the case view
-- columns flow left to right (sources, the delivered system, consumers); the delivered part is outlined in white with a thin green edge
+- components Andreas delivered are drawn in scope (bright outline); everything else is external
 
 To add or change a project:
 
-1. Add or edit its entry in `PROJECTS` in `tools/build-covers.mjs` (`slug`, number, category, stack line, columns; mark the part you delivered with `hi: true`).
+1. Add its slug to `PROJECTS` in `tools/build-covers.mjs` and a drawing function to `DIAGRAMS`, using the `node`, `database`, `queue`, `group` and `edge` helpers (pass `{ scope: true }` for delivered components).
 2. Run `npm install` once, then `npm run images`.
-3. Copy an existing `work-card` block in `index.html`, change the slug, text, tags, link and `data-cat` (`platforms`, `crm`, `mobile`, `cloud`), and update the counts on the filter buttons.
+3. Copy an existing `work-card` block in `index.html`, change the slug, text, alt text, tags, link and `data-cat` (`platforms` for brokerage / trading integrations, `crm`, `mobile`, `cloud`), and update the counts on the filter buttons.
 
 ## Security
 
