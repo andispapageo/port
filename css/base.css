@@ -31,9 +31,8 @@
  * # imports 
  *
  * ------------------------------------------------------------------- */
-@import url("font-awesome/css/font-awesome.min.css");
-@import url("micons/micons.css");
-@import url("fonts.css");
+/* Fonts are linked from index.html (css/fonts.css). The Font Awesome and Micons icon
+   fonts were replaced by inline SVG icons, so they are no longer imported. */
 
 
 /* ===================================================================
