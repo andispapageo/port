@@ -18,6 +18,8 @@ const H = 630;
 const FULL_W = 1920;
 const CARD_WIDTHS = [640, 1280];
 
+const GREEN = '#4de450';
+const PURPLE = '#a78bfa';
 const SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
 const MONO = "Consolas, 'IBM Plex Mono', 'Courier New', monospace";
 
@@ -112,7 +114,7 @@ const r1 = (n) => Math.round(n * 10) / 10;
 function brackets(x, y, w, h) {
   const o = 10, L = 18;
   const x0 = x - o, y0 = y - o, x1 = x + w + o, y1 = y + h + o;
-  return `<path d="M${x0} ${y0 + L}V${y0}H${x0 + L}M${x1 - L} ${y0}H${x1}V${y0 + L}M${x1} ${y1 - L}V${y1}H${x1 - L}M${x0 + L} ${y1}H${x0}V${y1 - L}" fill="none" stroke="#fff" stroke-width="2"/>`;
+  return `<path d="M${x0} ${y0 + L}V${y0}H${x0 + L}M${x1 - L} ${y0}H${x1}V${y0 + L}M${x1} ${y1 - L}V${y1}H${x1 - L}M${x0 + L} ${y1}H${x0}V${y1 - L}" fill="none" stroke="${PURPLE}" stroke-width="2"/>`;
 }
 
 function render(p) {
@@ -141,17 +143,17 @@ function render(p) {
 
       if (nd.hi) {
         body.push(brackets(x, y, w, h));
-        body.push(`<text x="${x - 10}" y="${r1(y - 22)}" font-family="${MONO}" font-size="13" fill="#fff" letter-spacing="2.4">DELIVERED</text>`);
+        body.push(`<text x="${x - 10}" y="${r1(y - 22)}" font-family="${MONO}" font-size="13" fill="${PURPLE}" letter-spacing="2.4">DELIVERED</text>`);
       }
       body.push(nd.hi
-        ? `<rect x="${x}" y="${r1(y)}" width="${w}" height="${h}" fill="#f2f2f2"/>`
+        ? `<rect x="${x}" y="${r1(y)}" width="${w}" height="${h}" fill="${GREEN}"/>`
         : `<rect x="${x}" y="${r1(y)}" width="${w}" height="${h}" fill="#0e0e0e" stroke="#fff" stroke-opacity=".34" stroke-width="1.5"/>`);
 
       const fs = Math.min(24, Math.floor((colW - 44) / (nd.t.length * 0.56)));
       const ty = nd.s ? y + h / 2 - 3 : y + h / 2 + fs * 0.36;
       body.push(`<text x="${x + 22}" y="${r1(ty)}" font-family="${SANS}" font-size="${fs}" font-weight="600" fill="${nd.hi ? '#000' : '#ececec'}">${esc(nd.t)}</text>`);
       if (nd.s) {
-        body.push(`<text x="${x + 22}" y="${r1(y + h / 2 + 24)}" font-family="${MONO}" font-size="14" fill="${nd.hi ? '#4a4a4a' : '#858585'}" letter-spacing="1.2">${esc(nd.s.toUpperCase())}</text>`);
+        body.push(`<text x="${x + 22}" y="${r1(y + h / 2 + 24)}" font-family="${MONO}" font-size="14" fill="${nd.hi ? '#1d5a20' : '#858585'}" letter-spacing="1.2">${esc(nd.s.toUpperCase())}</text>`);
       }
       y += h + VGAP;
     });
@@ -198,7 +200,7 @@ function render(p) {
 ${body.join('\n')}
 <line x1="60" y1="576" x2="1140" y2="576" stroke="#fff" stroke-opacity=".12"/>
 <text x="60" y="608" font-family="${MONO}" font-size="15" fill="#7a7a7a" letter-spacing="1.6">${esc(p.stack.toUpperCase())}</text>
-<rect x="1128" y="596" width="12" height="12" fill="#fff"/>
+<rect x="1110" y="596" width="12" height="12" fill="${GREEN}"/><rect x="1128" y="596" width="12" height="12" fill="${PURPLE}"/>
 </svg>`;
 }
 
