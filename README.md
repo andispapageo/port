@@ -19,9 +19,9 @@ Hand-written HTML, one stylesheet and one small script: no framework, no build s
 
 ## Design
 
-- Black, white and greys with two accents, green `#4de450` and purple `#a78bfa` (darker variants on the light Capabilities section). Each section title highlights one phrase in the green-to-purple gradient.
+- Black, white and greys. Two dark accents, green `#1f9d55` and purple `#7a4fd6`, are used sparingly: the hero glow, the current role, achievement hover lines, the closing call to action and the project diagrams. Section titles set one phrase in grey.
 - Inter for text, IBM Plex Mono for labels and numbers; large, tight headings; 1px hairlines instead of shadows or rounded cards.
-- Sections are numbered (`01 — Profile` … `09 — Contact`). The hero has a price line that draws itself once, a pulsing live dot and soft drifting light; the platforms strip is a thin carousel that pauses on hover.
+- Sections are numbered (`01 — Profile` … `07 — Contact`). The hero is typographic: the name rises into view above a single horizon line with a slow beam of light; the platforms strip is a thin carousel that pauses on hover.
 - Copy is written in the third person ("Andreas builds…", "he delivered…").
 - Motion is limited to these and fades on scroll, and is turned off for visitors who prefer reduced motion.
 
@@ -31,7 +31,7 @@ Every project in **Work** is shown as an architecture schematic in the same form
 grid always lines up and no client data, logins or third-party pages are published:
 
 - 1200:630 (1.905:1), the Open Graph ratio; WebP at `640w` and `1280w` for cards, plus `1920 x 1008` for the case view
-- columns flow left to right (sources, the delivered system, consumers); the delivered part is green with purple brackets
+- columns flow left to right (sources, the delivered system, consumers); the delivered part is outlined in white with a thin green edge
 
 To add or change a project:
 
@@ -46,4 +46,5 @@ GitHub Pages cannot set HTTP headers, so the page carries its own policy:
 - Content Security Policy (`<meta http-equiv>`): same-origin scripts, styles, images and fonts only; no inline script or style, no `eval`, no plugins, no form posts, no `<base>` tag.
 - Referrer policy `strict-origin-when-cross-origin`; every external link uses `rel="noopener noreferrer"`.
 - No third-party JavaScript, CDNs, fonts or trackers, and no JavaScript dependencies at all.
+- The deploy workflow stamps the CSS and JS URLs with the commit (`?v=__BUILD__` in the source), so a new deploy is never paired with a cached old stylesheet.
 - The deploy workflow pins actions to commit SHAs, runs with least-privilege permissions, and publishes only the public files.
