@@ -19,10 +19,11 @@ Hand-written HTML, one stylesheet and one small script: no framework, no build s
 
 ## Design
 
-- Monochrome: black, white and greys, with one light section (Capabilities) for rhythm.
+- Black, white and greys with two accents, green `#4de450` and purple `#a78bfa` (darker variants on the light Capabilities section). Each section title highlights one phrase in the green-to-purple gradient.
 - Inter for text, IBM Plex Mono for labels and numbers; large, tight headings; 1px hairlines instead of shadows or rounded cards.
-- Sections are numbered (`01 — Profile` … `09 — Contact`). The hero carries a generated network graph, drawn in inline SVG.
-- Motion is limited to fades on scroll and the hero graph, and is turned off for visitors who prefer reduced motion.
+- Sections are numbered (`01 — Profile` … `09 — Contact`). The hero has a price line that draws itself once, a pulsing live dot and soft drifting light; the platforms strip is a thin carousel that pauses on hover.
+- Copy is written in the third person ("Andreas builds…", "he delivered…").
+- Motion is limited to these and fades on scroll, and is turned off for visitors who prefer reduced motion.
 
 ## Project covers: one schema for all
 
@@ -30,7 +31,7 @@ Every project in **Work** is shown as an architecture schematic in the same form
 grid always lines up and no client data, logins or third-party pages are published:
 
 - 1200:630 (1.905:1), the Open Graph ratio; WebP at `640w` and `1280w` for cards, plus `1920 x 1008` for the case view
-- columns flow left to right (sources, the delivered system, consumers); the delivered part is white and bracketed
+- columns flow left to right (sources, the delivered system, consumers); the delivered part is green with purple brackets
 
 To add or change a project:
 
