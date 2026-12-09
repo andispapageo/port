@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entity separation on AWS Organizations | Andreas Papageorgiou</title>
+    <meta name="description" content="Case study: entity separation with ~300K accounts migrated and zero client impact, on a multi-account AWS Organization with layered security and Zero Trust.">
+    <meta name="author" content="Andreas Papageorgiou">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://andreas-papageorgiou.com/work/entity-separation/">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Andreas Papageorgiou">
+    <meta property="og:title" content="Entity separation: ~300K accounts migrated with zero client impact">
+    <meta property="og:description" content="Case study: entity separation with ~300K accounts migrated and zero client impact, on a multi-account AWS Organization with layered security and Zero Trust.">
+    <meta property="og:url" content="https://andreas-papageorgiou.com/work/entity-separation/">
+    <meta property="og:image" content="https://andreas-papageorgiou.com/images/og/entity-separation.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AWS Organizations: a management account with Control Tower and SCP guardrails governs Security, Network and Workloads organisational units">
+    <meta property="article:author" content="https://andreas-papageorgiou.com/">
+    <meta property="article:published_time" content="2026-12-09">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Entity separation: ~300K accounts migrated with zero client impact">
+    <meta name="twitter:description" content="Case study: entity separation with ~300K accounts migrated and zero client impact, on a multi-account AWS Organization with layered security and Zero Trust.">
+    <meta name="twitter:image" content="https://andreas-papageorgiou.com/images/og/entity-separation.jpg">
+    <meta name="twitter:image:alt" content="AWS Organizations: a management account with Control Tower and SCP guardrails governs Security, Network and Workloads organisational units">
+
+    <link rel="preload" href="/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=__BUILD__">
+    <link rel="stylesheet" href="/css/case.css?v=__BUILD__">
+    <script src="/js/boot.js?v=__BUILD__"></script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://andreas-papageorgiou.com/work/entity-separation/#article",
+                "url": "https://andreas-papageorgiou.com/work/entity-separation/",
+                "headline": "Entity separation: ~300K accounts migrated with zero client impact",
+                "description": "Case study: entity separation with ~300K accounts migrated and zero client impact, on a multi-account AWS Organization with layered security and Zero Trust.",
+                "image": "https://andreas-papageorgiou.com/images/og/entity-separation.jpg",
+                "inLanguage": "en-GB",
+                "datePublished": "2026-12-09",
+                "dateModified": "2026-12-09",
+                "about": [
+                    "Entity separation",
+                    "AWS Organizations",
+                    "AWS Control Tower",
+                    "Zero Trust",
+                    "Cloud governance"
+                ],
+                "author": {
+                    "@id": "https://andreas-papageorgiou.com/#person"
+                },
+                "publisher": {
+                    "@id": "https://andreas-papageorgiou.com/#person"
+                },
+                "isPartOf": {
+                    "@id": "https://andreas-papageorgiou.com/#website"
+                },
+                "mainEntityOfPage": "https://andreas-papageorgiou.com/work/entity-separation/"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://andreas-papageorgiou.com/#person",
+                "name": "Andreas Papageorgiou",
+                "jobTitle": "Chief Technology Officer",
+                "url": "https://andreas-papageorgiou.com/"
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://andreas-papageorgiou.com/#website",
+                "url": "https://andreas-papageorgiou.com/",
+                "name": "Andreas Papageorgiou"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Andreas Papageorgiou",
+                        "item": "https://andreas-papageorgiou.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Selected work",
+                        "item": "https://andreas-papageorgiou.com/#work"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "Entity separation",
+                        "item": "https://andreas-papageorgiou.com/work/entity-separation/"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m9 5 7 7-7 7"/></symbol>
+</svg>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="Andreas Papageorgiou, home">
+            <span class="brand__name">Andreas Papageorgiou</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span><span></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Primary">
+            <ul class="nav__list">
+                <li><a href="/#about">Profile</a></li>
+                <li><a href="/#achievements">Achievements</a></li>
+                <li><a href="/#experience">Experience</a></li>
+                <li><a class="is-active" href="/#work">Work</a></li>
+                <li><a href="/#capabilities">Capabilities</a></li>
+                <li><a href="/#open-source">Open source</a></li>
+            </ul>
+            <a class="nav__gh" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav__gh-label">GitHub</span></a>
+            <a class="btn btn--ghost btn--sm nav__cta" href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <article class="cs">
+
+        <header class="cs-hero" id="top">
+            <div class="hero__grid" aria-hidden="true"></div>
+            <div class="container">
+                <nav class="cs-crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/#work">Selected work</a></li>
+                        <li><span aria-current="page">Entity separation</span></li>
+                    </ol>
+                </nav>
+                <p class="eyebrow">Case study 02 · Cloud &amp; data</p>
+                <h1 class="cs-title">Entity separation: ~300K accounts migrated with <em>zero client impact</em>.</h1>
+                <p class="cs-lead">The separation runs on a multi-account AWS Organization, governed through Control Tower and service control policies, with layered security, Zero Trust access and segmented networks.</p>
+                <dl class="cs-facts">
+                    <div><dt>Accounts migrated</dt><dd>~300K</dd></div>
+                    <div><dt>Client impact</dt><dd>Zero</dd></div>
+                    <div><dt>Foundation</dt><dd>AWS Organizations</dd></div>
+                    <div><dt>Governance</dt><dd>Control Tower · SCPs</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="container">
+
+            <section class="cs-section" id="context" aria-labelledby="context-title" data-reveal>
+                <h2 class="cs-label" id="context-title"><span>01</span> Context</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">A multi-regulated broker operates through separate licensed entities, each with its own regulatory obligations.</p>
+                    <p class="cs-text">The entity separation meant migrating around 300,000 accounts, and running the separated business on a cloud foundation that is governed, secured and observed in every AWS account.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="challenge" aria-labelledby="challenge-title" data-reveal>
+                <h2 class="cs-label" id="challenge-title"><span>02</span> Challenge</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">Migrate ~300K accounts with zero client impact, and bring the cloud estate under one governance model.</p>
+                    <p class="cs-text">Security, network access and workloads had to be controlled the same way in every account, with production kept apart from non-production and traffic between networks inspected.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="role" aria-labelledby="role-title" data-reveal>
+                <h2 class="cs-label" id="role-title"><span>03</span> Role and team</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">Andreas led the technology of the separation: the account migration and the AWS Organization it runs on.</p>
+                    <p class="cs-text">His record in multi-regulated brokerage includes technology governance across seven licensed entities.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="architecture" aria-labelledby="architecture-title" data-reveal>
+                <h2 class="cs-label" id="architecture-title"><span>04</span> Key decisions and architecture</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">The estate is organised as an AWS Organization: one management account sets the guardrails, and three organisational units hold security, networking and workloads.</p>
+                </div>
+                <figure class="cs-figure">
+                    <div class="cs-figure__scroll" tabindex="0" role="region" aria-label="Architecture diagram">
+                        <img src="/images/work/aws-governance-1280.webp" srcset="/images/work/aws-governance-640.webp 640w, /images/work/aws-governance-1280.webp 1280w, /images/work/aws-governance-full.webp 1920w" sizes="(max-width: 700px) 760px, (min-width: 1280px) 1184px, 92vw" width="1280" height="672" alt="AWS Organizations diagram: a management account with Control Tower and SCP guardrails governs a Security OU (log archive with central CloudTrail, GuardDuty and Security Hub, SIEM/SOAR with automated response), a Network OU (ZTNA identity-aware access, an inspection layer with Network Firewall and WAF, Transit Gateway with segmented VPCs) and a Workloads OU (serverless production on Lambda, isolated non-production accounts, performance monitoring with CloudWatch and X-Ray)" loading="lazy">
+                    </div>
+                    <figcaption><span>A management account with Control Tower and SCP guardrails governs the Security, Network and Workloads organisational units. Bright outlines mark the components in scope. <span class="cs-figure__hint">Scroll sideways to see the whole diagram.</span></span><a class="cs-link" href="/images/work/aws-governance-full.webp">Open full size <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></figcaption>
+                </figure>
+                <div class="cs-main">
+                    <ol class="cs-decisions">
+                        <li><h3>Guardrails from one place</h3><p>AWS Control Tower and service control policies, applied from the management account, set what every account in the organisation may do.</p></li>
+                        <li><h3>Layered security</h3><p>A security OU holds the log archive with central CloudTrail, GuardDuty and Security Hub, and SIEM/SOAR for automated response.</p></li>
+                        <li><h3>Zero Trust and segmentation</h3><p>Identity-aware access through ZTNA, an inspection layer with AWS Network Firewall and WAF, and Transit Gateway connecting segmented VPCs.</p></li>
+                        <li><h3>Isolated, observable workloads</h3><p>Serverless production on Lambda, non-production in isolated accounts, and performance observed with CloudWatch and X-Ray across every account.</p></li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="cs-section" id="outcomes" aria-labelledby="outcomes-title" data-reveal>
+                <h2 class="cs-label" id="outcomes-title"><span>05</span> Outcomes</h2>
+                <div class="cs-main">
+                    <div class="cells cs-metrics cs-metrics--2">
+                        <article class="cell achievement"><p class="achievement__value">~300K</p><h3>Accounts migrated</h3><p>Moved as part of the entity separation.</p></article>
+                        <article class="cell achievement"><p class="achievement__value">Zero</p><h3>Client impact</h3><p>The separation was delivered without affecting clients.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section" id="stack" aria-labelledby="stack-title" data-reveal>
+                <h2 class="cs-label" id="stack-title"><span>06</span> Stack</h2>
+                <div class="cs-main">
+                    <ul class="tags cs-stack"><li>AWS Organizations</li><li>AWS Control Tower</li><li>Service control policies</li><li>AWS CloudTrail</li><li>Amazon GuardDuty</li><li>AWS Security Hub</li><li>SIEM / SOAR</li><li>ZTNA</li><li>AWS Network Firewall</li><li>AWS WAF</li><li>AWS Transit Gateway</li><li>AWS Lambda</li><li>Amazon CloudWatch</li><li>AWS X-Ray</li></ul>
+                </div>
+            </section>
+
+        </div>
+
+        <nav class="cs-more" aria-labelledby="more-title">
+            <div class="container">
+                <div class="cs-more__head">
+                    <p class="eyebrow" id="more-title">More case studies</p>
+                    <a class="cs-link" href="/#work">All selected work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+                <div class="cs-pager">
+                    <a class="cs-pager__prev" href="/work/mt4-mt5-integrations/"><span class="cs-pager__dir"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg> Previous</span><span class="cs-pager__title">MT4/MT5 integrations, re-architected on AWS for 65% higher performance</span></a>
+                    <a class="cs-pager__next" href="/work/tradingview-integration/"><span class="cs-pager__dir">Next <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span><span class="cs-pager__title">TradingView integration: trading directly from the charts</span></a>
+                </div>
+            </div>
+        </nav>
+
+    </article>
+
+    <section class="contact cs-cta" id="contact" aria-labelledby="contact-title">
+        <div class="hero__grid contact__grid-bg" aria-hidden="true"></div>
+        <div class="container">
+            <p class="eyebrow">Contact</p>
+            <h2 class="contact__title" id="contact-title">For board, advisory and platform engagements, <em>get in touch.</em></h2>
+            <div class="contact__actions">
+                <a class="btn btn--primary" href="mailto:andreas@andreas-papageorgiou.com">andreas@andreas-papageorgiou.com <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--ghost" href="https://calendly.com/papageorgioua/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+        <p>© <span id="year">2026</span> Andreas (Andis) Papageorgiou</p>
+        <p>Chief Technology Officer · Trading &amp; Fintech</p>
+        <p class="site-footer__build">Build __BUILD__ · <time datetime="__BUILD_DATE__">__BUILD_DATE_TEXT__</time></p>
+        <a href="#top" class="site-footer__top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+</footer>
+
+<script src="/js/site.js?v=__BUILD__"></script>
+</body>
+</html>
