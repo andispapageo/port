@@ -204,11 +204,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* hero
    -------------------------------------------------------------------------- */
 .hero {
+    --horizon: clamp(44px, 7vh, 72px);
     position: relative; isolation: isolate; overflow: hidden;
-    min-height: 100vh; min-height: 100svh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding-top: calc(var(--header-h) + 48px); padding-bottom: 0;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    padding-top: calc(var(--header-h) + clamp(40px, 7vh, 76px));
+    padding-bottom: calc(var(--horizon) + clamp(64px, 9vh, 88px));
 }
+/* a second, green glow drifts slowly along the horizon, under the violet one */
+.hero::before {
+    content: ""; position: absolute; z-index: -2; left: 50%; bottom: var(--horizon);
+    width: min(1000px, 90vw); height: 36vh; pointer-events: none;
+    background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(31, 157, 85, .075), transparent 70%);
+    transform: translateX(-85%);
+    animation: hero-drift 26s ease-in-out infinite alternate;
+}
+@keyframes hero-drift { to { transform: translateX(-15%); } }
 .hero__grid {
     position: absolute; inset: 0; z-index: -2; pointer-events: none;
     background-image:
@@ -221,19 +231,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 /* one horizon line with a slow beam of light; the name rises into view */
 .hero__horizon {
-    position: absolute; z-index: -1; left: 0; right: 0; bottom: 13vh; height: 1px; pointer-events: none;
+    position: absolute; z-index: -1; left: 0; right: 0; bottom: var(--horizon); height: 1px; pointer-events: none;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .18) 18%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, .18) 82%, transparent);
 }
 .hero__horizon::before {
     content: ""; position: absolute; left: 50%; bottom: 0;
     width: min(1500px, 130vw); height: 48vh; transform: translateX(-50%);
+    transform-origin: 50% 100%;
     background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(122, 79, 214, .14), rgba(31, 157, 85, .045) 45%, transparent 72%);
+    animation: hero-glow 16s ease-in-out infinite alternate;
+}
+@keyframes hero-glow {
+    from { transform: translateX(-53%) scale(.95, .9); opacity: .72; }
+    to { transform: translateX(-47%) scale(1.04, 1.06); opacity: 1; }
 }
 .hero__horizon::after {
     content: ""; position: absolute; left: 50%; top: 1px;
     width: min(900px, 90vw); height: 10vh; transform: translateX(-50%);
     background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(255, 255, 255, .045), transparent 70%);
+    animation: hero-reflect 9s ease-in-out 1.4s infinite;
 }
+@keyframes hero-reflect { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .hero__beam {
     position: absolute; left: 0; top: -1px; width: 22%; height: 3px;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95), transparent);
@@ -270,9 +288,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 
 
-@media (max-width: 900px) {
-    .hero__horizon { bottom: 9vh; }
-}
+
 
 /* platforms strip
    -------------------------------------------------------------------------- */
