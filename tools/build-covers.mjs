@@ -170,7 +170,7 @@ const DIAGRAMS = {
       node(270, 78, 300, 64, 'MT4 server'),
       node(630, 78, 300, 64, 'MT5 server'),
       group(230, 214, 740, 160, 'Broker infrastructure'),
-      node(270, 262, 300, 72, 'Integration services', 'Manager API · TCP', { scope: true }),
+      node(270, 262, 300, 72, 'Integration services', 'AWS Lambda · CQRS', { scope: true }),
       node(630, 262, 300, 72, 'Analytics', 'Trading data', { scope: true }),
       edge([[420, 142], [420, 262]], { label: 'Manager API', at: [410, 206], anchor: 'end' }),
       edge([[780, 142], [780, 196], [520, 196], [520, 262]]),
@@ -184,21 +184,24 @@ const DIAGRAMS = {
     ].join('\n');
   },
 
-  // Two-way sync between broker systems and Salesforce through one bridge
+  // Broker systems feed change events through one bridge into the Salesforce ecosystem
   salesforce() {
     return [
       group(60, 80, 700, 440, 'Broker infrastructure'),
       node(90, 140, 250, 64, 'Client area'),
       node(90, 262, 250, 64, 'Trading platforms'),
       node(90, 384, 250, 64, 'Back office'),
-      node(470, 242, 260, 104, 'API bridge', '.NET microservices', { scope: true }),
+      node(470, 242, 260, 104, 'Integration bridge', 'ETL / CDC · .NET', { scope: true }),
       edge([[340, 172], [400, 172], [400, 270], [470, 270]]),
-      edge([[340, 294], [470, 294]], { label: 'Events', at: [436, 286] }),
+      edge([[340, 294], [470, 294]], { label: 'CDC events', at: [415, 286] }),
       edge([[340, 416], [400, 416], [400, 318], [470, 318]]),
-      group(860, 170, 280, 250, 'Salesforce'),
-      node(885, 262, 230, 64, 'Salesforce CRM'),
-      edge([[730, 280], [885, 280]], { label: 'REST API', at: [808, 272] }),
-      edge([[885, 310], [730, 310]], { dashed: true, label: 'Updates', at: [808, 332] }),
+      group(860, 110, 280, 380, 'Salesforce'),
+      node(885, 160, 230, 64, 'Service Cloud'),
+      node(885, 268, 230, 64, 'Marketing Cloud'),
+      node(885, 376, 230, 64, 'Slack · Agentforce'),
+      edge([[730, 270], [800, 270], [800, 192], [885, 192]]),
+      edge([[730, 300], [885, 300]], { label: 'REST API', at: [808, 292] }),
+      edge([[730, 330], [800, 330], [800, 408], [885, 408]]),
     ].join('\n');
   },
 
@@ -227,18 +230,20 @@ const DIAGRAMS = {
     return [
       node(480, 36, 240, 60, 'Clients', 'Web & mobile'),
       group(150, 118, 900, 304, 'Broker infrastructure'),
-      node(480, 150, 240, 64, 'Client area', 'Web app', { scope: true }),
+      node(480, 150, 240, 64, 'Client area', 'Containerised .NET', { scope: true }),
       node(200, 320, 240, 64, 'Accounts service', null, { scope: true }),
       node(480, 320, 240, 64, 'Payments service', null, { scope: true }),
-      node(760, 320, 240, 64, 'Analytics', null, { scope: true }),
+      node(760, 320, 240, 64, 'KYC service', null, { scope: true }),
       edge([[600, 96], [600, 150]], { label: 'HTTPS', at: [610, 128], anchor: 'start' }),
       edge([[600, 214], [600, 270], [320, 270], [320, 320]]),
       edge([[600, 214], [600, 320]]),
       edge([[600, 214], [600, 270], [880, 270], [880, 320]]),
       node(200, 470, 240, 64, 'MT4 / MT5 / cTrader'),
       node(480, 470, 240, 64, 'Payment providers', 'PSPs'),
+      node(760, 470, 240, 64, 'Sumsub', 'Identity verification'),
       edge([[320, 384], [320, 470]], { label: 'Platform APIs', at: [330, 432], anchor: 'start' }),
       edge([[600, 384], [600, 470]], { label: 'REST', at: [610, 432], anchor: 'start' }),
+      edge([[880, 384], [880, 470]], { label: 'REST', at: [890, 432], anchor: 'start' }),
     ].join('\n');
   },
 
@@ -278,19 +283,23 @@ const DIAGRAMS = {
     ].join('\n');
   },
 
-  // Queue-driven: broker events through SQS to the VPS bridge workers
+  // IC VPS: queued provisioning onto Azure and Equinix NY bare metal (hybrid)
   'vps-bridge'() {
     return [
-      node(60, 266, 220, 64, 'Broker platform'),
-      group(330, 150, 470, 300, 'AWS'),
-      queue(360, 262, 170, 72, 'Amazon SQS'),
-      node(590, 262, 190, 72, 'Hangfire workers', 'VPS bridge', { scope: true }),
-      edge([[280, 298], [360, 298]], { label: 'Events', at: [320, 290] }),
-      edge([[530, 298], [590, 298]]),
-      node(900, 180, 240, 64, 'Forex VPS API'),
-      database(920, 370, 200, 90, 'Analytics DB', null, { scope: true }),
-      edge([[780, 286], [840, 286], [840, 212], [900, 212]], { label: 'REST', at: [848, 250], anchor: 'start' }),
-      edge([[780, 310], [840, 310], [840, 415], [920, 415]]),
+      node(60, 266, 200, 64, 'Broker platform'),
+      group(300, 140, 430, 340, 'AWS'),
+      queue(330, 262, 170, 72, 'Amazon SQS'),
+      node(330, 398, 170, 52, 'Dead-letter queue', null, { size: 17 }),
+      node(540, 262, 170, 72, 'Provisioning', 'Microservices', { scope: true }),
+      edge([[260, 298], [330, 298]], { label: 'Requests', at: [295, 290] }),
+      edge([[500, 298], [540, 298]]),
+      edge([[415, 334], [415, 398]], { dashed: true, label: 'Failed', at: [425, 372], anchor: 'start' }),
+      group(790, 100, 350, 160, 'Azure'),
+      node(815, 152, 300, 72, 'VPS instances', '10K+ auto-provisioned'),
+      group(790, 320, 350, 160, 'Equinix NY'),
+      node(815, 372, 300, 72, 'Bare-metal servers', 'Co-located, low latency'),
+      edge([[710, 286], [750, 286], [750, 188], [815, 188]]),
+      edge([[710, 310], [750, 310], [750, 408], [815, 408]]),
     ].join('\n');
   },
 };
