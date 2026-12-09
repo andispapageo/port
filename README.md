@@ -1,7 +1,7 @@
 # Andreas Papageorgiou: personal site
 
 Static single-page site, published with GitHub Pages at <https://andreas-papageorgiou.com/> (custom domain on the `port` repository).
-Hand-written HTML, one stylesheet and one small script: no framework, no build step, no third-party requests.
+Hand-written HTML, CSS and a little vanilla JavaScript: no framework, no build step, no third-party requests.
 
 ## Structure
 
@@ -13,6 +13,7 @@ Hand-written HTML, one stylesheet and one small script: no framework, no build s
 | `css/site.css` | All styles: monochrome palette, hairline grid, responsive layout |
 | `js/boot.js` | One line in `<head>`: marks the page as scripted so content can fade in on scroll |
 | `js/site.js` | Header, mobile menu, active-section nav, scroll reveal, Work filter and case view (vanilla JS) |
+| `js/search.js`, `css/search.css` | Site search: the header button and a command palette (Ctrl/⌘+K or `/`) over sections, roles, cases, domains of expertise and repositories, indexed from the page itself |
 | `fonts/` | Self-hosted Inter (variable) and IBM Plex Mono, Latin subset, WOFF2, with their OFL licences |
 | `images/work/` | Generated project covers, do not edit by hand |
 | `images/og-image.jpg`, `images/icons/`, `favicon.*` | Share image and icons |
@@ -50,4 +51,5 @@ GitHub Pages cannot set HTTP headers, so the page carries its own policy:
 - Referrer policy `strict-origin-when-cross-origin`; every external link uses `rel="noopener noreferrer"`.
 - No third-party JavaScript, CDNs, fonts or trackers, and no JavaScript dependencies at all.
 - The deploy workflow stamps the CSS and JS URLs with the commit (`?v=__BUILD__` in the source), so a new deploy is never paired with a cached old stylesheet.
+- The footer shows which build is live, for example `Build 1a2b3c4d · 9 Dec 2026`: the deploy replaces `__BUILD__` with the short commit and `__BUILD_DATE__` / `__BUILD_DATE_TEXT__` with its commit date (UTC), and fails if any `__PLACEHOLDER__` is left in the staged HTML. A local preview shows the placeholders unreplaced.
 - The deploy workflow pins actions to commit SHAs, runs with least-privilege permissions, and publishes only the public files.

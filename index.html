@@ -34,7 +34,9 @@
 
     <link rel="preload" href="fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/site.css?v=__BUILD__">
+    <link rel="stylesheet" href="css/search.css?v=__BUILD__">
     <script src="js/boot.js?v=__BUILD__"></script>
+    <script src="js/search.js?v=__BUILD__" defer></script>
 
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -215,6 +217,7 @@
                 <li><a href="#capabilities">Capabilities</a></li>
                 <li><a href="#open-source">Open source</a></li>
             </ul>
+            <button class="nav__search" type="button" aria-label="Search the site" aria-haspopup="dialog" aria-controls="search" aria-keyshortcuts="Control+K Meta+K /" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="nav__search-label">Search</span></button>
             <a class="nav__gh" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav__gh-label">GitHub</span></a>
             <a class="btn btn--ghost btn--sm nav__cta" href="#contact">Contact</a>
         </nav>
@@ -790,6 +793,7 @@
     <div class="container site-footer__inner">
         <p>© <span id="year">2026</span> Andreas (Andis) Papageorgiou</p>
         <p>Chief Technology Officer · Trading &amp; Fintech</p>
+        <p class="site-footer__build">Build __BUILD__ · <time datetime="__BUILD_DATE__">__BUILD_DATE_TEXT__</time></p>
         <a href="#top" class="site-footer__top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
     </div>
 </footer>
