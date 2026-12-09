@@ -8,7 +8,8 @@ Hand-written HTML, one stylesheet and one small script: no framework, no build s
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole site |
-| `404.html` | Not-found page (uses root-absolute paths, as the site is served from the domain root) |
+| `404.html` | Not-found page (uses root-absolute paths, as the site is served from the domain root); `noindex` |
+| `robots.txt`, `sitemap.xml` | Crawl rules and the sitemap for search engines; update `<lastmod>` in `sitemap.xml` (and `dateModified` in the JSON-LD) when the page content changes |
 | `css/site.css` | All styles: monochrome palette, hairline grid, responsive layout |
 | `js/boot.js` | One line in `<head>`: marks the page as scripted so content can fade in on scroll |
 | `js/site.js` | Header, mobile menu, active-section nav, scroll reveal, Work filter and case view (vanilla JS) |

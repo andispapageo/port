@@ -113,7 +113,8 @@
 
             while (text.firstChild) text.removeChild(text.firstChild);
             $$('.work-card__detail > *', card).forEach(function (n) { text.appendChild(n.cloneNode(true)); });
-            ['.tags', '.work-card__link'].forEach(function (sel) {
+            // tags, then the case's link(s): a group of links when there is one, otherwise the single link
+            ['.tags', $('.work-card__links', card) ? '.work-card__links' : '.work-card__link'].forEach(function (sel) {
                 var n = $(sel, card);
                 if (n) text.appendChild(n.cloneNode(true));
             });
@@ -147,6 +148,34 @@
             if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
             if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
         });
+    }
+
+    /* Achievements: count the headline figures up once they scroll into view
+     * ------------------------------------------------------------------ */
+    var countUp = function (el) {
+        var final = el.textContent;
+        var m = final.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+        if (!m) return;
+        var prefix = m[1], target = parseFloat(m[2]), suffix = m[3];
+        var decimals = (m[2].split('.')[1] || '').length;
+        var start = null, duration = 1400;
+        el.setAttribute('aria-label', final);
+        var tick = function (t) {
+            if (start === null) start = t;
+            var p = Math.min(1, (t - start) / duration);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = p < 1 ? prefix + (target * eased).toFixed(decimals) + suffix : final;
+            if (p < 1) window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+    };
+    if (hasIO && !reduceMotion) {
+        var figures = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) { countUp(entry.target); figures.unobserve(entry.target); }
+            });
+        }, { threshold: 0.6 });
+        $$('.achievement__value').forEach(function (el) { figures.observe(el); });
     }
 
     /* Footer year
