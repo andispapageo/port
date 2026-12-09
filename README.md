@@ -54,7 +54,7 @@ from the Global Head of Engineering role): `mt4-mt5-integrations`, `entity-separ
 (with the project's diagram from `images/work/<slug>-full.webp`), Outcomes, Stack. They carry their own title, description,
 canonical URL, Open Graph and Twitter tags and an `Article` + `BreadcrumbList` JSON-LD block.
 
-- Write only what the site can stand behind: every statement and figure on these pages comes from the home page (Experience, Achievements, the work cards and their diagrams). Add a figure, team size or date only when Andreas has confirmed it.
+- Write only what the site can stand behind: every statement and figure on these pages comes from the home page (Experience, Achievements, the work cards and their diagrams) or was confirmed by Andreas (the employer and role for each case, team sizes, what the 65% measured, the 2024–25 growth period; see PR #42). Add a figure, team size or date only when he has confirmed it.
 - To add one: copy a folder in `work/`, change its text, metadata and diagram, update the previous / next links on its neighbours, add the URL to `sitemap.xml`, and link it from its work card with a `Read case study` link. The deploy copies the whole `work/` folder and stamps every page.
 - Share image: `ffmpeg -i images/work/<diagram>-full.webp -vf scale=1200:630:flags=lanczos -q:v 3 images/og/<slug>.jpg`.
 
