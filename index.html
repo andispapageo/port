@@ -35,6 +35,7 @@
     <link rel="preload" href="fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/site.css?v=__BUILD__">
     <link rel="stylesheet" href="css/search.css?v=__BUILD__">
+    <link rel="stylesheet" href="css/insights.css?v=__BUILD__">
     <script src="js/boot.js?v=__BUILD__"></script>
     <script src="js/search.js?v=__BUILD__" defer></script>
 
@@ -42,6 +43,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
+    <link rel="alternate" type="application/atom+xml" title="Andreas Papageorgiou: Insights" href="insights/feed.xml">
 
     <script type="application/ld+json">
     {
@@ -195,6 +197,7 @@
     <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m9 5 7 7-7 7"/></symbol>
     <symbol id="i-candles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3v4M7 13v8M17 3v8M17 17v4"/><rect x="5" y="7" width="4" height="6"/><rect x="15" y="11" width="4" height="6"/></g></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19h11.5Z"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
 </svg>
 
@@ -216,6 +219,7 @@
                 <li><a href="#work">Work</a></li>
                 <li><a href="#capabilities">Capabilities</a></li>
                 <li><a href="#open-source">Open source</a></li>
+                <li><a href="#insights">Insights</a></li>
             </ul>
             <button class="nav__search" type="button" aria-label="Search the site" aria-haspopup="dialog" aria-controls="search" aria-keyshortcuts="Control+K Meta+K /" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="nav__search-label">Search</span></button>
             <a class="nav__gh" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav__gh-label">GitHub</span></a>
@@ -769,11 +773,65 @@
         </div>
     </section>
 
+    <!-- insights: the latest articles; each one also goes in insights/index.html, insights/feed.xml and sitemap.xml -->
+    <section class="section" id="insights" data-nav="insights">
+        <div class="container">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">07 — Insights</p>
+                <div class="section-head__main">
+                    <h2 class="section-title">Technology leadership for <em>multi-regulated brokerage</em>.</h2>
+                    <p class="section-intro">Case studies and perspectives on trading infrastructure, cloud transformation, security and engineering leadership, written for executive teams and boards.</p>
+                </div>
+            </header>
+
+            <ul class="posts">
+                <li class="post post--feature" data-reveal>
+                    <a class="post__link" href="insights/mt4-mt5-ctrader-aws-transformation/">
+                        <p class="post__meta"><span class="post__topic">Case study · Digital transformation</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group</h3>
+                        <p class="post__dek">How, in 2023, the integration and plugin services of a multi-regulated Forex and CFD group moved from Windows Services to a cloud-native platform on AWS: domain-driven, observable end to end, segmented by design and built to scale.</p>
+                        <ul class="post__kpis"><li><strong>65%</strong>faster MT4 and MT5 integration services</li><li><strong>35%</strong>faster cTrader integration services</li><li><strong>2023</strong>at IC Markets Group, led as Engineering Manager</li></ul>
+                        <span class="post__more">Read the case study <span class="post__time">5 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+                <li class="post" data-reveal>
+                    <a class="post__link" href="insights/mt4-mt5-cloud-disaster-recovery/">
+                        <p class="post__meta"><span class="post__topic">Cloud &amp; resilience</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">MetaTrader in the cloud: operational resilience is the deliverable</h3>
+                        <p class="post__dek">Moving MT4 and MT5 servers to the cloud is an infrastructure task. The outcome a board should expect is a recovery capability that is designed, rehearsed, measured and evidenced.</p>
+                        <span class="post__more">Read <span class="post__time">4 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+                <li class="post" data-reveal>
+                    <a class="post__link" href="insights/scaling-engineering-15-to-120/">
+                        <p class="post__meta"><span class="post__topic">Engineering leadership</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">Scaling engineering from 15 to 120+: an operating model for multi-regional growth</h3>
+                        <p class="post__dek">Headcount is an input. Ownership, operating cadence and measurement have to scale with it, or a larger organisation delivers less than a smaller one.</p>
+                        <span class="post__more">Read <span class="post__time">3 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+                <li class="post" data-reveal>
+                    <a class="post__link" href="insights/soc2-pci-dss-multi-regulated-broker/">
+                        <p class="post__meta"><span class="post__topic">Security &amp; compliance</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">SOC 2 and PCI DSS in a multi-regulated brokerage: compliance engineered into the platform</h3>
+                        <p class="post__dek">Certification is a milestone, not the objective. The objective is a platform whose controls are designed in, automated and demonstrable on any given day, across every entity and regulator.</p>
+                        <span class="post__more">Read <span class="post__time">3 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="insights__foot" data-reveal>
+                <a class="btn btn--ghost" href="insights/">All insights <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="feed-link" href="insights/feed.xml"><svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg>Atom feed</a>
+            </div>
+        </div>
+    </section>
+
     <!-- contact -->
     <section class="contact" id="contact" data-nav="">
         <div class="hero__grid contact__grid-bg" aria-hidden="true"></div>
         <div class="container">
-            <p class="eyebrow" data-reveal>07 — Contact</p>
+            <p class="eyebrow" data-reveal>08 — Contact</p>
             <h2 class="contact__title" data-reveal>For board, advisory and platform engagements, <em>get in touch.</em></h2>
             <div class="contact__actions" data-reveal>
                 <a class="btn btn--primary" href="mailto:andreas@andreas-papageorgiou.com">andreas@andreas-papageorgiou.com <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group | Andreas Papageorgiou</title>
+    <meta name="description" content="Case study, 2023: MT4, MT5 and cTrader integrations at IC Markets Group, moved from Windows Services to AWS microservices, sagas and OpenTelemetry.">
+    <meta name="author" content="Andreas Papageorgiou">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://andreas-papageorgiou.com/insights/mt4-mt5-ctrader-aws-transformation/">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Andreas Papageorgiou">
+    <meta property="og:title" content="Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group">
+    <meta property="og:description" content="How, in 2023, the integration and plugin services of a multi-regulated Forex and CFD group moved from Windows Services to a cloud-native platform on AWS: domain-driven, observable end to end, segmented by design and built to scale.">
+    <meta property="og:url" content="https://andreas-papageorgiou.com/insights/mt4-mt5-ctrader-aws-transformation/">
+    <meta property="og:image" content="https://andreas-papageorgiou.com/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Andreas Papageorgiou, Chief Technology Officer, Trading and Fintech">
+    <meta property="article:published_time" content="2026-12-09">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta property="article:author" content="https://andreas-papageorgiou.com/">
+    <meta property="article:section" content="Case study · Digital transformation">
+    <meta property="article:tag" content="MetaTrader 4">
+    <meta property="article:tag" content="MetaTrader 5">
+    <meta property="article:tag" content="cTrader">
+    <meta property="article:tag" content="AWS">
+    <meta property="article:tag" content="Digital transformation">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group">
+    <meta name="twitter:description" content="How, in 2023, the integration and plugin services of a multi-regulated Forex and CFD group moved from Windows Services to a cloud-native platform on AWS: domain-driven, observable end to end, segmented by design and built to scale.">
+    <meta name="twitter:image" content="https://andreas-papageorgiou.com/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="Andreas Papageorgiou, Chief Technology Officer, Trading and Fintech">
+
+    <link rel="preload" href="/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=__BUILD__">
+    <link rel="stylesheet" href="/css/insights.css?v=__BUILD__">
+    <script src="/js/boot.js?v=__BUILD__"></script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="alternate" type="application/atom+xml" title="Andreas Papageorgiou: Insights" href="/insights/feed.xml">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://andreas-papageorgiou.com/insights/mt4-mt5-ctrader-aws-transformation/#article",
+        "mainEntityOfPage": "https://andreas-papageorgiou.com/insights/mt4-mt5-ctrader-aws-transformation/",
+        "headline": "Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group",
+        "description": "How, in 2023, the integration and plugin services of a multi-regulated Forex and CFD group moved from Windows Services to a cloud-native platform on AWS: domain-driven, observable end to end, segmented by design and built to scale.",
+        "articleSection": "Case study · Digital transformation",
+        "keywords": [
+            "MetaTrader 4",
+            "MetaTrader 5",
+            "cTrader",
+            "AWS",
+            "Digital transformation"
+        ],
+        "inLanguage": "en-GB",
+        "temporalCoverage": "2023",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "image": "https://andreas-papageorgiou.com/images/og-image.jpg",
+        "author": {
+            "@type": "Person",
+            "@id": "https://andreas-papageorgiou.com/#person",
+            "name": "Andreas Papageorgiou",
+            "url": "https://andreas-papageorgiou.com/"
+        },
+        "publisher": {
+            "@type": "Person",
+            "@id": "https://andreas-papageorgiou.com/#person",
+            "name": "Andreas Papageorgiou"
+        },
+        "isPartOf": {
+            "@type": "Blog",
+            "@id": "https://andreas-papageorgiou.com/insights/#blog",
+            "name": "Insights",
+            "url": "https://andreas-papageorgiou.com/insights/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
+</svg>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="Andreas Papageorgiou, home">
+            <span class="brand__name">Andreas Papageorgiou</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span><span></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Primary">
+            <ul class="nav__list">
+                <li><a href="/#about">Profile</a></li>
+                <li><a href="/#achievements">Achievements</a></li>
+                <li><a href="/#experience">Experience</a></li>
+                <li><a href="/#work">Work</a></li>
+                <li><a href="/#capabilities">Capabilities</a></li>
+                <li><a href="/#open-source">Open source</a></li>
+                <li><a class="is-active" href="/insights/" aria-current="true">Insights</a></li>
+            </ul>
+            <a class="nav__gh" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav__gh-label">GitHub</span></a>
+            <a class="btn btn--ghost btn--sm nav__cta" href="/#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <article>
+        <header class="page-hero" id="top">
+            <div class="container">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <ol><li><a href="/">Home</a></li><li><a href="/insights/">Insights</a></li></ol>
+                </nav>
+                <p class="eyebrow">Case study · Digital transformation · 2023</p>
+                <h1 class="page-hero__title">Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group</h1>
+                <p class="page-hero__lead">How, in 2023, the integration and plugin services of a multi-regulated Forex and CFD group moved from Windows Services to a cloud-native platform on AWS: domain-driven, observable end to end, segmented by design and built to scale.</p>
+                <p class="byline"><span>By <a href="/">Andreas Papageorgiou</a></span><time datetime="2026-12-09">9 Dec 2026</time><span>5 min read</span></p>
+                <dl class="kpis">
+                    <div class="kpi"><dt class="kpi__label">Higher performance in MT4 and MT5 integrations: throughput, latency and data normalisation</dt><dd class="kpi__value">65%</dd></div>
+                    <div class="kpi"><dt class="kpi__label">Higher performance in cTrader integration services</dt><dd class="kpi__value">35%</dd></div>
+                    <div class="kpi"><dt class="kpi__label">Trading platforms in scope: MT4, MT5 and cTrader</dt><dd class="kpi__value">3</dd></div>
+                    <div class="kpi"><dt class="kpi__label">Delivered at IC Markets Group, led as Engineering Manager</dt><dd class="kpi__value">2023</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="container article__layout">
+            <div class="article__body">
+                <section class="brief" aria-labelledby="brief-title">
+                    <h2 class="brief__title" id="brief-title">Executive summary</h2>
+                    <p>IC Markets Group serves clients on MetaTrader 4, MetaTrader 5 and cTrader through licensed entities in several jurisdictions. In 2023 the integration and plugin services that connect those platforms to the rest of the business still ran as Windows Services. As Engineering Manager, I led their rebuild as cloud-native microservices on AWS: domain-driven, serverless where it fits, isolated per regulated entity and observable end to end.</p>
+                    <ul>
+                        <li><strong>Performance.</strong> MT4 and MT5 integration services 65% faster in throughput, latency and data normalisation; cTrader integration services 35% faster.</li>
+                        <li><strong>Architecture.</strong> Domain-driven microservices with Clean Architecture, CQRS and sagas, on serverless compute and asynchronous messaging, scaling horizontally and vertically.</li>
+                        <li><strong>Control.</strong> Dedicated environments per regulated entity in private, segmented subnets, keys in AWS KMS, and OpenTelemetry tracing with Prometheus and Grafana.</li>
+                    </ul>
+                </section>
+                <div class="prose">
+                    <p>For a multi-regulated broker, the integration layer is where the trading platforms meet the business. Accounts, balances, positions and trading history flow through it from the trade servers to the client area, back office, analytics and reporting. In 2023, as Engineering Manager at IC Markets Group, I led the programme that moved this layer to AWS; the MT4 and MT5 re-architecture was delivered by a team of 10&ndash;20 engineers. For a sense of scale, by 2025 the group&rsquo;s estate comprised more than 50 MT4, MT5 and cTrader servers carrying around four million trades a day at 99.9%+ availability.</p>
+
+                    <h2>The starting point</h2>
+                    <p>The integration and plugin services had been built as Windows Services. The model is familiar and dependable, but it binds capacity, deployment and recovery to the individual hosts the services run on. As a group adds regulated entities, platforms and volume, that coupling becomes the constraint: scaling means provisioning hosts, isolating an entity means duplicating them, and diagnosing a failure means correlating logs across machines.</p>
+
+                    <h2>Objectives</h2>
+                    <p>The programme was defined by business outcomes rather than technology preferences:</p>
+                    <ul>
+                        <li><strong>Scale with demand.</strong> Scale horizontally and vertically with trading volume, instead of provisioning hosts ahead of it.</li>
+                        <li><strong>Isolate by regulated entity.</strong> Run in dedicated environments for each regulated organisation, inside private, segmented networks.</li>
+                        <li><strong>Make every flow observable.</strong> Trace a request from the trading platform to the business system that consumes it.</li>
+                        <li><strong>Keep multi-step operations consistent.</strong> Complete, or cleanly compensate, operations that span several systems.</li>
+                        <li><strong>Release independently.</strong> Let a team change one domain without redeploying the others.</li>
+                    </ul>
+
+                    <h2>Target architecture</h2>
+
+                    <figure class="diagram">
+                        <div class="diagram__scroll" tabindex="0" role="group" aria-label="Architecture diagram">
+                            <svg viewBox="0 0 820 470" role="img" aria-labelledby="dg-title dg-desc" focusable="false">
+                                <title id="dg-title">Target architecture of the integration platform</title>
+                                <desc id="dg-desc">MetaTrader 4, MetaTrader 5 and cTrader connect to integration services through the MetaQuotes Manager API and the cTrader Open API. Inside a dedicated AWS environment for each regulated entity, and within private segmented subnets, the integration services publish to SQS and SNS messaging with dead-letter queues; domain microservices on Lambda, built with Clean Architecture and CQRS, consume the messages, run multi-step operations as sagas with compensating steps, and use AWS KMS for encryption keys. The domain services serve the client area, back office, analytics and reporting. OpenTelemetry collects traces and metrics from every service into Prometheus and Grafana.</desc>
+                                <defs>
+                                    <marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker>
+                                </defs>
+
+                                <text class="dg-group" x="0" y="84">TRADING PLATFORMS</text>
+                                <rect class="dg-box dg-box--ext" x="0" y="100" width="160" height="50"/>
+                                <text class="dg-title dg-title--ext" x="80" y="130" text-anchor="middle">MetaTrader 4</text>
+                                <rect class="dg-box dg-box--ext" x="0" y="168" width="160" height="50"/>
+                                <text class="dg-title dg-title--ext" x="80" y="198" text-anchor="middle">MetaTrader 5</text>
+                                <rect class="dg-box dg-box--ext" x="0" y="236" width="160" height="50"/>
+                                <text class="dg-title dg-title--ext" x="80" y="266" text-anchor="middle">cTrader</text>
+
+                                <rect class="dg-bound" x="190" y="20" width="440" height="440"/>
+                                <text class="dg-group dg-group--aws" x="206" y="44">AWS · DEDICATED ENVIRONMENT PER REGULATED ENTITY</text>
+                                <rect class="dg-bound dg-bound--net" x="206" y="60" width="408" height="300"/>
+                                <text class="dg-group dg-group--net" x="222" y="82">PRIVATE, SEGMENTED SUBNETS</text>
+
+                                <rect class="dg-box" x="222" y="100" width="176" height="60"/>
+                                <text class="dg-title" x="310" y="126" text-anchor="middle">Integration services</text>
+                                <text class="dg-sub" x="310" y="145" text-anchor="middle">Manager API · Open API</text>
+                                <rect class="dg-box" x="422" y="100" width="176" height="60"/>
+                                <text class="dg-title" x="510" y="126" text-anchor="middle">Messaging</text>
+                                <text class="dg-sub" x="510" y="145" text-anchor="middle">SQS · SNS · DLQ</text>
+                                <rect class="dg-box" x="222" y="190" width="376" height="60"/>
+                                <text class="dg-title" x="410" y="216" text-anchor="middle">Domain microservices</text>
+                                <text class="dg-sub" x="410" y="235" text-anchor="middle">Lambda · Clean Architecture · CQRS</text>
+                                <rect class="dg-box" x="222" y="280" width="176" height="60"/>
+                                <text class="dg-title" x="310" y="306" text-anchor="middle">Sagas</text>
+                                <text class="dg-sub" x="310" y="325" text-anchor="middle">compensating steps</text>
+                                <rect class="dg-box" x="422" y="280" width="176" height="60"/>
+                                <text class="dg-title" x="510" y="306" text-anchor="middle">AWS KMS</text>
+                                <text class="dg-sub" x="510" y="325" text-anchor="middle">encryption keys</text>
+
+                                <rect class="dg-box dg-box--obs" x="206" y="388" width="408" height="56"/>
+                                <text class="dg-title" x="410" y="412" text-anchor="middle">OpenTelemetry → Prometheus → Grafana</text>
+                                <text class="dg-sub" x="410" y="431" text-anchor="middle">traces · metrics · dashboards</text>
+
+                                <text class="dg-group" x="660" y="84">BUSINESS SYSTEMS</text>
+                                <rect class="dg-box dg-box--ext" x="660" y="100" width="160" height="46"/>
+                                <text class="dg-title dg-title--ext" x="740" y="128" text-anchor="middle">Client area</text>
+                                <rect class="dg-box dg-box--ext" x="660" y="162" width="160" height="46"/>
+                                <text class="dg-title dg-title--ext" x="740" y="190" text-anchor="middle">Back office</text>
+                                <rect class="dg-box dg-box--ext" x="660" y="224" width="160" height="46"/>
+                                <text class="dg-title dg-title--ext" x="740" y="252" text-anchor="middle">Analytics</text>
+                                <rect class="dg-box dg-box--ext" x="660" y="286" width="160" height="46"/>
+                                <text class="dg-title dg-title--ext" x="740" y="314" text-anchor="middle">Reporting</text>
+
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M176 125H162"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M176 193H162"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M176 261H162"/>
+                                <path class="dg-edge" d="M176 125V261"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M176 130H220"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M398 130H420"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M510 160V188"/>
+                                <path class="dg-edge" marker-start="url(#dg-arrow)" marker-end="url(#dg-arrow)" d="M310 252V278"/>
+                                <path class="dg-edge dg-edge--soft" marker-end="url(#dg-arrow)" d="M510 250V278"/>
+                                <path class="dg-edge" d="M598 220H640V309"/>
+                                <path class="dg-edge" d="M640 123V220"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M640 123H658"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M640 185H658"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M640 247H658"/>
+                                <path class="dg-edge" marker-end="url(#dg-arrow)" d="M640 309H658"/>
+                                <path class="dg-edge dg-edge--soft" marker-end="url(#dg-arrow)" d="M410 360V386"/>
+                            </svg>
+                        </div>
+                        <figcaption>Target architecture, simplified. Bright outlines mark the services that were rebuilt; the trading platforms and business systems are shown for context. Every service emits OpenTelemetry traces and metrics.<span class="diagram__hint"> Swipe sideways to see the whole diagram.</span></figcaption>
+                    </figure>
+                    <table class="spec">
+                        <caption>The platform, layer by layer</caption>
+                        <tbody>
+                            <tr><th scope="row">Domain design</th><td>Microservices aligned to business domains, with Clean Architecture keeping domain logic independent of AWS and of the platform APIs</td></tr>
+                            <tr><th scope="row">Platform connectivity</th><td>MetaQuotes Manager API for MT4 and MT5; the cTrader Open API, with OAuth 2.0 and single sign-on</td></tr>
+                            <tr><th scope="row">Compute</th><td>Serverless functions on AWS Lambda, scaling horizontally with load and vertically by workload</td></tr>
+                            <tr><th scope="row">Messaging</th><td>Amazon SQS and SNS, with dead-letter queues that retain failed messages for replay</td></tr>
+                            <tr><th scope="row">Consistency</th><td>CQRS to separate commands from queries; sagas with compensating steps for operations that span systems</td></tr>
+                            <tr><th scope="row">Security</th><td>Dedicated environments per regulated entity, private segmented subnets, encryption keys in AWS KMS</td></tr>
+                            <tr><th scope="row">Observability</th><td>OpenTelemetry instrumentation, metrics in Prometheus, dashboards in Grafana</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Design decisions that mattered</h2>
+                    <p><strong>Domains first.</strong> Service boundaries follow business domains rather than servers or platforms. Clean Architecture keeps domain logic independent of AWS and of the MetaQuotes and Spotware APIs, so platform-specific code stays at the edge and each domain can change and deploy on its own.</p>
+                    <p><strong>Asynchronous by default.</strong> Trading activity arrives in bursts. Queues absorb them, consumers scale out to meet them, and dead-letter queues retain any message that fails so it can be investigated and replayed rather than lost.</p>
+                    <p><strong>Consistency through sagas.</strong> An operation that spans a trading server and the business systems around it cannot rely on a single database transaction. Sagas break it into steps with defined compensations, and because every step carries the same OpenTelemetry trace, an incomplete or compensated saga is visible to operations rather than discovered later.</p>
+                    <p><strong>Isolation that mirrors regulation.</strong> Workloads run in dedicated environments for each regulated entity, inside private, segmented subnets, with encryption keys managed in AWS KMS. The network boundary follows the licensing boundary, which simplifies both security and regulatory assurance.</p>
+                    <p><strong>Open standards for telemetry.</strong> OpenTelemetry keeps instrumentation vendor-neutral. Prometheus collects the metrics and Grafana presents latency, throughput and error rates per service, giving engineering and operations a single view of the platform.</p>
+
+                    <blockquote><p>The integration layer is where trading, client experience and regulation meet. It should be run as a product, not maintained as plumbing.</p></blockquote>
+
+                    <h2>Outcomes</h2>
+                    <ul>
+                        <li><strong>65% higher performance</strong> across the MT4 and MT5 integration services, in throughput, latency and data normalisation.</li>
+                        <li><strong>35% higher performance</strong> across the cTrader integration services.</li>
+                        <li><strong>Elastic capacity.</strong> Services scale horizontally and vertically with demand rather than with the host estate.</li>
+                        <li><strong>End-to-end visibility.</strong> Flows traced from trading platform to business system with OpenTelemetry, Prometheus and Grafana.</li>
+                        <li><strong>Entity-level isolation.</strong> Dedicated environments and private, segmented networks for the group&rsquo;s regulated entities.</li>
+                    </ul>
+
+                    <h2>Principles for the next transformation</h2>
+                    <ol>
+                        <li><strong>Run the integration layer as a product.</strong> Give it an owner, a roadmap and service levels; every client journey depends on it.</li>
+                        <li><strong>Let regulation shape the architecture.</strong> When account and network boundaries mirror the licensed entities, explaining the platform to auditors and regulators becomes straightforward.</li>
+                        <li><strong>Fund observability from the start.</strong> A distributed platform is only as manageable as it is visible; tracing is what makes a microservice estate governable.</li>
+                        <li><strong>Measure in business terms.</strong> Report speed, availability and the cost of change, not the number of services migrated.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <aside class="article__aside" aria-labelledby="record-title">
+                <div class="record">
+                    <p class="record__title" id="record-title">From the record</p>
+                    <ul>
+                        <li><strong>2023</strong>delivered at IC Markets Group, as Engineering Manager</li>
+                        <li><strong>MT4 · MT5 · cTrader</strong>integration and plugin services in scope</li>
+                        <li><strong>Windows → AWS</strong>from Windows Services to cloud-native microservices</li>
+                        <li><strong>10–20</strong>engineers on the MT4 and MT5 re-architecture</li>
+                    </ul>
+                    <a class="record__more" href="/work/mt4-mt5-integrations/">MT4/MT5 integrations case <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="container">
+            <div class="article__end">
+                <div class="author">
+                    <p class="eyebrow">About the author</p>
+                    <p><strong>Andreas Papageorgiou</strong> is Chief Technology Officer of TIOmarkets and former Global Head of Engineering at IC Markets Group, with 11+ years building trading, brokerage and risk infrastructure for multi-regulated Forex and CFD brokers. <a href="/">Full profile</a></p>
+                </div>
+                <div class="article__cta">
+                    <p class="eyebrow">Board, advisory and platform engagements</p>
+                    <a class="btn btn--primary" href="mailto:andreas@andreas-papageorgiou.com">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <a class="btn btn--ghost" href="https://calendly.com/papageorgioua/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                </div>
+            </div>
+        </footer>
+    </article>
+
+    <section class="more-insights" aria-labelledby="more-title">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">More insights</p>
+                <div class="section-head__main">
+                    <h2 class="section-title" id="more-title">Further reading.</h2>
+                </div>
+            </header>
+            <ul class="posts">
+                <li class="post">
+                    <a class="post__link" href="/insights/mt4-mt5-cloud-disaster-recovery/">
+                        <p class="post__meta"><span class="post__topic">Cloud &amp; resilience</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">MetaTrader in the cloud: operational resilience is the deliverable</h3>
+                        <p class="post__dek">Moving MT4 and MT5 servers to the cloud is an infrastructure task. The outcome a board should expect is a recovery capability that is designed, rehearsed, measured and evidenced.</p>
+                        <span class="post__more">Read <span class="post__time">4 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+                <li class="post">
+                    <a class="post__link" href="/insights/scaling-engineering-15-to-120/">
+                        <p class="post__meta"><span class="post__topic">Engineering leadership</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">Scaling engineering from 15 to 120+: an operating model for multi-regional growth</h3>
+                        <p class="post__dek">Headcount is an input. Ownership, operating cadence and measurement have to scale with it, or a larger organisation delivers less than a smaller one.</p>
+                        <span class="post__more">Read <span class="post__time">3 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+                <li class="post">
+                    <a class="post__link" href="/insights/soc2-pci-dss-multi-regulated-broker/">
+                        <p class="post__meta"><span class="post__topic">Security &amp; compliance</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">SOC 2 and PCI DSS in a multi-regulated brokerage: compliance engineered into the platform</h3>
+                        <p class="post__dek">Certification is a milestone, not the objective. The objective is a platform whose controls are designed in, automated and demonstrable on any given day, across every entity and regulator.</p>
+                        <span class="post__more">Read <span class="post__time">3 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+        <p>© <span id="year">2026</span> Andreas (Andis) Papageorgiou</p>
+        <p>Chief Technology Officer · Trading &amp; Fintech</p>
+        <p class="site-footer__build">Build __BUILD__ · <time datetime="__BUILD_DATE__">__BUILD_DATE_TEXT__</time></p>
+        <a href="#top" class="site-footer__top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+</footer>
+
+<script src="/js/site.js?v=__BUILD__"></script>
+</body>
+</html>
