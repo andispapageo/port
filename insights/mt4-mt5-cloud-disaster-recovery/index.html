@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MetaTrader in the cloud: operational resilience is the deliverable | Andreas Papageorgiou</title>
+    <meta name="description" content="Moving MT4 and MT5 to the cloud: recovery objectives, a stateless perimeter, rehearsed failover and the evidence that DORA, auditors and regulators expect.">
+    <meta name="author" content="Andreas Papageorgiou">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://andreas-papageorgiou.com/insights/mt4-mt5-cloud-disaster-recovery/">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Andreas Papageorgiou">
+    <meta property="og:title" content="MetaTrader in the cloud: operational resilience is the deliverable">
+    <meta property="og:description" content="Moving MT4 and MT5 servers to the cloud is an infrastructure task. The outcome a board should expect is a recovery capability that is designed, rehearsed, measured and evidenced.">
+    <meta property="og:url" content="https://andreas-papageorgiou.com/insights/mt4-mt5-cloud-disaster-recovery/">
+    <meta property="og:image" content="https://andreas-papageorgiou.com/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Andreas Papageorgiou, Chief Technology Officer, Trading and Fintech">
+    <meta property="article:published_time" content="2026-12-09">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta property="article:author" content="https://andreas-papageorgiou.com/">
+    <meta property="article:section" content="Cloud &amp; resilience">
+    <meta property="article:tag" content="MetaTrader 4">
+    <meta property="article:tag" content="MetaTrader 5">
+    <meta property="article:tag" content="Disaster recovery">
+    <meta property="article:tag" content="Operational resilience">
+    <meta property="article:tag" content="DORA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MetaTrader in the cloud: operational resilience is the deliverable">
+    <meta name="twitter:description" content="Moving MT4 and MT5 servers to the cloud is an infrastructure task. The outcome a board should expect is a recovery capability that is designed, rehearsed, measured and evidenced.">
+    <meta name="twitter:image" content="https://andreas-papageorgiou.com/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="Andreas Papageorgiou, Chief Technology Officer, Trading and Fintech">
+
+    <link rel="preload" href="/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=__BUILD__">
+    <link rel="stylesheet" href="/css/insights.css?v=__BUILD__">
+    <script src="/js/boot.js?v=__BUILD__"></script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="alternate" type="application/atom+xml" title="Andreas Papageorgiou: Insights" href="/insights/feed.xml">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "@id": "https://andreas-papageorgiou.com/insights/mt4-mt5-cloud-disaster-recovery/#article",
+        "mainEntityOfPage": "https://andreas-papageorgiou.com/insights/mt4-mt5-cloud-disaster-recovery/",
+        "headline": "MetaTrader in the cloud: operational resilience is the deliverable",
+        "description": "Moving MT4 and MT5 servers to the cloud is an infrastructure task. The outcome a board should expect is a recovery capability that is designed, rehearsed, measured and evidenced.",
+        "articleSection": "Cloud & resilience",
+        "keywords": [
+            "MetaTrader 4",
+            "MetaTrader 5",
+            "Disaster recovery",
+            "Operational resilience",
+            "DORA"
+        ],
+        "inLanguage": "en-GB",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "image": "https://andreas-papageorgiou.com/images/og-image.jpg",
+        "author": {
+            "@type": "Person",
+            "@id": "https://andreas-papageorgiou.com/#person",
+            "name": "Andreas Papageorgiou",
+            "url": "https://andreas-papageorgiou.com/"
+        },
+        "publisher": {
+            "@type": "Person",
+            "@id": "https://andreas-papageorgiou.com/#person",
+            "name": "Andreas Papageorgiou"
+        },
+        "isPartOf": {
+            "@type": "Blog",
+            "@id": "https://andreas-papageorgiou.com/insights/#blog",
+            "name": "Insights",
+            "url": "https://andreas-papageorgiou.com/insights/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
+</svg>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="Andreas Papageorgiou, home">
+            <span class="brand__name">Andreas Papageorgiou</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span><span></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Primary">
+            <ul class="nav__list">
+                <li><a href="/#about">Profile</a></li>
+                <li><a href="/#achievements">Achievements</a></li>
+                <li><a href="/#experience">Experience</a></li>
+                <li><a href="/#work">Work</a></li>
+                <li><a href="/#capabilities">Capabilities</a></li>
+                <li><a href="/#open-source">Open source</a></li>
+                <li><a class="is-active" href="/insights/" aria-current="true">Insights</a></li>
+            </ul>
+            <a class="nav__gh" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav__gh-label">GitHub</span></a>
+            <a class="btn btn--ghost btn--sm nav__cta" href="/#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <article>
+        <header class="page-hero" id="top">
+            <div class="container">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <ol><li><a href="/">Home</a></li><li><a href="/insights/">Insights</a></li></ol>
+                </nav>
+                <p class="eyebrow">Cloud &amp; resilience</p>
+                <h1 class="page-hero__title">MetaTrader in the cloud: operational resilience is the deliverable</h1>
+                <p class="page-hero__lead">Moving MT4 and MT5 servers to the cloud is an infrastructure task. The outcome a board should expect is a recovery capability that is designed, rehearsed, measured and evidenced.</p>
+                <p class="byline"><span>By <a href="/">Andreas Papageorgiou</a></span><time datetime="2026-12-09">9 Dec 2026</time><span>4 min read</span></p>
+            </div>
+        </header>
+
+        <div class="container article__layout">
+            <div class="article__body">
+                <section class="brief" aria-labelledby="brief-title">
+                    <h2 class="brief__title" id="brief-title">Executive summary</h2>
+                    <ul>
+                        <li><strong>Objectives before architecture.</strong> Agree recovery time and recovery point objectives per service with the business, then choose the recovery pattern.</li>
+                        <li><strong>One stateful core.</strong> Keep the trade server the only component that is hard to recover; make every integration around it stateless, queue-backed and rebuildable from code.</li>
+                        <li><strong>Proof, not plans.</strong> Rehearse failover on a schedule, measure achieved recovery against target and retain the evidence that auditors and regulators assess.</li>
+                    </ul>
+                </section>
+                <div class="prose">
+                    <p>At TIOmarkets, where I am Chief Technology Officer, we migrated our MetaTrader 4 and MetaTrader 5 servers to the cloud with full disaster recovery. Many brokers have a similar programme on their roadmap and treat it as an infrastructure project. It is more accurately an operational-resilience programme, and for EU-regulated firms that framing is now a regulatory one: the Digital Operational Resilience Act (DORA) has applied since January 2025 and requires financial entities to manage, test and evidence the resilience of their critical ICT systems.</p>
+
+                    <h2>The trade server is the system of record</h2>
+                    <p>For a retail broker, the MetaTrader server holds the authoritative record of every position, order and balance. It is stateful and latency-sensitive, and through the Manager API it feeds the client area, back office, analytics and reporting. That defines the design problem: the trade server cannot be scaled out like a stateless web tier, so its data protection and standby strategy has to be engineered deliberately.</p>
+                    <p>Scale raises the stakes. At IC Markets Group the estate comprised more than 50 MT4, MT5 and cTrader servers carrying around four million trades a day at 99.9%+ availability. At that volume, recovery time is measured in client trades, not in support tickets.</p>
+
+                    <h2>Recovery objectives come first</h2>
+                    <p>Before selecting regions, replication or tooling, classify every service by business impact and agree two objectives for each class with the business: the recovery time objective (how long it may be unavailable) and the recovery point objective (how much data it may lose). These turn a general ambition of &ldquo;full DR&rdquo; into requirements that architects can design to, finance can price and the board can approve.</p>
+                    <p>The objectives then select the pattern. AWS describes four, from backup and restore through pilot light and warm standby to multi-site active-active, each with a different cost and recovery profile. The trade servers and their deal history justify a more demanding pattern than most of the estate; applying the most expensive option everywhere is as much a design failure as applying the cheapest.</p>
+
+                    <h2>A stateless perimeter, rebuilt from code</h2>
+                    <p>The trade server should be the only component in the estate that is difficult to recover. Everything around it (integration services, bridges, reporting feeds) should hold no state of its own and be redeployable from code in the recovery region.</p>
+                    <p>At IC Markets in 2023 we re-architected the MT4 and MT5 integration services on the MetaQuotes Manager API onto AWS Lambda, Amazon SQS with dead-letter queues, SNS and KMS, applying Clean Architecture and CQRS; the <a href="/insights/mt4-mt5-ctrader-aws-transformation/">case study</a> covers the full programme. Performance improved by 65% in throughput, latency and data normalisation. The resilience benefit was as significant: the services hold no state of their own, and a message that fails is retained in a dead-letter queue for replay rather than lost.</p>
+                    <p>Define the network, compute, security controls and integrations as code, and deploy the primary and recovery environments from the same definitions through the same pipeline. An environment assembled by hand begins to drift from production on the day it is completed.</p>
+
+                    <blockquote><p>A disaster recovery plan that has never been executed is a hypothesis, not a capability.</p></blockquote>
+
+                    <h2>Rehearse, measure, remediate</h2>
+                    <p>Run failover exercises on a defined schedule, during market closure, with the people who would perform them in a real incident. Measure achieved recovery time and data loss against the objectives, record every deviation and track remediation to closure before the next exercise.</p>
+                    <p>Governance matters as much as engineering. Define in advance who may invoke disaster recovery, on which signals, and how clients, liquidity providers and regulators are informed. During an incident, authority should not be open to debate.</p>
+
+                    <h2>Evidence as a by-product</h2>
+                    <p>Each exercise produces the artefacts that SOC 2 auditors, PCI DSS assessors and regulators review: objectives, test plans, results and remediation records. Capture them as part of the exercise rather than reconstructing them before an audit. At TIOmarkets the cloud migration sat within the same regulatory-assurance programme as SOC 2 and PCI DSS, which is where it belongs.</p>
+
+                    <h2>The board agenda</h2>
+                    <p>Five questions establish where a broker stands:</p>
+                    <ol>
+                        <li>What are the recovery time and recovery point objectives for the trade servers, and who approved them?</li>
+                        <li>When did we last execute a failover, and what recovery did we achieve against those objectives?</li>
+                        <li>Can every component around the trade servers be rebuilt from code in the recovery region?</li>
+                        <li>Who can invoke disaster recovery, and how are clients, liquidity providers and regulators informed?</li>
+                        <li>Is the evidence current, complete and acceptable to an auditor today?</li>
+                    </ol>
+                    <p>Hosting MetaTrader in the cloud is worth doing. The return on that investment is not a different hosting arrangement; it is a recovery capability the firm can demonstrate.</p>
+                </div>
+            </div>
+
+            <aside class="article__aside" aria-labelledby="record-title">
+                <div class="record">
+                    <p class="record__title" id="record-title">From the record</p>
+                    <ul>
+                        <li><strong>Full DR</strong>MT4 and MT5 migrated to the cloud at TIOmarkets</li>
+                        <li><strong>~4M</strong>trades a day across 50+ MT4, MT5 and cTrader servers</li>
+                        <li><strong>99.9%+</strong>platform availability</li>
+                        <li><strong>65%</strong>faster MT4/MT5 integrations, re-architected on AWS</li>
+                    </ul>
+                    <a class="record__more" href="/#achievements">All achievements <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="container">
+            <div class="article__end">
+                <div class="author">
+                    <p class="eyebrow">About the author</p>
+                    <p><strong>Andreas Papageorgiou</strong> is Chief Technology Officer of TIOmarkets and former Global Head of Engineering at IC Markets Group, with 11+ years building trading, brokerage and risk infrastructure for multi-regulated Forex and CFD brokers. <a href="/">Full profile</a></p>
+                </div>
+                <div class="article__cta">
+                    <p class="eyebrow">Board, advisory and platform engagements</p>
+                    <a class="btn btn--primary" href="mailto:andreas@andreas-papageorgiou.com">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <a class="btn btn--ghost" href="https://calendly.com/papageorgioua/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                </div>
+            </div>
+        </footer>
+    </article>
+
+    <section class="more-insights" aria-labelledby="more-title">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow">More insights</p>
+                <div class="section-head__main">
+                    <h2 class="section-title" id="more-title">Further reading.</h2>
+                </div>
+            </header>
+            <ul class="posts">
+                <li class="post">
+                    <a class="post__link" href="/insights/mt4-mt5-ctrader-aws-transformation/">
+                        <p class="post__meta"><span class="post__topic">Case study · Digital transformation</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group</h3>
+                        <p class="post__dek">How, in 2023, the integration and plugin services of a multi-regulated Forex and CFD group moved from Windows Services to a cloud-native platform on AWS: domain-driven, observable end to end, segmented by design and built to scale.</p>
+                        <span class="post__more">Read the case study <span class="post__time">6 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+                <li class="post">
+                    <a class="post__link" href="/insights/scaling-engineering-15-to-120/">
+                        <p class="post__meta"><span class="post__topic">Engineering leadership</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">Scaling engineering from 15 to 120+: an operating model for multi-regional growth</h3>
+                        <p class="post__dek">Headcount is an input. Ownership, operating cadence and measurement have to scale with it, or a larger organisation delivers less than a smaller one.</p>
+                        <span class="post__more">Read <span class="post__time">3 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+                <li class="post">
+                    <a class="post__link" href="/insights/soc2-pci-dss-multi-regulated-broker/">
+                        <p class="post__meta"><span class="post__topic">Security &amp; compliance</span><time datetime="2026-12-09">9 Dec 2026</time></p>
+                        <h3 class="post__title">SOC 2 and PCI DSS in a multi-regulated brokerage: compliance engineered into the platform</h3>
+                        <p class="post__dek">Certification is a milestone, not the objective. The objective is a platform whose controls are designed in, automated and demonstrable on any given day, across every entity and regulator.</p>
+                        <span class="post__more">Read <span class="post__time">3 min</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+        <p>© <span id="year">2026</span> Andreas (Andis) Papageorgiou</p>
+        <p>Chief Technology Officer · Trading &amp; Fintech</p>
+        <p class="site-footer__build">Build __BUILD__ · <time datetime="__BUILD_DATE__">__BUILD_DATE_TEXT__</time></p>
+        <a href="#top" class="site-footer__top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+</footer>
+
+<script src="/js/site.js?v=__BUILD__"></script>
+</body>
+</html>
