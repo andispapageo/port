@@ -1,7 +1,7 @@
 # Andreas Papageorgiou: personal site
 
 Static single-page site, published with GitHub Pages at <https://andreas-papageorgiou.com/> (custom domain on the `port` repository).
-Hand-written HTML, one stylesheet and one small script: no framework, no build step, no third-party requests.
+Hand-written HTML, CSS and a little vanilla JavaScript: no framework, no build step, no third-party requests.
 
 ## Structure
 
@@ -13,6 +13,7 @@ Hand-written HTML, one stylesheet and one small script: no framework, no build s
 | `css/site.css` | All styles: monochrome palette, hairline grid, responsive layout |
 | `js/boot.js` | One line in `<head>`: marks the page as scripted so content can fade in on scroll |
 | `js/site.js` | Header, mobile menu, active-section nav, scroll reveal, Work filter and case view (vanilla JS) |
+| `js/search.js`, `css/search.css` | Site search: the header button and a command palette (Ctrl/⌘+K or `/`) over sections, roles, cases, domains of expertise and repositories, indexed from the page itself |
 | `fonts/` | Self-hosted Inter (variable) and IBM Plex Mono, Latin subset, WOFF2, with their OFL licences |
 | `images/work/` | Generated project covers, do not edit by hand |
 | `images/og-image.jpg`, `images/icons/`, `favicon.*` | Share image and icons |
