@@ -1,6 +1,6 @@
 # Andreas Papageorgiou: personal site
 
-Static single-page site, published with GitHub Pages at <https://andispapageo.github.io/port/>.
+Static single-page site, published with GitHub Pages at <https://andreas-papageorgiou.com/> (custom domain on the `port` repository).
 Hand-written HTML, one stylesheet and one small script: no framework, no build step, no third-party requests.
 
 ## Structure
@@ -8,7 +8,7 @@ Hand-written HTML, one stylesheet and one small script: no framework, no build s
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole site |
-| `404.html` | Not-found page (uses absolute `/port/` paths) |
+| `404.html` | Not-found page (uses root-absolute paths, as the site is served from the domain root) |
 | `css/site.css` | All styles: monochrome palette, hairline grid, responsive layout |
 | `js/boot.js` | One line in `<head>`: marks the page as scripted so content can fade in on scroll |
 | `js/site.js` | Header, mobile menu, active-section nav, scroll reveal, Work filter and case view (vanilla JS) |
