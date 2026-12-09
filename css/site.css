@@ -160,13 +160,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .nav { margin-left: auto; display: flex; align-items: center; gap: 32px; }
 .nav__list { display: flex; gap: 28px; }
-.nav__list a { position: relative; display: block; padding: 6px 0; font-size: 13.5px; color: var(--muted); transition: color .2s; }
+.nav__list a { position: relative; display: block; padding: 6px 0; font-size: 13.5px; white-space: nowrap; color: var(--muted); transition: color .2s; }
 .nav__list a:hover, .nav__list a.is-active { color: #fff; }
 .nav__gh { display: inline-flex; align-items: center; gap: 10px; color: #fff; transition: opacity .2s; }
 .nav__gh:hover { opacity: .7; }
 .nav__gh .icon { width: 22px; height: 22px; }
 .nav__gh-label { display: none; }
 .nav__list a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: #fff; }
+/* seven nav items: tighten the spacing on narrow desktops so the header stays on one line */
+@media (min-width: 1101px) and (max-width: 1260px) {
+    .nav { gap: 24px; }
+    .nav__list { gap: 20px; }
+}
 
 .menu-toggle { display: none; flex: none; margin-left: auto; width: 44px; height: 44px; position: relative; }
 .menu-toggle span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: #fff; transition: transform .3s var(--ease), top .3s var(--ease); }
