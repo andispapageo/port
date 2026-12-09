@@ -32,6 +32,7 @@ const C = {
 export const PROJECTS = [
   { slug: 'tio-app', no: '00' },
   { slug: 'tradingview', no: '01' },
+  { slug: 'aws-governance', no: '02' },
   { slug: 'ctrader', no: '02' },
   { slug: 'metatrader', no: '03' },
   { slug: 'salesforce', no: '04' },
@@ -124,6 +125,25 @@ ${legend()}
 /* ---------------------------------------------------------------- one diagram per project */
 
 const DIAGRAMS = {
+  // Multi-account governance: one management account, guardrails, and security, network and workload OUs
+  'aws-governance'() {
+    const ou = (x, label, nodes) => [
+      group(x, 196, 330, 340, label),
+      ...nodes.map(([t, s], i) => node(x + 25, 240 + i * 94, 280, 66, t, s, { scope: true, size: 18 })),
+    ];
+    return [
+      group(40, 24, 1120, 530, 'AWS Organizations'),
+      node(450, 56, 300, 66, 'Management account', 'Control Tower · SCP guardrails', { scope: true }),
+      edge([[600, 122], [600, 160], [245, 160], [245, 196]], { label: 'Guardrails', at: [430, 152] }),
+      edge([[600, 122], [600, 196]]),
+      edge([[600, 160], [955, 160], [955, 196]]),
+      ...ou(80, 'Security OU', [['Log archive', 'Central CloudTrail'], ['Security tooling', 'GuardDuty · Security Hub'], ['SIEM / SOAR', 'Automated response']]),
+      ...ou(435, 'Network OU', [['ZTNA', 'Identity-aware access'], ['Inspection layer', 'Network Firewall · WAF'], ['Transit Gateway', 'Segmented VPCs']]),
+      ...ou(790, 'Workloads OU', [['Production', 'Serverless · Lambda'], ['Non-production', 'Isolated accounts'], ['Performance', 'CloudWatch · X-Ray']]),
+      edge([[740, 461], [777, 461], [777, 273], [815, 273]]),
+    ].join('\n');
+  },
+
   // Mobile trading app: two native apps, a mobile API and the services behind it
   'tio-app'() {
     return [
