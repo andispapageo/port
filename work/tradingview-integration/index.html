@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TradingView broker integration | Andreas Papageorgiou</title>
+    <meta name="description" content="Case study: the TradingView broker integration for IC Markets clients, a broker adapter with OAuth 2.0 sign-in, market data, symbols and order routing.">
+    <meta name="author" content="Andreas Papageorgiou">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://andreas-papageorgiou.com/work/tradingview-integration/">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Andreas Papageorgiou">
+    <meta property="og:title" content="TradingView integration: trading directly from the charts">
+    <meta property="og:description" content="Case study: the TradingView broker integration for IC Markets clients, a broker adapter with OAuth 2.0 sign-in, market data, symbols and order routing.">
+    <meta property="og:url" content="https://andreas-papageorgiou.com/work/tradingview-integration/">
+    <meta property="og:image" content="https://andreas-papageorgiou.com/images/og/tradingview-integration.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sequence diagram: the trader connects TradingView to the broker; the broker adapter handles OAuth sign-in, streams quotes and symbols and executes orders on the trading server">
+    <meta property="article:author" content="https://andreas-papageorgiou.com/">
+    <meta property="article:published_time" content="2026-12-09">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TradingView integration: trading directly from the charts">
+    <meta name="twitter:description" content="Case study: the TradingView broker integration for IC Markets clients, a broker adapter with OAuth 2.0 sign-in, market data, symbols and order routing.">
+    <meta name="twitter:image" content="https://andreas-papageorgiou.com/images/og/tradingview-integration.jpg">
+    <meta name="twitter:image:alt" content="Sequence diagram: the trader connects TradingView to the broker; the broker adapter handles OAuth sign-in, streams quotes and symbols and executes orders on the trading server">
+
+    <link rel="preload" href="/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=__BUILD__">
+    <link rel="stylesheet" href="/css/case.css?v=__BUILD__">
+    <script src="/js/boot.js?v=__BUILD__"></script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://andreas-papageorgiou.com/work/tradingview-integration/#article",
+                "url": "https://andreas-papageorgiou.com/work/tradingview-integration/",
+                "headline": "TradingView integration: trading directly from the charts",
+                "description": "Case study: the TradingView broker integration for IC Markets clients, a broker adapter with OAuth 2.0 sign-in, market data, symbols and order routing.",
+                "image": "https://andreas-papageorgiou.com/images/og/tradingview-integration.jpg",
+                "inLanguage": "en-GB",
+                "datePublished": "2026-12-09",
+                "dateModified": "2026-12-09",
+                "about": [
+                    "TradingView",
+                    "Broker integration",
+                    "OAuth 2.0",
+                    "Order routing"
+                ],
+                "author": {
+                    "@id": "https://andreas-papageorgiou.com/#person"
+                },
+                "publisher": {
+                    "@id": "https://andreas-papageorgiou.com/#person"
+                },
+                "isPartOf": {
+                    "@id": "https://andreas-papageorgiou.com/#website"
+                },
+                "mainEntityOfPage": "https://andreas-papageorgiou.com/work/tradingview-integration/"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://andreas-papageorgiou.com/#person",
+                "name": "Andreas Papageorgiou",
+                "jobTitle": "Chief Technology Officer",
+                "url": "https://andreas-papageorgiou.com/"
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://andreas-papageorgiou.com/#website",
+                "url": "https://andreas-papageorgiou.com/",
+                "name": "Andreas Papageorgiou"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Andreas Papageorgiou",
+                        "item": "https://andreas-papageorgiou.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Selected work",
+                        "item": "https://andreas-papageorgiou.com/#work"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "TradingView integration",
+                        "item": "https://andreas-papageorgiou.com/work/tradingview-integration/"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m9 5 7 7-7 7"/></symbol>
+</svg>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="Andreas Papageorgiou, home">
+            <span class="brand__name">Andreas Papageorgiou</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span><span></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Primary">
+            <ul class="nav__list">
+                <li><a href="/#about">Profile</a></li>
+                <li><a href="/#achievements">Achievements</a></li>
+                <li><a href="/#experience">Experience</a></li>
+                <li><a class="is-active" href="/#work">Work</a></li>
+                <li><a href="/#capabilities">Capabilities</a></li>
+                <li><a href="/#open-source">Open source</a></li>
+            </ul>
+            <a class="nav__gh" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav__gh-label">GitHub</span></a>
+            <a class="btn btn--ghost btn--sm nav__cta" href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <article class="cs">
+
+        <header class="cs-hero" id="top">
+            <div class="hero__grid" aria-hidden="true"></div>
+            <div class="container">
+                <nav class="cs-crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/#work">Selected work</a></li>
+                        <li><span aria-current="page">TradingView integration</span></li>
+                    </ol>
+                </nav>
+                <p class="eyebrow">Case study 03 · Brokerage / trading integrations</p>
+                <h1 class="cs-title">TradingView integration: trading <em>directly from the charts</em>.</h1>
+                <p class="cs-lead">A broker adapter delivering market data, symbols and order routing to TradingView, with OAuth 2.0 authentication for IC Markets clients.</p>
+                <dl class="cs-facts">
+                    <div><dt>Organisation</dt><dd>IC Markets Group</dd></div>
+                    <div><dt>Role</dt><dd>Engineering Manager</dd></div>
+                    <div><dt>Built</dt><dd>Broker adapter · OAuth 2.0</dd></div>
+                    <div><dt>Outcome</dt><dd>Launched</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="container">
+
+            <section class="cs-section" id="context" aria-labelledby="context-title" data-reveal>
+                <h2 class="cs-label" id="context-title"><span>01</span> Context</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">Many traders chart on TradingView. Broker connectivity lets IC Markets clients trade from those charts directly.</p>
+                    <p class="cs-text">With the integration, a client connects their IC Markets account inside TradingView, then sees the broker's quotes and symbols and places orders from the chart, without switching to a separate trading terminal.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="challenge" aria-labelledby="challenge-title" data-reveal>
+                <h2 class="cs-label" id="challenge-title"><span>02</span> Challenge</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">Connect TradingView to the broker's trading servers, with secure sign-in for IC Markets clients.</p>
+                    <p class="cs-text">Three things had to flow through one connection: authorisation of the client's account, the broker's market data and symbols, and orders, with execution reports returning to the chart as order updates.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="role" aria-labelledby="role-title" data-reveal>
+                <h2 class="cs-label" id="role-title"><span>03</span> Role and team</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">Andreas launched the TradingView integration as Engineering Manager at IC Markets Group.</p>
+                    <p class="cs-text">In the same role, from May 2020 to September 2024, he also launched IC Social and copy trading, and delivered the Salesforce ecosystem behind a 360° view of every client.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="architecture" aria-labelledby="architecture-title" data-reveal>
+                <h2 class="cs-label" id="architecture-title"><span>04</span> Key decisions and architecture</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">A broker adapter sits between TradingView and the trading servers and handles each step of the exchange.</p>
+                </div>
+                <figure class="cs-figure">
+                    <div class="cs-figure__scroll" tabindex="0" role="region" aria-label="Architecture diagram">
+                        <img src="/images/work/tradingview-1280.webp" srcset="/images/work/tradingview-640.webp 640w, /images/work/tradingview-1280.webp 1280w, /images/work/tradingview-full.webp 1920w" sizes="(max-width: 700px) 760px, (min-width: 1280px) 1184px, 92vw" width="1280" height="672" alt="Sequence diagram: the trader connects a broker account in TradingView; TradingView requests OAuth 2.0 authorisation from the broker adapter, which returns an access token, sends quotes and symbols, receives orders, executes them on the trading server, receives the execution report and sends an order update back to TradingView" loading="lazy">
+                    </div>
+                    <figcaption><span>The trader connects their broker account in TradingView; the broker adapter authorises it over OAuth 2.0, sends quotes and symbols, and executes orders on the trading server, returning order updates. The broker adapter is in scope. <span class="cs-figure__hint">Scroll sideways to see the whole diagram.</span></span><a class="cs-link" href="/images/work/tradingview-full.webp">Open full size <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></figcaption>
+                </figure>
+                <div class="cs-main">
+                    <ol class="cs-decisions">
+                        <li><h3>One broker adapter</h3><p>TradingView talks to a single adapter, which handles authorisation, market data and order routing on the broker's side.</p></li>
+                        <li><h3>OAuth 2.0 sign-in</h3><p>Clients authorise TradingView with their IC Markets account; the adapter returns an access token that TradingView uses from then on.</p></li>
+                        <li><h3>Broker market data</h3><p>The adapter sends the broker's quotes and symbols to TradingView.</p></li>
+                        <li><h3>Orders and execution reports</h3><p>Orders placed in TradingView are executed on the trading server, and the execution report returns to the chart as an order update.</p></li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="cs-section" id="outcomes" aria-labelledby="outcomes-title" data-reveal>
+                <h2 class="cs-label" id="outcomes-title"><span>05</span> Outcomes</h2>
+                <div class="cs-main">
+                    <div class="cells cs-metrics cs-metrics--2">
+                        <article class="cell achievement"><p class="achievement__value">Launched</p><h3>Trading from TradingView</h3><p>Broker connectivity for trading directly from TradingView charts, for IC Markets clients.</p></article>
+                        <article class="cell achievement"><p class="achievement__value">3</p><h3>Product launches in the role</h3><p>The TradingView integration, IC Social and copy trading.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cs-section" id="stack" aria-labelledby="stack-title" data-reveal>
+                <h2 class="cs-label" id="stack-title"><span>06</span> Stack</h2>
+                <div class="cs-main">
+                    <ul class="tags cs-stack"><li>TradingView</li><li>Broker adapter</li><li>OAuth 2.0</li><li>Market data</li><li>Symbols</li><li>Order routing</li><li>Execution reports</li></ul>
+                </div>
+            </section>
+
+        </div>
+
+        <nav class="cs-more" aria-labelledby="more-title">
+            <div class="container">
+                <div class="cs-more__head">
+                    <p class="eyebrow" id="more-title">More case studies</p>
+                    <a class="cs-link" href="/#work">All selected work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+                <div class="cs-pager">
+                    <a class="cs-pager__prev" href="/work/entity-separation/"><span class="cs-pager__dir"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg> Previous</span><span class="cs-pager__title">Entity separation: ~300K accounts migrated with zero client impact</span></a>
+                    <a class="cs-pager__next" href="/work/global-product-department/"><span class="cs-pager__dir">Next <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span><span class="cs-pager__title">The Global Product Department: engineering grown from 15 to 120+</span></a>
+                </div>
+            </div>
+        </nav>
+
+    </article>
+
+    <section class="contact cs-cta" id="contact" aria-labelledby="contact-title">
+        <div class="hero__grid contact__grid-bg" aria-hidden="true"></div>
+        <div class="container">
+            <p class="eyebrow">Contact</p>
+            <h2 class="contact__title" id="contact-title">For board, advisory and platform engagements, <em>get in touch.</em></h2>
+            <div class="contact__actions">
+                <a class="btn btn--primary" href="mailto:andreas@andreas-papageorgiou.com">andreas@andreas-papageorgiou.com <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--ghost" href="https://calendly.com/papageorgioua/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+        <p>© <span id="year">2026</span> Andreas (Andis) Papageorgiou</p>
+        <p>Chief Technology Officer · Trading &amp; Fintech</p>
+        <p class="site-footer__build">Build __BUILD__ · <time datetime="__BUILD_DATE__">__BUILD_DATE_TEXT__</time></p>
+        <a href="#top" class="site-footer__top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+</footer>
+
+<script src="/js/site.js?v=__BUILD__"></script>
+</body>
+</html>
