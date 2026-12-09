@@ -28,6 +28,7 @@
 :root {
     --bg: #000;
     --surface: #0a0a0a;
+    --grey: #121212;
     --text: #fff;
     --text-2: #c4c4c4;
     --muted: #8c8c8c;
@@ -274,7 +275,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* platforms strip
    -------------------------------------------------------------------------- */
-.platforms { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+.platforms { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--grey); }
 .platforms__inner { display: flex; align-items: center; gap: 12px 40px; padding-top: 18px; padding-bottom: 18px; }
 .platforms__label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
 
@@ -300,6 +301,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .section { position: relative; padding: clamp(88px, 11vw, 152px) 0; border-top: 1px solid var(--line); }
 .platforms + .section { border-top: 0; }
 .section--light { background: var(--paper); color: var(--ink); border-top-color: transparent; }
+/* grey sections alternate with black for rhythm; the cards inside stay black, so they read as panels */
+.section--grey { background: var(--grey); border-top-color: transparent; }
+.section--grey + .section { border-top-color: transparent; }
 .section--light .eyebrow { color: var(--ink-2); }
 .section--light + .section { border-top-color: transparent; }
 
@@ -533,11 +537,11 @@ html:has(.case[open]) { overflow: hidden; }
 
 /* open source: a feature panel, so it stands apart from the rest of the page
    -------------------------------------------------------------------------- */
-.section--oss { background: var(--surface); }
+.section--oss { background: var(--grey); border-top-color: transparent; }
 .oss {
     position: relative;
     padding: clamp(28px, 4.5vw, 64px);
-    background: linear-gradient(180deg, #111, #050505);
+    background: linear-gradient(180deg, #0a0a0a, #000);
     border: 1px solid var(--line-strong);
 }
 .oss::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--accent); }
