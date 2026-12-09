@@ -50,8 +50,8 @@ To add or change a project:
 
 ## Case studies
 
-Four projects have their own page under `/work/<slug>/`, linked from their work card (or, for the Global Product Department,
-from the Global Head of Engineering role): `mt4-mt5-integrations`, `entity-separation`, `tradingview-integration` and
+Three projects have their own page under `/work/<slug>/`, linked from their work card (or, for the Global Product Department,
+from the Global Head of Engineering role): `mt4-mt5-integrations`, `tradingview-integration` and
 `global-product-department`. Each follows the same order: Context, Challenge, Role and team, Key decisions and architecture
 (with the project's diagram from `images/work/<slug>-full.webp`), Outcomes, Stack. They carry their own title, description,
 canonical URL, Open Graph and Twitter tags and an `Article` + `BreadcrumbList` JSON-LD block.
