@@ -72,22 +72,68 @@
         reveals.forEach(function (el) { el.classList.add('is-visible'); });
     }
 
-    /* Work: category filter
+    /* Work: category filter, "load more" in pages of five, and balanced rows
      * ------------------------------------------------------------------ */
     var filters = $$('.filter');
     var cards = $$('.work-card');
+    var PAGE = 5;
+    var shown = PAGE;
+    var currentFilter = 'all';
+    var more = $('.work-more');
+    var moreBtn = $('.work-more__btn');
+    var moreCount = $('.work-more__count');
+
+    // remember which cases are featured by design; others may take the wide layout to balance a row
+    cards.forEach(function (c) { if (c.classList.contains('work-card--feature')) c.setAttribute('data-feature', ''); });
+
+    var inFilter = function (card) {
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        return currentFilter === 'all' || cats.indexOf(currentFilter) !== -1;
+    };
+
+    var layout = function () {
+        var matching = cards.filter(inFilter);
+        cards.forEach(function (card) { card.hidden = !inFilter(card); });
+        matching.forEach(function (card, i) { card.classList.toggle('is-collapsed', i >= shown); });
+        var open = matching.filter(function (c) { return !c.classList.contains('is-collapsed'); });
+
+        // an odd case out takes the wide, featured layout so rows stay even
+        var regular = open.filter(function (c) { return !c.hasAttribute('data-feature'); });
+        cards.forEach(function (c) { if (!c.hasAttribute('data-feature')) c.classList.remove('work-card--feature'); });
+        if (regular.length % 2 === 1) regular[regular.length - 1].classList.add('work-card--feature');
+
+        var remaining = matching.length - open.length;
+        if (more) {
+            more.hidden = remaining <= 0;
+            if (moreCount) moreCount.textContent = ('0' + Math.min(remaining, PAGE)).slice(-2);
+        }
+        return open;
+    };
 
     filters.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            var f = btn.getAttribute('data-filter');
+            currentFilter = btn.getAttribute('data-filter');
             filters.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-            cards.forEach(function (card) {
-                var cats = (card.getAttribute('data-cat') || '').split(' ');
-                card.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
-                if (!card.hidden) card.classList.add('is-visible');
-            });
+            shown = PAGE;
+            layout().forEach(function (card) { card.classList.add('is-visible'); });
         });
     });
+
+    if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+            var before = cards.filter(function (c) { return !c.hidden && !c.classList.contains('is-collapsed'); }).length;
+            shown += PAGE;
+            var first = layout()[before];
+            if (first) {
+                // new cases appear above the button: bring them into view and move focus to the first
+                first.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                var link = $('.work-card__media', first);
+                if (link) link.focus({ preventScroll: true });
+            }
+        });
+    }
+
+    layout();
 
     /* Work: case view (native <dialog>; falls back to opening the image)
      * ------------------------------------------------------------------ */
