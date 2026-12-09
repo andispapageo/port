@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MT4/MT5 integrations, 65% faster on AWS | Andreas Papageorgiou</title>
+    <meta name="description" content="Case study: MetaTrader 4 and MetaTrader 5 integration services on the MetaQuotes Manager API, re-architected on AWS Lambda with CQRS for 65% higher performance.">
+    <meta name="author" content="Andreas Papageorgiou">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://andreas-papageorgiou.com/work/mt4-mt5-integrations/">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Andreas Papageorgiou">
+    <meta property="og:title" content="MT4/MT5 integrations, re-architected on AWS for 65% higher performance">
+    <meta property="og:description" content="Case study: MetaTrader 4 and MetaTrader 5 integration services on the MetaQuotes Manager API, re-architected on AWS Lambda with CQRS for 65% higher performance.">
+    <meta property="og:url" content="https://andreas-papageorgiou.com/work/mt4-mt5-integrations/">
+    <meta property="og:image" content="https://andreas-papageorgiou.com/images/og/mt4-mt5-integrations.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Architecture: MT4 and MT5 servers feed integration services on AWS Lambda with CQRS, which serve the client area, back office, analytics and reporting">
+    <meta property="article:author" content="https://andreas-papageorgiou.com/">
+    <meta property="article:published_time" content="2026-12-09">
+    <meta property="article:modified_time" content="2026-12-09">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MT4/MT5 integrations, re-architected on AWS for 65% higher performance">
+    <meta name="twitter:description" content="Case study: MetaTrader 4 and MetaTrader 5 integration services on the MetaQuotes Manager API, re-architected on AWS Lambda with CQRS for 65% higher performance.">
+    <meta name="twitter:image" content="https://andreas-papageorgiou.com/images/og/mt4-mt5-integrations.jpg">
+    <meta name="twitter:image:alt" content="Architecture: MT4 and MT5 servers feed integration services on AWS Lambda with CQRS, which serve the client area, back office, analytics and reporting">
+
+    <link rel="preload" href="/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/site.css?v=__BUILD__">
+    <link rel="stylesheet" href="/css/case.css?v=__BUILD__">
+    <script src="/js/boot.js?v=__BUILD__"></script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://andreas-papageorgiou.com/work/mt4-mt5-integrations/#article",
+                "url": "https://andreas-papageorgiou.com/work/mt4-mt5-integrations/",
+                "headline": "MT4/MT5 integrations, re-architected on AWS for 65% higher performance",
+                "description": "Case study: MetaTrader 4 and MetaTrader 5 integration services on the MetaQuotes Manager API, re-architected on AWS Lambda with CQRS for 65% higher performance.",
+                "image": "https://andreas-papageorgiou.com/images/og/mt4-mt5-integrations.jpg",
+                "inLanguage": "en-GB",
+                "datePublished": "2026-12-09",
+                "dateModified": "2026-12-09",
+                "about": [
+                    "MetaTrader 4",
+                    "MetaTrader 5",
+                    "MetaQuotes Manager API",
+                    "AWS Lambda",
+                    "CQRS"
+                ],
+                "author": {
+                    "@id": "https://andreas-papageorgiou.com/#person"
+                },
+                "publisher": {
+                    "@id": "https://andreas-papageorgiou.com/#person"
+                },
+                "isPartOf": {
+                    "@id": "https://andreas-papageorgiou.com/#website"
+                },
+                "mainEntityOfPage": "https://andreas-papageorgiou.com/work/mt4-mt5-integrations/"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://andreas-papageorgiou.com/#person",
+                "name": "Andreas Papageorgiou",
+                "jobTitle": "Chief Technology Officer",
+                "url": "https://andreas-papageorgiou.com/"
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://andreas-papageorgiou.com/#website",
+                "url": "https://andreas-papageorgiou.com/",
+                "name": "Andreas Papageorgiou"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Andreas Papageorgiou",
+                        "item": "https://andreas-papageorgiou.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Selected work",
+                        "item": "https://andreas-papageorgiou.com/#work"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "MT4 / MT5 integrations",
+                        "item": "https://andreas-papageorgiou.com/work/mt4-mt5-integrations/"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m9 5 7 7-7 7"/></symbol>
+</svg>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="Andreas Papageorgiou, home">
+            <span class="brand__name">Andreas Papageorgiou</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span><span></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Primary">
+            <ul class="nav__list">
+                <li><a href="/#about">Profile</a></li>
+                <li><a href="/#achievements">Achievements</a></li>
+                <li><a href="/#experience">Experience</a></li>
+                <li><a class="is-active" href="/#work">Work</a></li>
+                <li><a href="/#capabilities">Capabilities</a></li>
+                <li><a href="/#open-source">Open source</a></li>
+            </ul>
+            <a class="nav__gh" href="https://github.com/andispapageo" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav__gh-label">GitHub</span></a>
+            <a class="btn btn--ghost btn--sm nav__cta" href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <article class="cs">
+
+        <header class="cs-hero" id="top">
+            <div class="hero__grid" aria-hidden="true"></div>
+            <div class="container">
+                <nav class="cs-crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/#work">Selected work</a></li>
+                        <li><span aria-current="page">MT4 / MT5 integrations</span></li>
+                    </ol>
+                </nav>
+                <p class="eyebrow">Case study 01 · Brokerage / trading integrations</p>
+                <h1 class="cs-title">MT4 / MT5 integrations, <span class="cs-keep">re-architected</span> on AWS for <em>65% higher performance</em>.</h1>
+                <p class="cs-lead">MetaTrader 4 and MetaTrader 5 integration services on the MetaQuotes Manager API, rebuilt on AWS Lambda, Amazon SQS with dead-letter queues, SNS and KMS, using Clean Architecture and CQRS.</p>
+                <dl class="cs-facts">
+                    <div><dt>Organisation</dt><dd>IC Markets Group</dd></div>
+                    <div><dt>Platforms</dt><dd>MetaTrader 4, MetaTrader 5</dd></div>
+                    <div><dt>Architecture</dt><dd>AWS Lambda · CQRS</dd></div>
+                    <div><dt>Result</dt><dd>65% higher performance</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="container">
+
+            <section class="cs-section" id="context" aria-labelledby="context-title" data-reveal>
+                <h2 class="cs-label" id="context-title"><span>01</span> Context</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">The integration services are the layer between the MetaTrader servers and the systems the brokerage runs on.</p>
+                    <p class="cs-text">Through the MetaQuotes Manager API, they connect the MT4 and MT5 servers to the client area, the back office, analytics and reporting. At IC Markets Group they worked inside a trading estate of 50+ MT4, MT5 and cTrader servers.</p>
+                    <p class="cs-stats__cap">The trading estate at IC Markets Group</p>
+                    <dl class="cs-stats">
+                        <div><dt>Trades a day</dt><dd>~4M</dd></div>
+                        <div><dt>MT4, MT5 and cTrader servers</dt><dd>50+</dd></div>
+                        <div><dt>Platform availability</dt><dd>99.9%+</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="cs-section" id="challenge" aria-labelledby="challenge-title" data-reveal>
+                <h2 class="cs-label" id="challenge-title"><span>02</span> Challenge</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">Re-architect a layer that every downstream system depends on, inside an estate that carries institutional volume every day.</p>
+                    <p class="cs-text">The client area, back office, analytics and reporting all take their trading data through these services, so any change to them reaches every one of those systems.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="role" aria-labelledby="role-title" data-reveal>
+                <h2 class="cs-label" id="role-title"><span>03</span> Role and team</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">Delivered at IC Markets Group, under Andreas's engineering leadership.</p>
+                    <p class="cs-text">He was Engineering Manager from May 2020 and was promoted to Global Head of Engineering in October 2024, leading an engineering organisation that grew from 15 to 120+ people across Cyprus, Dubai, Malaysia and Australia.</p>
+                </div>
+            </section>
+
+            <section class="cs-section" id="architecture" aria-labelledby="architecture-title" data-reveal>
+                <h2 class="cs-label" id="architecture-title"><span>04</span> Key decisions and architecture</h2>
+                <div class="cs-main">
+                    <p class="cs-intro">The integration services were rebuilt as serverless, message-driven components on AWS.</p>
+                </div>
+                <figure class="cs-figure">
+                    <div class="cs-figure__scroll" tabindex="0" role="region" aria-label="Architecture diagram">
+                        <img src="/images/work/metatrader-1280.webp" srcset="/images/work/metatrader-640.webp 640w, /images/work/metatrader-1280.webp 1280w, /images/work/metatrader-full.webp 1920w" sizes="(max-width: 700px) 760px, (min-width: 1280px) 1184px, 92vw" width="1280" height="672" alt="Layer diagram: MetaTrader 4 and MetaTrader 5 servers, inside the MetaQuotes boundary, feed the integration services (AWS Lambda, CQRS) through the Manager API; inside the broker infrastructure the services feed analytics of trading data and serve the client area and back office, and analytics feeds reporting" loading="lazy">
+                    </div>
+                    <figcaption><span>The MT4 and MT5 servers feed the integration services through the Manager API; the services serve the client area and back office and feed analytics, which drives reporting. Bright outlines mark the components in scope. <span class="cs-figure__hint">Scroll sideways to see the whole diagram.</span></span><a class="cs-link" href="/images/work/metatrader-full.webp">Open full size <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></figcaption>
+                </figure>
+                <div class="cs-main">
+                    <ol class="cs-decisions">
+                        <li><h3>Serverless compute</h3><p>The integration services run as functions on AWS Lambda, rather than on servers the team has to run and patch.</p></li>
+                        <li><h3>Asynchronous messaging</h3><p>Work moves through Amazon SQS queues and SNS; messages that fail are held in dead-letter queues rather than lost.</p></li>
+                        <li><h3>CQRS</h3><p>Commands sent to the trading servers are separated from the queries that serve the client area, back office, analytics and reporting.</p></li>
+                        <li><h3>Clean Architecture, keys in KMS</h3><p>Domain logic is kept apart from AWS and the Manager API behind it, and encryption keys are managed in AWS KMS.</p></li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="cs-section" id="outcomes" aria-labelledby="outcomes-title" data-reveal>
+                <h2 class="cs-label" id="outcomes-title"><span>05</span> Outcomes</h2>
+                <div class="cs-main">
+                    <div class="cells cs-metrics cs-metrics--2">
+                        <article class="cell achievement"><p class="achievement__value">65%</p><h3>Higher performance</h3><p>MT4 and MT5 integration services, after the re-architecture on AWS.</p></article>
+                        <article class="cell achievement"><p class="achievement__value">+35%</p><h3>cTrader, too</h3><p>The cTrader integration services, also re-architected on AWS.</p></article>
+                    </div>
+                    <aside class="cs-note" aria-label="Since then, at TIOmarkets">
+                        <p class="cs-note__label">Since then, at TIOmarkets</p>
+                        <p>As Chief Technology Officer of TIOmarkets, Andreas has moved MT4 and MT5 to the cloud with full disaster recovery, alongside attaining SOC 2 and PCI DSS.</p>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="cs-section" id="stack" aria-labelledby="stack-title" data-reveal>
+                <h2 class="cs-label" id="stack-title"><span>06</span> Stack</h2>
+                <div class="cs-main">
+                    <ul class="tags cs-stack"><li>MetaQuotes Manager API</li><li>MetaTrader 4</li><li>MetaTrader 5</li><li>AWS Lambda</li><li>Amazon SQS / DLQ</li><li>Amazon SNS</li><li>AWS KMS</li><li>CQRS</li><li>Clean Architecture</li></ul>
+                </div>
+            </section>
+
+        </div>
+
+        <nav class="cs-more" aria-labelledby="more-title">
+            <div class="container">
+                <div class="cs-more__head">
+                    <p class="eyebrow" id="more-title">More case studies</p>
+                    <a class="cs-link" href="/#work">All selected work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+                <div class="cs-pager">
+                    <a class="cs-pager__prev" href="/work/global-product-department/"><span class="cs-pager__dir"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg> Previous</span><span class="cs-pager__title">The Global Product Department: engineering grown from 15 to 120+</span></a>
+                    <a class="cs-pager__next" href="/work/entity-separation/"><span class="cs-pager__dir">Next <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></span><span class="cs-pager__title">Entity separation: ~300K accounts migrated with zero client impact</span></a>
+                </div>
+            </div>
+        </nav>
+
+    </article>
+
+    <section class="contact cs-cta" id="contact" aria-labelledby="contact-title">
+        <div class="hero__grid contact__grid-bg" aria-hidden="true"></div>
+        <div class="container">
+            <p class="eyebrow">Contact</p>
+            <h2 class="contact__title" id="contact-title">For board, advisory and platform engagements, <em>get in touch.</em></h2>
+            <div class="contact__actions">
+                <a class="btn btn--primary" href="mailto:andreas@andreas-papageorgiou.com">andreas@andreas-papageorgiou.com <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--ghost" href="https://calendly.com/papageorgioua/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+        <p>© <span id="year">2026</span> Andreas (Andis) Papageorgiou</p>
+        <p>Chief Technology Officer · Trading &amp; Fintech</p>
+        <p class="site-footer__build">Build __BUILD__ · <time datetime="__BUILD_DATE__">__BUILD_DATE_TEXT__</time></p>
+        <a href="#top" class="site-footer__top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+</footer>
+
+<script src="/js/site.js?v=__BUILD__"></script>
+</body>
+</html>

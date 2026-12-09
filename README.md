@@ -1,22 +1,25 @@
 # Andreas Papageorgiou: personal site
 
-Static single-page site, published with GitHub Pages at <https://andreas-papageorgiou.com/> (custom domain on the `port` repository).
+Static site (a one-page profile plus case-study pages), published with GitHub Pages at <https://andreas-papageorgiou.com/> (custom domain on the `port` repository).
 Hand-written HTML, CSS and a little vanilla JavaScript: no framework, no build step, no third-party requests.
 
 ## Structure
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole site |
+| `index.html` | The home page: profile, experience, selected work and contact |
+| `work/<slug>/index.html` | Case studies, one folder per URL (`/work/<slug>/`); root-absolute paths, like `404.html` |
 | `404.html` | Not-found page (uses root-absolute paths, as the site is served from the domain root); `noindex` |
 | `robots.txt`, `sitemap.xml` | Crawl rules and the sitemap for search engines; update `<lastmod>` in `sitemap.xml` (and `dateModified` in the JSON-LD) when the page content changes |
 | `css/site.css` | All styles: monochrome palette, hairline grid, responsive layout |
+| `css/case.css` | The case-study layout, on top of `site.css` |
 | `js/boot.js` | One line in `<head>`: marks the page as scripted so content can fade in on scroll |
 | `js/site.js` | Header, mobile menu, active-section nav, scroll reveal, Work filter and case view (vanilla JS) |
 | `js/search.js`, `css/search.css` | Site search: the header button and a command palette (Ctrl/⌘+K or `/`) over sections, roles, cases, domains of expertise and repositories, indexed from the page itself |
 | `fonts/` | Self-hosted Inter (variable) and IBM Plex Mono, Latin subset, WOFF2, with their OFL licences |
 | `images/work/` | Generated project covers, do not edit by hand |
 | `images/og-image.jpg`, `images/icons/`, `favicon.*` | Share image and icons |
+| `images/og/` | Share images for the case studies: 1200 x 630 JPEGs of their diagrams |
 | `tools/build-covers.mjs` | Draws the project covers from the data in the script |
 
 ## Design
@@ -42,6 +45,18 @@ To add or change a project:
 1. Add its slug to `PROJECTS` in `tools/build-covers.mjs` and a drawing function to `DIAGRAMS`, using the `node`, `database`, `queue`, `group` and `edge` helpers (pass `{ scope: true }` for delivered components).
 2. Run `npm install` once, then `npm run images`.
 3. Copy an existing `work-card` block in `index.html`, change the slug, text, alt text, tags, link and `data-cat` (`platforms` for brokerage / trading integrations, `crm`, `mobile`, `cloud`), and update the counts on the filter buttons.
+
+## Case studies
+
+Four projects have their own page under `/work/<slug>/`, linked from their work card (or, for the Global Product Department,
+from the Global Head of Engineering role): `mt4-mt5-integrations`, `entity-separation`, `tradingview-integration` and
+`global-product-department`. Each follows the same order: Context, Challenge, Role and team, Key decisions and architecture
+(with the project's diagram from `images/work/<slug>-full.webp`), Outcomes, Stack. They carry their own title, description,
+canonical URL, Open Graph and Twitter tags and an `Article` + `BreadcrumbList` JSON-LD block.
+
+- Write only what the site can stand behind: every statement and figure on these pages comes from the home page (Experience, Achievements, the work cards and their diagrams). Add a figure, team size or date only when Andreas has confirmed it.
+- To add one: copy a folder in `work/`, change its text, metadata and diagram, update the previous / next links on its neighbours, add the URL to `sitemap.xml`, and link it from its work card with a `Read case study` link. The deploy copies the whole `work/` folder and stamps every page.
+- Share image: `ffmpeg -i images/work/<diagram>-full.webp -vf scale=1200:630:flags=lanczos -q:v 3 images/og/<slug>.jpg`.
 
 ## Security
 

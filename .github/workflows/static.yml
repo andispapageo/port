@@ -36,15 +36,18 @@ jobs:
       - name: Stage public files
         run: |
           mkdir -p _site
-          cp -R index.html 404.html robots.txt sitemap.xml favicon.ico favicon.svg site.webmanifest css js fonts images _site/
+          # work/ holds the case-study pages, one folder per URL: work/<slug>/index.html
+          cp -R index.html 404.html robots.txt sitemap.xml favicon.ico favicon.svg site.webmanifest css js fonts images work _site/
           # Stamp the build: __BUILD__ (short commit) versions the CSS and JS URLs, so a fresh page never pairs with
           # a cached old stylesheet, and labels the footer with __BUILD_DATE__ / __BUILD_DATE_TEXT__ (commit date, UTC)
           BUILD="${GITHUB_SHA::8}"
           BUILD_DATE="$(TZ=UTC git log -1 --date=format-local:%Y-%m-%d --format=%cd)"
           BUILD_DATE_TEXT="$(LC_ALL=C date -u -d "$BUILD_DATE" '+%-d %b %Y')"
           echo "Build $BUILD · $BUILD_DATE_TEXT"
-          sed -i -e "s/__BUILD__/$BUILD/g" -e "s/__BUILD_DATE__/$BUILD_DATE/g" -e "s/__BUILD_DATE_TEXT__/$BUILD_DATE_TEXT/g" _site/index.html _site/404.html
-          if grep -nE "__[A-Z][A-Z_]*__" _site/index.html _site/404.html; then echo "::error::Unreplaced build placeholder"; exit 1; fi
+          # every page: the home page, the 404 page and the case studies
+          mapfile -t PAGES < <(find _site -name '*.html' | sort)
+          sed -i -e "s/__BUILD__/$BUILD/g" -e "s/__BUILD_DATE__/$BUILD_DATE/g" -e "s/__BUILD_DATE_TEXT__/$BUILD_DATE_TEXT/g" "${PAGES[@]}"
+          if grep -nE "__[A-Z][A-Z_]*__" "${PAGES[@]}"; then echo "::error::Unreplaced build placeholder"; exit 1; fi
           find _site -type f | sort
 
       - name: Upload artifact
