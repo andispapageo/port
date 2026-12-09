@@ -28,6 +28,7 @@
 :root {
     --bg: #000;
     --surface: #0a0a0a;
+    --grey: #121212;
     --text: #fff;
     --text-2: #c4c4c4;
     --muted: #8c8c8c;
@@ -274,7 +275,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* platforms strip
    -------------------------------------------------------------------------- */
-.platforms { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+.platforms { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--grey); }
 .platforms__inner { display: flex; align-items: center; gap: 12px 40px; padding-top: 18px; padding-bottom: 18px; }
 .platforms__label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
 
@@ -300,6 +301,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .section { position: relative; padding: clamp(88px, 11vw, 152px) 0; border-top: 1px solid var(--line); }
 .platforms + .section { border-top: 0; }
 .section--light { background: var(--paper); color: var(--ink); border-top-color: transparent; }
+/* grey sections alternate with black for rhythm; the cards inside stay black, so they read as panels */
+.section--grey { background: var(--grey); border-top-color: transparent; }
+.section--grey + .section { border-top-color: transparent; }
 .section--light .eyebrow { color: var(--ink-2); }
 .section--light + .section { border-top-color: transparent; }
 
@@ -357,14 +361,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* achievements
    -------------------------------------------------------------------------- */
-.achievement { display: flex; flex-direction: column; min-height: 300px; }
+.achievement { display: flex; flex-direction: column; min-height: 0; padding: 26px 26px 28px; }
 .achievement { position: relative; }
 .achievement::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--accent); transition: width .5s var(--ease); }
 .achievement:hover { background: var(--surface); }
 .achievement:hover::before { width: 100%; }
-.achievement__value { font-size: clamp(40px, 4.6vw, 64px); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-.achievement h3 { margin-top: auto; padding-top: 48px; font-size: 18px; font-weight: 500; letter-spacing: -.015em; }
-.achievement p:last-child { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.achievement__value { font-size: clamp(34px, 3.4vw, 48px); font-weight: 600; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.achievement h3 { margin-top: 18px; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
+/* a short rule draws in under each figure, and lights up on hover */
+.achievement h3::before { content: ""; display: block; width: 28px; height: 2px; margin-bottom: 14px; background: rgba(255, 255, 255, .35); transition: width .6s var(--ease); }
+.js .achievement h3::before { width: 0; }
+.js .achievement.is-visible h3::before { width: 28px; transition-delay: .35s; }
+.achievement:hover h3::before, .js .achievement.is-visible:hover h3::before { width: 56px; background: var(--accent); transition-delay: 0s; }
+.achievement p:last-child { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 @media (max-width: 640px) { .achievement { min-height: 0; } }
 
 /* experience
@@ -445,7 +454,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .filter[aria-pressed="true"] span { color: #555; }
 
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px; }
-.work-card[hidden] { display: none; }
+.work-card[hidden], .work-card.is-collapsed { display: none; }
+
+/* load more: a quiet outlined button whose arrow nudges downwards */
+.work-more { display: flex; justify-content: center; margin-top: clamp(48px, 6vw, 72px); }
+.work-more[hidden] { display: none; }
+.work-more__btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    min-height: 54px; padding: 0 28px;
+    font-size: 14.5px; font-weight: 500; letter-spacing: -.005em; color: #fff;
+    border: 1px solid var(--line-strong);
+    transition: border-color .2s, background-color .2s;
+}
+.work-more__btn:hover { border-color: #fff; background: rgba(255, 255, 255, .04); }
+.work-more__count { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+.work-more__arrow { width: 16px; height: 16px; animation: nudge 1.6s ease-in-out infinite; }
+.work-more__btn:hover .work-more__arrow { animation-duration: .9s; }
+@keyframes nudge { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
 
 .work-card__media { position: relative; display: block; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
 .work-card__media img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; transition: transform .7s var(--ease); }
@@ -533,11 +558,11 @@ html:has(.case[open]) { overflow: hidden; }
 
 /* open source: a feature panel, so it stands apart from the rest of the page
    -------------------------------------------------------------------------- */
-.section--oss { background: var(--surface); }
+.section--oss { background: var(--grey); border-top-color: transparent; }
 .oss {
     position: relative;
     padding: clamp(28px, 4.5vw, 64px);
-    background: linear-gradient(180deg, #111, #050505);
+    background: linear-gradient(180deg, #0a0a0a, #000);
     border: 1px solid var(--line-strong);
 }
 .oss::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--accent); }
@@ -646,7 +671,7 @@ body::after {
 }
 .achievement::after {
     content: counter(ach, decimal-leading-zero);
-    position: absolute; top: 30px; right: 26px;
+    position: absolute; top: 28px; right: 24px;
     font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; color: var(--dim);
 }
 .achievement__value {
