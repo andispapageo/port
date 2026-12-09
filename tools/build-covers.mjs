@@ -30,6 +30,7 @@ const C = {
 };
 
 export const PROJECTS = [
+  { slug: 'tio-app', no: '00' },
   { slug: 'tradingview', no: '01' },
   { slug: 'ctrader', no: '02' },
   { slug: 'metatrader', no: '03' },
@@ -123,6 +124,28 @@ ${legend()}
 /* ---------------------------------------------------------------- one diagram per project */
 
 const DIAGRAMS = {
+  // Mobile trading app: two native apps, a mobile API and the services behind it
+  'tio-app'() {
+    return [
+      node(60, 170, 190, 64, 'iOS app'),
+      node(60, 330, 190, 64, 'Android app'),
+      group(310, 80, 570, 450, 'Cloud platform'),
+      node(340, 250, 200, 80, 'Mobile API', 'Gateway', { scope: true }),
+      node(610, 130, 240, 64, 'Trading service', null, { scope: true }),
+      node(610, 258, 240, 64, 'Accounts & KYC', null, { scope: true }),
+      node(610, 386, 240, 64, 'Loyalty & offers', null, { scope: true }),
+      edge([[250, 202], [295, 202], [295, 270], [340, 270]], { label: 'HTTPS', at: [295, 190] }),
+      edge([[250, 362], [295, 362], [295, 310], [340, 310]]),
+      edge([[540, 290], [575, 290], [575, 162], [610, 162]]),
+      edge([[540, 290], [610, 290]]),
+      edge([[540, 290], [575, 290], [575, 418], [610, 418]]),
+      node(930, 130, 210, 64, 'MT4 / MT5', 'Cloud trading servers'),
+      node(930, 258, 210, 64, 'Payment providers'),
+      edge([[850, 162], [930, 162]]),
+      edge([[850, 290], [930, 290]]),
+    ].join('\n');
+  },
+
   // UML-style sequence: connecting TradingView to the broker and trading from the chart
   tradingview() {
     const cols = [['Trader', 175], ['TradingView', 465], ['Broker adapter', 755, true], ['Trading server', 1030]];
