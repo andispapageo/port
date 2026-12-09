@@ -3,12 +3,6 @@
    Builds on site.css (tokens, header, buttons, eyebrow, section heads, footer).
    ========================================================================== */
 
-/* header: with Insights the nav has seven items; tighten it on narrow desktops so it stays on one line */
-.nav__list a { white-space: nowrap; }
-@media (min-width: 1101px) and (max-width: 1260px) {
-    .nav { gap: 24px; }
-    .nav__list { gap: 20px; }
-}
 
 /* after the grey open-source panel the next section needs no hairline */
 .section--oss + .section { border-top-color: transparent; }
@@ -213,6 +207,17 @@
 @media (max-width: 760px) {
     .diagram__scroll { padding: 16px; }
     .diagram__hint { display: inline; }
+}
+
+/* benefits: one card per benefit, with the services that deliver it */
+.prose .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 1.6em; background: var(--line); border: 1px solid var(--line); }
+.prose .benefits li { display: flex; flex-direction: column; padding: 22px 22px 20px; background: var(--bg); font-size: 15.5px; line-height: 1.6; }
+.prose .benefits li::before { content: none; }
+.benefit__title { display: block; margin-bottom: 8px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; color: #fff; }
+.benefit__by { margin-top: auto; padding-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; line-height: 1.6; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 640px) {
+    .prose .benefits { grid-template-columns: minmax(0, 1fr); }
+    .prose .benefits li { padding: 20px 18px 18px; }
 }
 
 /* prose */

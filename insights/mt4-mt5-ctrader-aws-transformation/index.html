@@ -6,7 +6,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group | Andreas Papageorgiou</title>
-    <meta name="description" content="Case study, 2023: MT4, MT5 and cTrader integrations at IC Markets Group, moved from Windows Services to AWS microservices, sagas and OpenTelemetry.">
+    <meta name="description" content="Case study, 2023: MT4, MT5 and cTrader integrations at IC Markets, moved from Windows Services to event-driven AWS microservices with EventBridge and X-Ray.">
     <meta name="author" content="Andreas Papageorgiou">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://andreas-papageorgiou.com/insights/mt4-mt5-ctrader-aws-transformation/">
@@ -32,6 +32,7 @@
     <meta property="article:tag" content="MetaTrader 5">
     <meta property="article:tag" content="cTrader">
     <meta property="article:tag" content="AWS">
+    <meta property="article:tag" content="Event-driven architecture">
     <meta property="article:tag" content="Digital transformation">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group">
@@ -64,6 +65,7 @@
             "MetaTrader 5",
             "cTrader",
             "AWS",
+            "Event-driven architecture",
             "Digital transformation"
         ],
         "inLanguage": "en-GB",
@@ -140,7 +142,7 @@
                 <p class="eyebrow">Case study · Digital transformation · 2023</p>
                 <h1 class="page-hero__title">Re-platforming MT4, MT5 and cTrader integrations on AWS at IC Markets Group</h1>
                 <p class="page-hero__lead">How, in 2023, the integration and plugin services of a multi-regulated Forex and CFD group moved from Windows Services to a cloud-native platform on AWS: domain-driven, observable end to end, segmented by design and built to scale.</p>
-                <p class="byline"><span>By <a href="/">Andreas Papageorgiou</a></span><time datetime="2026-12-09">9 Dec 2026</time><span>5 min read</span></p>
+                <p class="byline"><span>By <a href="/">Andreas Papageorgiou</a></span><time datetime="2026-12-09">9 Dec 2026</time><span>6 min read</span></p>
                 <dl class="kpis">
                     <div class="kpi"><dt class="kpi__label">Higher performance in MT4 and MT5 integrations: throughput, latency and data normalisation</dt><dd class="kpi__value">65%</dd></div>
                     <div class="kpi"><dt class="kpi__label">Higher performance in cTrader integration services</dt><dd class="kpi__value">35%</dd></div>
@@ -157,8 +159,8 @@
                     <p>IC Markets Group serves clients on MetaTrader 4, MetaTrader 5 and cTrader through licensed entities in several jurisdictions. In 2023 the integration and plugin services that connect those platforms to the rest of the business still ran as Windows Services. As Engineering Manager, I led their rebuild as cloud-native microservices on AWS: domain-driven, serverless where it fits, isolated per regulated entity and observable end to end.</p>
                     <ul>
                         <li><strong>Performance.</strong> MT4 and MT5 integration services 65% faster in throughput, latency and data normalisation; cTrader integration services 35% faster.</li>
-                        <li><strong>Architecture.</strong> Domain-driven microservices with Clean Architecture, CQRS and sagas, on serverless compute and asynchronous messaging, scaling horizontally and vertically.</li>
-                        <li><strong>Control.</strong> Dedicated environments per regulated entity in private, segmented subnets, keys in AWS KMS, and OpenTelemetry tracing with Prometheus and Grafana.</li>
+                        <li><strong>Architecture.</strong> Domain-driven microservices with Clean Architecture, CQRS and sagas, event-driven through change data capture and Amazon EventBridge, on serverless compute that scales horizontally and vertically.</li>
+                        <li><strong>Control.</strong> Dedicated environments per regulated entity in private, segmented subnets, keys in AWS KMS, and end-to-end observability with OpenTelemetry, AWS X-Ray, Amazon CloudWatch, Prometheus and Grafana.</li>
                     </ul>
                 </section>
                 <div class="prose">
@@ -183,7 +185,7 @@
                         <div class="diagram__scroll" tabindex="0" role="group" aria-label="Architecture diagram">
                             <svg viewBox="0 0 820 470" role="img" aria-labelledby="dg-title dg-desc" focusable="false">
                                 <title id="dg-title">Target architecture of the integration platform</title>
-                                <desc id="dg-desc">MetaTrader 4, MetaTrader 5 and cTrader connect to integration services through the MetaQuotes Manager API and the cTrader Open API. Inside a dedicated AWS environment for each regulated entity, and within private segmented subnets, the integration services publish to SQS and SNS messaging with dead-letter queues; domain microservices on Lambda, built with Clean Architecture and CQRS, consume the messages, run multi-step operations as sagas with compensating steps, and use AWS KMS for encryption keys. The domain services serve the client area, back office, analytics and reporting. OpenTelemetry collects traces and metrics from every service into Prometheus and Grafana.</desc>
+                                <desc id="dg-desc">MetaTrader 4, MetaTrader 5 and cTrader connect to integration services through the MetaQuotes Manager API and the cTrader Open API. Inside a dedicated AWS environment for each regulated entity, and within private segmented subnets, the integration services publish events through change data capture, Amazon EventBridge and Amazon SQS; domain microservices on Lambda, built with Clean Architecture and CQRS, consume the messages, run multi-step operations as sagas with compensating steps, and use AWS KMS for encryption keys. The domain services serve the client area, back office, analytics and reporting. OpenTelemetry, AWS X-Ray and Amazon CloudWatch collect traces, logs and metrics from every service, with Prometheus and Grafana for dashboards.</desc>
                                 <defs>
                                     <marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker>
                                 </defs>
@@ -205,8 +207,8 @@
                                 <text class="dg-title" x="310" y="126" text-anchor="middle">Integration services</text>
                                 <text class="dg-sub" x="310" y="145" text-anchor="middle">Manager API · Open API</text>
                                 <rect class="dg-box" x="422" y="100" width="176" height="60"/>
-                                <text class="dg-title" x="510" y="126" text-anchor="middle">Messaging</text>
-                                <text class="dg-sub" x="510" y="145" text-anchor="middle">SQS · SNS · DLQ</text>
+                                <text class="dg-title" x="510" y="126" text-anchor="middle">Events &amp; messaging</text>
+                                <text class="dg-sub" x="510" y="145" text-anchor="middle">CDC · EventBridge · SQS</text>
                                 <rect class="dg-box" x="222" y="190" width="376" height="60"/>
                                 <text class="dg-title" x="410" y="216" text-anchor="middle">Domain microservices</text>
                                 <text class="dg-sub" x="410" y="235" text-anchor="middle">Lambda · Clean Architecture · CQRS</text>
@@ -218,8 +220,8 @@
                                 <text class="dg-sub" x="510" y="325" text-anchor="middle">encryption keys</text>
 
                                 <rect class="dg-box dg-box--obs" x="206" y="388" width="408" height="56"/>
-                                <text class="dg-title" x="410" y="412" text-anchor="middle">OpenTelemetry → Prometheus → Grafana</text>
-                                <text class="dg-sub" x="410" y="431" text-anchor="middle">traces · metrics · dashboards</text>
+                                <text class="dg-title" x="410" y="412" text-anchor="middle">Observability</text>
+                                <text class="dg-sub" x="410" y="431" text-anchor="middle">OpenTelemetry · X-Ray · CloudWatch · Prometheus · Grafana</text>
 
                                 <text class="dg-group" x="660" y="84">BUSINESS SYSTEMS</text>
                                 <rect class="dg-box dg-box--ext" x="660" y="100" width="160" height="46"/>
@@ -257,29 +259,37 @@
                             <tr><th scope="row">Domain design</th><td>Microservices aligned to business domains, with Clean Architecture keeping domain logic independent of AWS and of the platform APIs</td></tr>
                             <tr><th scope="row">Platform connectivity</th><td>MetaQuotes Manager API for MT4 and MT5; the cTrader Open API, with OAuth 2.0 and single sign-on</td></tr>
                             <tr><th scope="row">Compute</th><td>Serverless functions on AWS Lambda, scaling horizontally with load and vertically by workload</td></tr>
-                            <tr><th scope="row">Messaging</th><td>Amazon SQS and SNS, with dead-letter queues that retain failed messages for replay</td></tr>
+                            <tr><th scope="row">Events and messaging</th><td>Change data capture (CDC) publishing data changes as events, routed by Amazon EventBridge; Amazon SQS and SNS, with dead-letter queues that retain failed messages for replay</td></tr>
                             <tr><th scope="row">Consistency</th><td>CQRS to separate commands from queries; sagas with compensating steps for operations that span systems</td></tr>
                             <tr><th scope="row">Security</th><td>Dedicated environments per regulated entity, private segmented subnets, encryption keys in AWS KMS</td></tr>
-                            <tr><th scope="row">Observability</th><td>OpenTelemetry instrumentation, metrics in Prometheus, dashboards in Grafana</td></tr>
+                            <tr><th scope="row">Observability</th><td>OpenTelemetry instrumentation; AWS X-Ray traces and Amazon CloudWatch logs, metrics and alarms; Prometheus metrics and Grafana dashboards</td></tr>
                         </tbody>
                     </table>
 
                     <h2>Design decisions that mattered</h2>
                     <p><strong>Domains first.</strong> Service boundaries follow business domains rather than servers or platforms. Clean Architecture keeps domain logic independent of AWS and of the MetaQuotes and Spotware APIs, so platform-specific code stays at the edge and each domain can change and deploy on its own.</p>
-                    <p><strong>Asynchronous by default.</strong> Trading activity arrives in bursts. Queues absorb them, consumers scale out to meet them, and dead-letter queues retain any message that fails so it can be investigated and replayed rather than lost.</p>
+                    <p><strong>Event-driven by default.</strong> Trading activity arrives in bursts. Change data capture publishes each change as an event and Amazon EventBridge routes it to the services that need it; queues absorb the bursts, consumers scale out to meet them, and dead-letter queues retain any message that fails so it can be investigated and replayed rather than lost.</p>
                     <p><strong>Consistency through sagas.</strong> An operation that spans a trading server and the business systems around it cannot rely on a single database transaction. Sagas break it into steps with defined compensations, and because every step carries the same OpenTelemetry trace, an incomplete or compensated saga is visible to operations rather than discovered later.</p>
                     <p><strong>Isolation that mirrors regulation.</strong> Workloads run in dedicated environments for each regulated entity, inside private, segmented subnets, with encryption keys managed in AWS KMS. The network boundary follows the licensing boundary, which simplifies both security and regulatory assurance.</p>
-                    <p><strong>Open standards for telemetry.</strong> OpenTelemetry keeps instrumentation vendor-neutral. Prometheus collects the metrics and Grafana presents latency, throughput and error rates per service, giving engineering and operations a single view of the platform.</p>
+                    <p><strong>Observability on open standards.</strong> OpenTelemetry keeps instrumentation vendor-neutral. AWS X-Ray follows each request across functions and queues, Amazon CloudWatch holds the logs, metrics and alarms, and Prometheus and Grafana present latency, throughput and error rates per service, giving engineering and operations a single view of the platform.</p>
 
                     <blockquote><p>The integration layer is where trading, client experience and regulation meet. It should be run as a product, not maintained as plumbing.</p></blockquote>
 
-                    <h2>Outcomes</h2>
+                    <h2>Measured outcomes</h2>
                     <ul>
                         <li><strong>65% higher performance</strong> across the MT4 and MT5 integration services, in throughput, latency and data normalisation.</li>
                         <li><strong>35% higher performance</strong> across the cTrader integration services.</li>
-                        <li><strong>Elastic capacity.</strong> Services scale horizontally and vertically with demand rather than with the host estate.</li>
-                        <li><strong>End-to-end visibility.</strong> Flows traced from trading platform to business system with OpenTelemetry, Prometheus and Grafana.</li>
-                        <li><strong>Entity-level isolation.</strong> Dedicated environments and private, segmented networks for the group&rsquo;s regulated entities.</li>
+                    </ul>
+
+                    <h2>Benefits of the cloud transformation</h2>
+                    <p>Beyond the measured gains, the move to AWS changed what the integration layer could do for the business. Each benefit rests on specific managed services:</p>
+                    <ul class="benefits">
+                        <li><strong class="benefit__title">Elastic capacity</strong>Capacity follows trading volume, scaling horizontally and vertically, instead of being provisioned host by host for the peak.<span class="benefit__by">AWS Lambda · Amazon SQS</span></li>
+                        <li><strong class="benefit__title">Event-driven integration</strong>Change data capture turns each change to accounts, balances and trades into an event, and EventBridge routes it by rule, so a new consumer subscribes without any change to the trading integrations.<span class="benefit__by">CDC · Amazon EventBridge · Amazon SNS</span></li>
+                        <li><strong class="benefit__title">End-to-end visibility</strong>X-Ray traces each request across functions and queues, and CloudWatch brings logs, metrics and alarms together, so incidents are detected sooner and diagnosed in one place rather than from logs on individual servers.<span class="benefit__by">AWS X-Ray · Amazon CloudWatch · OpenTelemetry · Grafana</span></li>
+                        <li><strong class="benefit__title">Resilience by design</strong>Managed services run across multiple Availability Zones, and a message that fails is held in a dead-letter queue for replay rather than lost.<span class="benefit__by">Multi-AZ managed services · SQS dead-letter queues</span></li>
+                        <li><strong class="benefit__title">Regulatory isolation</strong>Each regulated entity runs in its own environment, in private, segmented subnets, with centrally managed keys: the technical boundary follows the licensing boundary.<span class="benefit__by">Amazon VPC · AWS KMS</span></li>
+                        <li><strong class="benefit__title">Lower operational overhead</strong>Serverless services leave no servers to patch and no capacity to buy ahead of demand: the business pays for the work done, and engineers spend their time on the product rather than on hosts.<span class="benefit__by">AWS Lambda · managed services</span></li>
                     </ul>
 
                     <h2>Principles for the next transformation</h2>
